@@ -12,7 +12,8 @@ import {
   X,
   School,
   Terminal,
-  ArrowRight
+  ArrowRight,
+  Image as ImageIcon
 } from 'lucide-react';
 
 // Academic Alliance Hub Data in user-requested order:
@@ -84,6 +85,22 @@ const institutions = [
   }
 ];
 
+// Color-coded initiatives styles mapping for premium B2B visual tags
+const tagStyles: { [key: string]: string } = {
+  "MedNexus AI Hackathons": "bg-blue-50 text-blue-700 border-blue-200/60",
+  "Healthcare AI Research": "bg-purple-50 text-purple-700 border-purple-200/60",
+  "Faculty System Design Workshops": "bg-indigo-50 text-indigo-700 border-indigo-200/60",
+  "Cloud Architecture Webinars": "bg-sky-50 text-sky-700 border-sky-200/60",
+  "Fast-track Placement Interviews": "bg-emerald-50 text-emerald-700 border-emerald-200/60",
+  "Fullstack Bootcamps": "bg-amber-50 text-amber-700 border-amber-200/60",
+  "React & Node Training": "bg-blue-50 text-blue-700 border-blue-200/60",
+  "Final Year Capstone Mentoring": "bg-rose-50 text-rose-700 border-rose-200/60",
+  "Intern Cohorts": "bg-teal-50 text-teal-700 border-teal-200/60",
+  "Live SaaS Coding Immersion": "bg-cyan-50 text-cyan-700 border-cyan-200/60",
+  "Flutter Bootcamps": "bg-orange-50 text-orange-700 border-orange-200/60",
+  "Bi-monthly Campus Meetups": "bg-violet-50 text-violet-700 border-violet-200/60",
+};
+
 const CollaborationsSection = () => {
   // Modal states
   const [selectedInst, setSelectedInst] = useState<typeof institutions[0] | null>(null);
@@ -140,15 +157,15 @@ const CollaborationsSection = () => {
   };
 
   return (
-    <div className="bg-gray-950 min-h-screen text-gray-100 selection:bg-cyan-500/30 selection:text-cyan-200 relative overflow-hidden font-sans pb-24 pt-32">
+    <div className="bg-white min-h-screen text-slate-800 selection:bg-blue-500/20 selection:text-blue-900 relative overflow-hidden font-sans pb-24 pt-32 z-10">
       {/* Background elements */}
-      <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-5 pointer-events-none" style={{ backgroundSize: '30px 30px', backgroundImage: 'linear-gradient(to right, #ffffff10 1px, transparent 1px), linear-gradient(to bottom, #ffffff10 1px, transparent 1px)' }}></div>
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-pulse pointer-events-none"></div>
-      <div className="absolute top-1/3 -right-32 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-pulse pointer-events-none" style={{ animationDelay: '2s' }}></div>
+      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:30px_30px] opacity-70 pointer-events-none z-0"></div>
+      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-500/5 rounded-full blur-[128px] pointer-events-none"></div>
+      <div className="absolute top-1/3 -right-32 w-96 h-96 bg-indigo-500/5 rounded-full blur-[128px] pointer-events-none"></div>
 
       {/* College Showcases Grid */}
       <section className="relative z-10 px-6 max-w-7xl mx-auto mb-20 pt-8">
-        {/* Header Block (Aligns with Services / Products) */}
+        {/* Header Block */}
         <div className="text-center mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -156,26 +173,31 @@ const CollaborationsSection = () => {
             viewport={{ once: true }}
             className="mb-12"
           >
-            <h1 className="text-4xl font-extrabold text-white mb-2 tracking-tight animate-fadeUp drop-shadow-lg flex items-center justify-center gap-2 uppercase">
-              Academic <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Alliance Hub</span>
+            <h1 className="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight uppercase leading-tight">
+              Academic <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Alliance Hub</span>
             </h1>
-            <p className="text-lg text-gray-400 max-w-3xl mx-auto animate-fadeIn font-medium">
+            <p className="text-lg text-slate-550 max-w-3xl mx-auto font-medium leading-relaxed">
               Bridging the gap between commercial software development and hands-on developer training through strategic collaborations with leading institutions.
             </p>
           </motion.div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {institutions.map((inst) => (
-            <div
+          {institutions.map((inst, idx) => (
+            <motion.div
               key={inst.id}
-              className="bg-gray-900/40 backdrop-blur-md border border-white/5 hover:border-cyan-500/30 hover:bg-gray-800/50 rounded-2xl p-8 transition-all duration-300 group flex flex-col justify-between shadow-lg"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.6, delay: idx * 0.15 }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              className="bg-slate-50 border border-slate-200/80 hover:border-blue-200 hover:bg-white hover:shadow-lg rounded-3xl p-8 transition-all duration-300 group flex flex-col justify-between shadow-sm cursor-pointer"
             >
               <div>
                 {/* Top Header: Logo & Title Layout */}
                 <div className="flex items-center gap-4 mb-4">
                   {/* Round profile picture logo container */}
-                  <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-cyan-500/20 dark:border-white/10 bg-white relative flex-shrink-0 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+                  <div className="w-16 h-16 rounded-2xl overflow-hidden border border-slate-200 bg-white relative flex-shrink-0 shadow-3xs group-hover:scale-105 group-hover:rotate-2 transition-transform duration-300">
                     <Image
                       src={inst.logo}
                       alt={`${inst.name} Logo`}
@@ -184,66 +206,72 @@ const CollaborationsSection = () => {
                     />
                   </div>
                   <div>
-                    <span className="font-mono text-[9px] tracking-wider text-cyan-400 uppercase bg-white/5 px-2.5 py-0.5 rounded border border-white/5">
+                    <div className="inline-flex items-center gap-1 font-mono text-[9px] tracking-wider text-blue-600 uppercase bg-blue-50/50 px-2.5 py-0.5 rounded-full border border-blue-200/60 font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
                       {inst.location}
-                    </span>
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors duration-300 mt-1 leading-snug">
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors duration-300 mt-1 leading-snug">
                       {inst.name}
                     </h3>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-sm text-gray-400 mt-4 leading-relaxed">
+                <p className="text-sm text-slate-600 mt-4 leading-relaxed font-medium">
                   {inst.desc}
                 </p>
                 
                 {/* Initiatives/Tags */}
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {inst.details.initiatives.map((tag) => (
-                    <span 
-                      key={tag} 
-                      className="text-[10px] font-mono bg-white/5 text-gray-300 px-2.5 py-1 rounded border border-white/5"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="flex flex-wrap gap-2 mt-5">
+                  {inst.details.initiatives.map((tag) => {
+                    const tagClass = tagStyles[tag] || "bg-slate-50 text-slate-600 border-slate-200/60";
+                    return (
+                      <span 
+                        key={tag} 
+                        className={`text-[10px] font-mono px-2.5 py-1 rounded-full border shadow-3xs font-semibold tracking-wide transition-colors ${tagClass}`}
+                      >
+                        {tag}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
 
               {/* Bottom: View Gallery Button */}
               <button
                 onClick={() => setSelectedInst(inst)}
-                className="font-mono text-cyan-400 text-xs tracking-wider flex items-center gap-2 mt-8 hover:text-cyan-300 transition-colors uppercase border border-cyan-500/20 hover:border-cyan-400/50 bg-cyan-950/10 hover:bg-cyan-950/30 px-4 py-2.5 rounded-lg w-fit cursor-pointer"
+                className="w-full mt-8 px-5 py-3.5 bg-white hover:bg-blue-600 text-blue-600 hover:text-white border border-blue-200 hover:border-blue-600 rounded-xl font-bold text-xs tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 shadow-2xs hover:shadow-md cursor-pointer group/btn"
               >
-                [ ⚡ VIEW MOU & EVENT GALLERY ]
+                <ImageIcon className="w-4 h-4 group-hover/btn:rotate-6 transition-transform" />
+                View MoU & Event Gallery
+                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
               </button>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Onboarding CTA Section (Cleaned up, only Institutions) */}
+      {/* Onboarding CTA Section */}
       <section className="relative z-10 px-6 max-w-7xl mx-auto">
-        <div className="max-w-3xl mx-auto bg-gray-900/40 backdrop-blur-md border border-white/5 rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
+        <div className="max-w-3xl mx-auto bg-slate-50 border border-slate-200/80 rounded-3xl p-8 sm:p-12 shadow-sm relative overflow-hidden">
           {/* Decorative backdrop gradients */}
-          <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-blue-500/5 blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-indigo-500/5 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 text-center space-y-6 max-w-2xl mx-auto">
             <div className="flex justify-center">
-              <div className="p-4 bg-cyan-500/10 rounded-2xl text-cyan-400 border border-cyan-500/20">
+              <div className="p-4 bg-blue-50 rounded-2xl text-blue-600 border border-blue-200">
                 <School className="w-8 h-8" />
               </div>
             </div>
-            <h3 className="text-2xl font-bold text-white">Partner With Acutix</h3>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <h3 className="text-2xl font-bold text-slate-900">Partner With Acutix</h3>
+            <p className="text-slate-600 text-sm leading-relaxed font-medium">
               Connect your engineering department with our software labs. Establish a structured MoU for student internships, industrial visits, guest workshops, and curriculum alignment.
             </p>
             <div className="pt-4 flex justify-center">
               <button
                 onClick={() => setActiveModal('mou')}
-                className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg hover:shadow-cyan-500/20 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer text-sm"
+                className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer text-sm hover:scale-102"
               >
                 Initiate Academic MoU <ArrowRight className="w-4 h-4" />
               </button>
@@ -252,13 +280,13 @@ const CollaborationsSection = () => {
         </div>
       </section>
 
-      {/* Gallery Modal (Framer-motion powered) */}
+      {/* Gallery Modal */}
       <AnimatePresence>
         {selectedInst && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             {/* Backdrop overlay */}
             <motion.div
-              className="absolute inset-0 bg-black/75 backdrop-blur-md"
+              className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -267,25 +295,25 @@ const CollaborationsSection = () => {
 
             {/* Modal Box */}
             <motion.div
-              className="bg-gray-950/95 border border-white/10 rounded-2xl shadow-2xl p-6 md:p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto relative z-10 backdrop-blur-2xl text-white"
+              className="bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 md:p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto relative z-10 text-slate-800"
               initial={{ scale: 0.92, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.92, opacity: 0, y: 15 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             >
               {/* Header */}
-              <div className="flex justify-between items-start mb-6 pb-4 border-b border-white/5">
+              <div className="flex justify-between items-start mb-6 pb-4 border-b border-slate-200">
                 <div>
-                  <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block mb-1">
+                  <span className="text-[10px] font-mono text-blue-600 uppercase tracking-widest block mb-1 font-bold">
                     Partnership Gallery & MoU details
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
                     {selectedInst.name}
                   </h3>
                 </div>
                 <button
                   onClick={() => setSelectedInst(null)}
-                  className="p-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full bg-slate-100 border border-slate-200/60 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -293,23 +321,23 @@ const CollaborationsSection = () => {
 
               {/* Layout: Split Grid */}
               <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-6">
-                {/* Details Section (2 cols) */}
+                {/* Details Section */}
                 <div className="md:col-span-2 space-y-4">
-                  <div className="bg-black/50 border border-white/5 rounded-xl p-5 font-mono text-xs text-slate-300 space-y-3 leading-relaxed h-full">
-                    <div className="flex items-center gap-2 border-b border-white/5 pb-2 text-cyan-400">
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 font-mono text-xs text-slate-650 space-y-3 leading-relaxed h-full">
+                    <div className="flex items-center gap-2 border-b border-slate-200 pb-2 text-blue-600 font-bold">
                       <Terminal className="w-4 h-4" />
                       <span>COOPERATION_MANIFEST // ACTIVE</span>
                     </div>
-                    <p className="whitespace-pre-line leading-relaxed text-gray-300">
+                    <p className="whitespace-pre-line leading-relaxed text-slate-600 font-medium font-sans text-sm">
                       {selectedInst.details.framework}
                     </p>
                   </div>
                 </div>
 
-                {/* Images Section (3 cols) */}
+                {/* Images Section */}
                 <div className="md:col-span-3 space-y-4">
                   {/* Left/Main Column: Official MoU Signing Moment */}
-                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-white/10 group bg-white/5">
+                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-200 group bg-slate-50">
                     <Image
                       src={selectedInst.images.mou}
                       alt="MoU Signing Moment"
@@ -317,8 +345,8 @@ const CollaborationsSection = () => {
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
-                      <span className="font-mono text-[9px] text-cyan-400 bg-cyan-950/80 px-2 py-1 rounded border border-cyan-500/20 uppercase">
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent flex items-end p-4">
+                      <span className="font-mono text-[9px] text-white bg-blue-600 px-2 py-1 rounded border border-blue-400 uppercase font-semibold">
                         ⚡ MoU Signing Moment
                       </span>
                     </div>
@@ -326,7 +354,7 @@ const CollaborationsSection = () => {
 
                   {/* Two Smaller Live Campus Photos */}
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/10 group bg-white/5">
+                    <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 group bg-slate-50">
                       <Image
                         src={selectedInst.images.event1}
                         alt="Live campus technical seminar"
@@ -334,13 +362,13 @@ const CollaborationsSection = () => {
                         sizes="(max-width: 768px) 50vw, 25vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
-                        <span className="font-mono text-[8px] text-cyan-300 uppercase">
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
+                        <span className="font-mono text-[8px] text-white bg-indigo-600 px-2 py-0.5 rounded uppercase font-semibold">
                           🖥️ Live Seminars
                         </span>
                       </div>
                     </div>
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/10 group bg-white/5">
+                    <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 group bg-slate-50">
                       <Image
                         src={selectedInst.images.event2}
                         alt="Technical hackathon and workshop"
@@ -348,8 +376,8 @@ const CollaborationsSection = () => {
                         sizes="(max-width: 768px) 50vw, 25vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
-                        <span className="font-mono text-[8px] text-cyan-300 uppercase">
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
+                        <span className="font-mono text-[8px] text-white bg-indigo-600 px-2 py-0.5 rounded uppercase font-semibold">
                           ⚙️ Hackathons
                         </span>
                       </div>
@@ -359,10 +387,10 @@ const CollaborationsSection = () => {
               </div>
 
               {/* Modal Actions */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
                 <button
                   onClick={() => setSelectedInst(null)}
-                  className="bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 transition cursor-pointer font-mono px-5 py-2.5 rounded-lg text-xs"
+                  className="bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition cursor-pointer font-mono px-5 py-2.5 rounded-xl text-xs font-bold"
                 >
                   Close Document
                 </button>
@@ -372,7 +400,7 @@ const CollaborationsSection = () => {
                     setMouForm(prev => ({ ...prev, collegeName: selectedInst.name }));
                     setActiveModal('mou');
                   }}
-                  className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-extrabold px-5 py-2.5 rounded-lg text-xs hover:from-cyan-400 hover:to-blue-500 transition cursor-pointer font-mono flex items-center gap-1.5"
+                  className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs hover:from-blue-500 hover:to-indigo-500 transition cursor-pointer font-mono flex items-center gap-1.5"
                 >
                   Expand Cooperation <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -387,7 +415,7 @@ const CollaborationsSection = () => {
         {activeModal === 'mou' && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div
-              className="absolute inset-0 bg-black/75 backdrop-blur-md"
+              className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -395,23 +423,23 @@ const CollaborationsSection = () => {
             />
 
             <motion.div
-              className="bg-gray-950/95 border border-white/10 rounded-2xl shadow-2xl p-6 md:p-8 max-w-2xl w-full relative z-10 backdrop-blur-2xl text-white"
+              className="bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 md:p-8 max-w-2xl w-full relative z-10 text-slate-800"
               initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-white">
-                    <School className="text-cyan-400 w-6 h-6" /> Initiate Academic MoU
+                  <h3 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-900">
+                    <School className="text-blue-600 w-6 h-6" /> Initiate Academic MoU
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-slate-500 mt-1 font-medium">
                     Connect your institution with our engineering training framework.
                   </p>
                 </div>
                 <button
                   onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full bg-slate-100 border border-slate-200/60 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -420,7 +448,7 @@ const CollaborationsSection = () => {
               <form onSubmit={handleMouSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono text-slate-400 uppercase mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
                       Institution Name *
                     </label>
                     <input
@@ -429,14 +457,14 @@ const CollaborationsSection = () => {
                       name="collegeName"
                       value={mouForm.collegeName}
                       onChange={handleMouChange}
-                      className="block w-full rounded bg-black/60 border border-white/10 px-3 py-2.5 text-white text-xs focus:border-cyan-400 focus:outline-none transition font-sans"
+                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
                       placeholder="e.g. SRM Valliammai"
                       disabled={submittingMou}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-slate-400 uppercase mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
                       Contact Person Name *
                     </label>
                     <input
@@ -445,14 +473,14 @@ const CollaborationsSection = () => {
                       name="contactPerson"
                       value={mouForm.contactPerson}
                       onChange={handleMouChange}
-                      className="block w-full rounded bg-black/60 border border-white/10 px-3 py-2.5 text-white text-xs focus:border-cyan-400 focus:outline-none transition font-sans"
+                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
                       placeholder="e.g. Dr. A. Kumar"
                       disabled={submittingMou}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-slate-400 uppercase mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
                       Designation *
                     </label>
                     <input
@@ -461,14 +489,14 @@ const CollaborationsSection = () => {
                       name="designation"
                       value={mouForm.designation}
                       onChange={handleMouChange}
-                      className="block w-full rounded bg-black/60 border border-white/10 px-3 py-2.5 text-white text-xs focus:border-cyan-400 focus:outline-none transition font-sans"
+                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
                       placeholder="e.g. HOD / Placement Officer"
                       disabled={submittingMou}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-slate-400 uppercase mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -477,7 +505,7 @@ const CollaborationsSection = () => {
                       name="email"
                       value={mouForm.email}
                       onChange={handleMouChange}
-                      className="block w-full rounded bg-black/60 border border-white/10 px-3 py-2.5 text-white text-xs focus:border-cyan-400 focus:outline-none transition font-sans"
+                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
                       placeholder="hod.cse@college.edu"
                       disabled={submittingMou}
                     />
@@ -486,7 +514,7 @@ const CollaborationsSection = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono text-slate-400 uppercase mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
                       Phone Number *
                     </label>
                     <input
@@ -495,21 +523,21 @@ const CollaborationsSection = () => {
                       name="phone"
                       value={mouForm.phone}
                       onChange={handleMouChange}
-                      className="block w-full rounded bg-black/60 border border-white/10 px-3 py-2.5 text-white text-xs focus:border-cyan-400 focus:outline-none transition font-sans"
+                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
                       placeholder="+91 98765 43210"
                       disabled={submittingMou}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-slate-400 uppercase mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
                       Cooperation Focus *
                     </label>
                     <select
                       name="proposalType"
                       value={mouForm.proposalType}
                       onChange={handleMouChange}
-                      className="block w-full rounded bg-black/60 border border-white/10 px-3 py-2.5 text-white text-xs focus:border-cyan-400 focus:outline-none transition font-sans"
+                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
                       disabled={submittingMou}
                     >
                       <option>Workshop & Technical Training</option>
@@ -521,7 +549,7 @@ const CollaborationsSection = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 uppercase mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
                     Additional Details / Proposals
                   </label>
                   <textarea
@@ -529,24 +557,24 @@ const CollaborationsSection = () => {
                     rows={4}
                     value={mouForm.details}
                     onChange={handleMouChange}
-                    className="block w-full rounded bg-black/60 border border-white/10 px-3 py-2.5 text-white text-xs focus:border-cyan-400 focus:outline-none transition font-sans"
+                    className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
                     placeholder="Provide details on target student departments, year, or custom ideas..."
                     disabled={submittingMou}
                   />
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
+                <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
                   <button
                     type="button"
                     onClick={() => setActiveModal(null)}
-                    className="bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 transition cursor-pointer font-mono px-5 py-2.5 rounded-lg text-xs"
+                    className="bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition cursor-pointer font-mono px-5 py-2.5 rounded-xl text-xs font-bold"
                     disabled={submittingMou}
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-extrabold px-6 py-2.5 rounded-lg text-xs hover:from-cyan-400 hover:to-blue-500 transition flex items-center gap-1.5 cursor-pointer font-mono"
+                    className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs hover:from-blue-500 hover:to-indigo-500 transition flex items-center gap-1.5 cursor-pointer font-mono"
                     disabled={submittingMou}
                   >
                     {submittingMou ? 'Sending...' : 'Send MoU Request'} <Send className="w-3.5 h-3.5" />

@@ -3,7 +3,6 @@ import HeroSection from './services/HeroSection';
 import StatsSection from './services/StatsSection';
 import ServicesBentoGrid from './services/ServicesBentoGrid';
 import TechStackMarquee from './services/TechStackMarquee';
-import Timeline from './services/Timeline';
 import WhyChooseUs from './services/WhyChooseUs';
 import IndustryExpertise from './services/IndustryExpertise';
 import ShowcaseCarousel from './services/ShowcaseCarousel';
@@ -13,12 +12,11 @@ import FinalCTA from './services/FinalCTA';
 
 export default function OurServices() {
   return (
-    <div className="bg-gray-950 min-h-screen text-gray-100 selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="bg-white min-h-screen text-slate-800 selection:bg-blue-500/20 selection:text-blue-900">
       <HeroSection />
       <StatsSection />
       <ServicesBentoGrid />
       <TechStackMarquee />
-      <Timeline />
       <WhyChooseUs />
       <IndustryExpertise />
       <ShowcaseCarousel />

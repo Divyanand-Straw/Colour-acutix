@@ -25,24 +25,24 @@ export default function ShowcaseCarousel() {
   }, []);
 
   return (
-    <section className="py-24 bg-gray-950 relative border-t border-white/5">
+    <section className="py-24 bg-white relative border-t border-slate-200/80 z-10">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12">
           <div>
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Project Showcase</h2>
-            <p className="text-gray-400 max-w-xl">A glimpse into the digital solutions we&apos;ve crafted for our enterprise clients.</p>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 uppercase tracking-tight">Project Showcase</h2>
+            <p className="text-slate-500 font-medium max-w-xl">A glimpse into the digital solutions we&apos;ve crafted for our enterprise clients.</p>
           </div>
           <div className="flex gap-4 mt-6 md:mt-0">
-            <button onClick={prev} className="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center text-white hover:bg-cyan-500 hover:border-cyan-500 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500">
-              <ChevronLeft />
+            <button onClick={prev} className="w-12 h-12 rounded-full border border-slate-300 bg-white flex items-center justify-center text-slate-700 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all cursor-pointer shadow-3xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <ChevronLeft className="w-5 h-5" />
             </button>
-            <button onClick={next} className="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center text-white hover:bg-cyan-500 hover:border-cyan-500 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500">
-              <ChevronRight />
+            <button onClick={next} className="w-12 h-12 rounded-full border border-slate-300 bg-white flex items-center justify-center text-slate-700 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all cursor-pointer shadow-3xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-3xl aspect-[4/3] md:aspect-[21/9] bg-gray-900 border border-white/10 group shadow-2xl">
+        <div className="relative overflow-hidden rounded-3xl aspect-[4/3] md:aspect-[21/9] bg-slate-100 border border-slate-200 shadow-lg group">
           <AnimatePresence mode="wait">
             <motion.div
               key={index}
@@ -50,23 +50,23 @@ export default function ShowcaseCarousel() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6 }}
-              className="absolute inset-0 flex items-center justify-center bg-gray-800"
+              className="absolute inset-0 flex items-center justify-center bg-slate-50"
             >
-              {/* Note: The user will place real images in the public folder. Here we use a stylized placeholder fallback. */}
-              <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-                <span className="text-gray-700 text-3xl font-bold uppercase tracking-widest opacity-30">Image Placeholder</span>
+              {/* Image Placeholder */}
+              <div className="absolute inset-0 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                <span className="text-slate-400 text-3xl font-bold uppercase tracking-widest opacity-30">Image Placeholder</span>
               </div>
               
-              <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent z-10 opacity-90"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent z-10"></div>
               
               <div className="absolute bottom-0 left-0 p-8 md:p-12 z-20 w-full flex flex-col md:flex-row md:items-end justify-between">
                 <div>
-                  <span className="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-400 text-xs font-semibold tracking-wider uppercase rounded-full mb-4 border border-cyan-500/30">
+                  <span className="inline-block px-3 py-1.5 bg-blue-550/20 text-blue-200 text-[10px] font-bold tracking-widest uppercase rounded-full mb-4 border border-blue-500/30 backdrop-blur-xs">
                     {projects[index].category}
                   </span>
-                  <h3 className="text-2xl md:text-4xl font-bold text-white mb-2">{projects[index].title}</h3>
+                  <h3 className="text-2xl md:text-4xl font-extrabold text-white mb-2 uppercase tracking-tight">{projects[index].title}</h3>
                 </div>
-                <button className="mt-6 md:mt-0 px-6 py-3 bg-white text-gray-950 font-bold rounded-xl hover:bg-gray-200 transition-colors w-fit">
+                <button className="mt-6 md:mt-0 px-6 py-3 bg-white text-slate-900 hover:bg-slate-100 font-bold rounded-xl transition-all shadow-md w-fit cursor-pointer">
                   View Case Study
                 </button>
               </div>
@@ -79,7 +79,7 @@ export default function ShowcaseCarousel() {
               <button 
                 key={idx}
                 onClick={() => setIndex(idx)}
-                className={`w-12 h-1 rounded-full transition-all duration-300 ${idx === index ? 'bg-cyan-500' : 'bg-gray-600 hover:bg-gray-400'}`}
+                className={`w-12 h-1 rounded-full transition-all duration-300 cursor-pointer ${idx === index ? 'bg-blue-600' : 'bg-slate-300/60 hover:bg-slate-400'}`}
                 aria-label={`Go to slide ${idx + 1}`}
               />
             ))}

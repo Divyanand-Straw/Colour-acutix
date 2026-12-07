@@ -17,16 +17,16 @@ export default function Timeline() {
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   return (
-    <section className="py-24 bg-gray-950 relative overflow-hidden">
+    <section className="py-24 bg-white relative overflow-hidden">
       <div className="mx-auto max-w-4xl px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Our Development Process</h2>
-          <p className="text-gray-400">A transparent and agile workflow ensuring project success.</p>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 uppercase tracking-tight">Our Development Process</h2>
+          <p className="text-slate-500 font-medium leading-relaxed">A transparent and agile workflow ensuring project success.</p>
         </div>
 
         <div className="relative">
           {/* Vertical Line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-gray-800 -translate-x-1/2"></div>
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-slate-200 -translate-x-1/2"></div>
           
           <div className="space-y-12">
             {steps.map((step, i) => (
@@ -41,8 +41,8 @@ export default function Timeline() {
                 }`}
               >
                 {/* Connector dot */}
-                <div className="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-gray-900 border-4 border-gray-800 -translate-x-1/2 flex items-center justify-center z-10 transition-colors duration-300">
-                  <div className="w-2 h-2 rounded-full bg-cyan-500"></div>
+                <div className="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-white border-4 border-slate-200 -translate-x-1/2 flex items-center justify-center z-10 transition-colors duration-300 shadow-2xs">
+                  <div className="w-2 h-2 rounded-full bg-blue-600"></div>
                 </div>
 
                 {/* Content Box */}
@@ -51,13 +51,19 @@ export default function Timeline() {
                 >
                   <div 
                     onClick={() => setActiveStep(activeStep === step.id ? null : step.id)}
-                    className="p-6 bg-gray-900/50 backdrop-blur-sm border border-white/5 rounded-2xl cursor-pointer hover:border-cyan-500/30 hover:bg-gray-800/50 transition-all duration-300 group shadow-lg"
+                    className={`p-6 border rounded-2xl cursor-pointer transition-all duration-300 group shadow-sm ${
+                      activeStep === step.id 
+                        ? 'bg-blue-50/40 border-blue-200 shadow-md scale-[1.01]' 
+                        : 'bg-slate-50 border-slate-200/80 hover:border-blue-200 hover:bg-white hover:shadow-md'
+                    }`}
                   >
                     <div className={`flex items-center gap-4 ${i % 2 === 0 ? 'md:justify-end' : ''}`}>
-                      <div className="p-3 bg-gray-800 rounded-xl group-hover:bg-cyan-500/20 transition-colors">
-                        <step.icon className="w-6 h-6 text-cyan-400" />
+                      <div className={`p-3 border rounded-xl transition-colors ${
+                        activeStep === step.id ? 'bg-blue-500 text-white border-blue-400' : 'bg-white border-slate-200 text-blue-600 group-hover:bg-blue-50'
+                      }`}>
+                        <step.icon className="w-6 h-6" />
                       </div>
-                      <h4 className="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">{step.title}</h4>
+                      <h4 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{step.title}</h4>
                     </div>
                     
                     <motion.div 
@@ -65,7 +71,7 @@ export default function Timeline() {
                       animate={{ height: activeStep === step.id ? 'auto' : 0, opacity: activeStep === step.id ? 1 : 0 }}
                       className="overflow-hidden"
                     >
-                      <p className="text-gray-400 mt-4 leading-relaxed">{step.desc}</p>
+                      <p className="text-slate-500 mt-4 leading-relaxed text-sm font-medium">{step.desc}</p>
                     </motion.div>
                   </div>
                 </div>

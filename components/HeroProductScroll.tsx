@@ -283,7 +283,7 @@ export default function HeroProductScroll() {
             <div className="pt-2">
               <a 
                 href="/products" 
-                className="px-6 py-3 rounded-lg font-bold text-sm bg-blue-600 hover:bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-200 inline-flex items-center gap-2"
+                className="px-6 py-3 rounded-lg font-bold text-sm bg-black hover:bg-neutral-900 text-white border border-white/15 shadow-lg transition-all duration-200 inline-flex items-center gap-2"
               >
                 View All Products <ArrowRight className="w-4 h-4" />
               </a>

@@ -36,7 +36,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   }, [isInView, value]);
 
   return (
-    <div ref={ref} className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 mb-2">
+    <div ref={ref} className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-2">
       {count}{suffix}
     </div>
   );
@@ -44,7 +44,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export default function StatsSection() {
   return (
-    <section className="bg-gray-950 py-20 border-t border-white/5 relative z-20">
+    <section className="bg-white py-20 border-t border-slate-200/80 relative z-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
           {stats.map((stat, i) => (
@@ -54,10 +54,10 @@ export default function StatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="p-6 rounded-2xl bg-gray-900/40 border border-white/5 backdrop-blur-sm"
+              className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 backdrop-blur-xs shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-300"
             >
               <Counter value={stat.value} suffix={stat.suffix} />
-              <div className="text-gray-400 font-medium text-sm md:text-base uppercase tracking-wider">{stat.label}</div>
+              <div className="text-slate-500 font-bold text-xs md:text-sm uppercase tracking-wider">{stat.label}</div>
             </motion.div>
           ))}
         </div>

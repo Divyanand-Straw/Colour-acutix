@@ -12,13 +12,13 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-gray-950 relative overflow-hidden border-t border-white/5">
-      <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-gray-950 to-transparent z-10 pointer-events-none"></div>
-      <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-gray-950 to-transparent z-10 pointer-events-none"></div>
+    <section className="py-24 bg-white relative overflow-hidden border-t border-slate-200/80 z-10">
+      <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+      <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
       <div className="text-center mb-16 relative z-20">
-        <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Client Testimonials</h2>
-        <p className="text-gray-400">Hear from the enterprises that trust our solutions.</p>
+        <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 uppercase tracking-tight">Client Testimonials</h2>
+        <p className="text-slate-500 font-medium">Hear from the enterprises that trust our solutions.</p>
       </div>
 
       <div className="flex relative w-full overflow-hidden">
@@ -28,18 +28,18 @@ export default function Testimonials() {
           transition={{ repeat: Infinity, ease: 'linear', duration: 50 }}
         >
           {[...testimonials, ...testimonials, ...testimonials].map((t, i) => (
-            <div key={i} className="w-80 md:w-96 p-8 bg-gray-900/60 backdrop-blur-xl border border-white/5 rounded-3xl shrink-0 hover:border-cyan-500/30 transition-colors shadow-lg">
-              <div className="flex text-yellow-500 mb-4">
+            <div key={i} className="w-80 md:w-96 p-8 bg-slate-50 border border-slate-200/80 rounded-3xl shrink-0 hover:border-blue-200 hover:bg-white transition-colors duration-300 shadow-sm hover:shadow-md">
+              <div className="flex text-amber-500 mb-4">
                 {[...Array(t.rating)].map((_, j) => <Star key={j} className="w-4 h-4 fill-current" />)}
               </div>
-              <p className="text-gray-300 mb-6 leading-relaxed text-sm italic">&quot;{t.feedback}&quot;</p>
+              <p className="text-slate-600 mb-6 leading-relaxed text-sm font-medium italic">&ldquo;{t.feedback}&rdquo;</p>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-gray-800 border border-gray-700 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                <div className="w-12 h-12 bg-white border border-slate-200 rounded-full flex items-center justify-center text-slate-700 font-bold text-lg shadow-2xs">
                   {t.name.charAt(0)}
                 </div>
                 <div>
-                  <h5 className="text-white font-semibold text-sm">{t.name}</h5>
-                  <span className="text-cyan-500 text-xs">{t.company}</span>
+                  <h5 className="text-slate-900 font-bold text-sm">{t.name}</h5>
+                  <span className="text-blue-600 text-xs font-semibold">{t.company}</span>
                 </div>
               </div>
             </div>

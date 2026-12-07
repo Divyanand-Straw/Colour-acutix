@@ -10,7 +10,7 @@ import {
 
 const techs = [
   { name: 'React', icon: SiReact, color: 'text-[#61DAFB]' },
-  { name: 'Next.js', icon: SiNextdotjs, color: 'text-white' },
+  { name: 'Next.js', icon: SiNextdotjs, color: 'text-slate-900' },
   { name: 'Angular', icon: SiAngular, color: 'text-[#DD0031]' },
   { name: 'Vue', icon: SiVuedotjs, color: 'text-[#4FC08D]' },
   { name: 'Node.js', icon: SiNodedotjs, color: 'text-[#339933]' },
@@ -33,13 +33,13 @@ const techs = [
 
 export default function TechStackMarquee() {
   return (
-    <section className="bg-gray-950 py-20 overflow-hidden border-t border-b border-white/5 relative">
-      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-gray-950 to-transparent z-10 pointer-events-none"></div>
-      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-gray-950 to-transparent z-10 pointer-events-none"></div>
+    <section className="bg-slate-50 py-20 overflow-hidden border-t border-b border-slate-200/80 relative">
+      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none"></div>
+      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none"></div>
 
       <div className="text-center mb-10 relative z-20">
-        <h3 className="text-2xl font-bold text-white mb-2">Our Technology Stack</h3>
-        <p className="text-gray-400">Powered by the best-in-class modern tools.</p>
+        <h3 className="text-2xl font-bold text-slate-900 mb-2">Our Technology Stack</h3>
+        <p className="text-slate-500 font-medium">Powered by the best-in-class modern tools.</p>
       </div>
 
       <div className="flex relative w-full overflow-hidden">
@@ -50,9 +50,9 @@ export default function TechStackMarquee() {
         >
           {/* Double map to ensure seamless looping without glitch */}
           {[...techs, ...techs, ...techs, ...techs].map((tech, i) => (
-            <div key={i} className="inline-flex flex-col items-center gap-3 grayscale hover:grayscale-0 opacity-50 hover:opacity-100 transition-all duration-300">
+            <div key={i} className="inline-flex flex-col items-center gap-3 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300">
               <tech.icon className={`w-12 h-12 ${tech.color}`} />
-              <span className="text-xs text-gray-500 font-medium">{tech.name}</span>
+              <span className="text-xs text-slate-500 font-semibold">{tech.name}</span>
             </div>
           ))}
         </motion.div>

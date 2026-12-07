@@ -14,7 +14,7 @@ const servicesData = [
     size: 'large',
     icon: Code,
     image: '/images/services/custom_software.png',
-    description: 'Develop secure, scalable, and user-friendly software tailored to your business requirements. We build web applications, desktop applications, and enterprise solutions that streamline operations and improve productivity.',
+    description: 'Develop secure, scalable, and user-friendly software tailored to your requirements. We build web applications, desktop applications, and enterprise solutions that streamline operations and improve productivity.',
     features: ['Custom Web Applications', 'Desktop Software', 'Enterprise Solutions', 'API Development', 'Third-Party Integrations'],
     tech: ['React', 'Node.js', 'PostgreSQL', 'Next.js'],
     benefits: 'Increase efficiency and reduce operational costs.',
@@ -126,7 +126,7 @@ const servicesData = [
     size: 'small',
     icon: BarChart,
     image: '/images/services/data_analytics.png',
-    description: 'Convert business data into meaningful insights using powerful dashboards and interactive reports.',
+    description: 'Convert business data into meaningful insights using dashboards and interactive reports.',
     features: ['Real-time Dashboard', 'Business Reports', 'KPI Monitoring', 'Export to PDF & Excel', 'Custom Reports'],
     tech: ['PowerBI', 'Tableau', 'Metabase'],
     benefits: 'Make data-driven decisions.',
@@ -186,11 +186,11 @@ export default function ServicesBentoGrid() {
   );
 
   return (
-    <section className="py-24 bg-gray-950 relative" id="services-bento">
+    <section className="py-24 bg-white relative z-10" id="services-bento">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Our Services</h2>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 uppercase tracking-tight">Our Services</h2>
           
           {/* Filter Chips */}
           <div className="flex flex-wrap justify-center gap-3">
@@ -198,10 +198,10 @@ export default function ServicesBentoGrid() {
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
                   activeFilter === cat 
-                    ? 'bg-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.5)]' 
-                    : 'bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 border border-gray-800'
+                    ? 'bg-blue-600 text-white shadow-sm' 
+                    : 'bg-slate-50 text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-slate-200'
                 }`}
               >
                 {cat}
@@ -213,7 +213,7 @@ export default function ServicesBentoGrid() {
         {/* Bento Grid */}
         <motion.div layout className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[280px]">
           <AnimatePresence>
-            {filteredServices.map((service, i) => {
+            {filteredServices.map((service) => {
               const Icon = service.icon;
               return (
                 <motion.div
@@ -225,52 +225,59 @@ export default function ServicesBentoGrid() {
                   key={service.id}
                   id={`service-${service.id}`}
                   onClick={() => setExpandedCard(service.id)}
-                  className={`group relative rounded-3xl p-8 bg-gray-900/50 backdrop-blur-md border border-white/5 cursor-pointer overflow-hidden transition-all duration-500 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] hover:-translate-y-2 hover:border-cyan-500/30 ${
+                  className={`group relative rounded-3xl p-8 bg-slate-50 border border-slate-200/80 cursor-pointer overflow-hidden transition-all duration-500 hover:shadow-md hover:-translate-y-2 hover:border-blue-200 hover:bg-white flex flex-col justify-between ${
                     service.size === 'large' ? 'md:col-span-2 lg:col-span-2 row-span-2' :
                     service.size === 'medium' ? 'md:col-span-2 lg:col-span-2 row-span-1' :
                     'col-span-1 row-span-1'
                   }`}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                  {/* Hover background gradient glow */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
                   
-                  {service.image && (
-                    <div className="absolute inset-0 z-0 opacity-50 group-hover:opacity-80 transition-opacity duration-500">
+                  {/* Clean Mockup Frame on Bottom Right */}
+                  {service.image && service.size !== 'small' && (
+                    <div className="absolute bottom-0 right-0 w-[42%] h-[68%] rounded-tl-2xl border-t border-l border-slate-200/80 bg-white overflow-hidden shadow-xs transition-all duration-500 group-hover:shadow-md group-hover:scale-[1.03] group-hover:-translate-x-1 group-hover:-translate-y-1 origin-bottom-right z-0">
                       <Image 
                         src={service.image} 
                         alt={service.title} 
                         fill 
-                        className="object-cover"
+                        className="object-cover object-left-top p-1 bg-slate-50"
                       />
-                      <div className="absolute inset-0 bg-gray-950/50"></div>
                     </div>
                   )}
                   
-                  <div className="relative z-20 flex flex-col h-full">
-                    <div className="mb-auto">
-                      <div className="w-14 h-14 rounded-2xl bg-gray-800 border border-gray-700 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
-                        <Icon className="w-7 h-7 text-cyan-400" />
+                  <div className={`relative z-20 flex flex-col h-full justify-between ${
+                    service.image && service.size !== 'small' ? 'max-w-[54%]' : 'w-full'
+                  }`}>
+                    <div>
+                      <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-2xs">
+                        <Icon className="w-7 h-7 text-blue-600" />
                       </div>
-                      <h3 className={`font-bold text-white mb-2 ${service.size === 'large' ? 'text-3xl' : 'text-xl'}`}>
+                      <h3 className={`font-extrabold text-slate-900 mb-2 leading-snug group-hover:text-blue-600 transition-colors ${
+                        service.size === 'large' ? 'text-3xl' : 'text-xl'
+                      }`}>
                         {service.title}
                       </h3>
-                      <p className="text-gray-400 text-sm line-clamp-3 mb-4">
+                      <p className="text-slate-500 text-sm line-clamp-3 mb-4 font-medium leading-relaxed">
                         {service.description}
                       </p>
                     </div>
 
-                    {service.size !== 'small' && (
-                      <div className="flex flex-wrap gap-2 mt-4">
-                        {service.features.map(f => (
-                          <span key={f} className="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full border border-gray-700">
-                            {f}
-                          </span>
-                        ))}
+                    <div>
+                      {service.size !== 'small' && (
+                        <div className="flex flex-wrap gap-2 mt-4">
+                          {service.features.slice(0, 3).map(f => (
+                            <span key={f} className="px-3 py-1 bg-white text-slate-600 text-xs rounded-full border border-slate-200 font-medium">
+                              {f}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      
+                      <div className="mt-6 flex items-center text-blue-600 text-sm font-semibold group-hover:text-blue-700">
+                        Learn More
+                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" />
                       </div>
-                    )}
-                    
-                    <div className="mt-6 flex items-center text-cyan-400 text-sm font-semibold group-hover:text-cyan-300">
-                      Learn More
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" />
                     </div>
                   </div>
                 </motion.div>
@@ -286,7 +293,7 @@ export default function ServicesBentoGrid() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
               onClick={() => setExpandedCard(null)}
             >
               <motion.div 
@@ -294,56 +301,56 @@ export default function ServicesBentoGrid() {
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 20 }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-gray-900 border border-gray-800 rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl relative"
+                className="bg-white border border-slate-200 rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl relative text-slate-800"
               >
                 {servicesData.filter(s => s.id === expandedCard).map(s => (
                   <div key={s.id} className="p-8 md:p-12">
                     <button 
                       onClick={() => setExpandedCard(null)}
-                      className="absolute top-6 right-6 p-2 bg-gray-800 hover:bg-gray-700 text-white rounded-full transition-colors"
+                      className="absolute top-6 right-6 p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full transition-colors cursor-pointer"
                     >
                       <X className="w-6 h-6" />
                     </button>
                     
                     <div className="flex items-center gap-4 mb-8">
-                      <div className="w-16 h-16 rounded-2xl bg-gray-800 border border-gray-700 flex items-center justify-center">
-                        <s.icon className="w-8 h-8 text-cyan-400" />
+                      <div className="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                        <s.icon className="w-8 h-8 text-blue-600" />
                       </div>
                       <div>
-                        <span className="text-cyan-400 text-sm font-semibold uppercase tracking-wider">{s.category}</span>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white mt-1">{s.title}</h2>
+                        <span className="text-blue-600 text-xs font-bold uppercase tracking-wider">{s.category}</span>
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1 uppercase tracking-tight">{s.title}</h2>
                       </div>
                     </div>
 
-                    <p className="text-gray-300 text-lg mb-8 leading-relaxed">{s.description}</p>
+                    <p className="text-slate-600 text-lg mb-8 leading-relaxed font-medium">{s.description}</p>
                     
                     <div className="grid md:grid-cols-2 gap-8 mb-8">
-                      <div className="bg-gray-800/50 p-6 rounded-2xl border border-gray-700">
-                        <h4 className="text-white font-semibold mb-4">Technology Stack</h4>
+                      <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h4 className="text-slate-900 font-bold mb-4">Technology Stack</h4>
                         <div className="flex flex-wrap gap-2">
                           {s.tech.map(t => (
-                            <span key={t} className="px-3 py-1 bg-gray-950 text-gray-300 text-sm rounded-lg border border-gray-800">
+                            <span key={t} className="px-3 py-1 bg-white text-slate-700 text-sm rounded-lg border border-slate-200 shadow-3xs">
                               {t}
                             </span>
                           ))}
                         </div>
                       </div>
-                      <div className="bg-gray-800/50 p-6 rounded-2xl border border-gray-700">
-                        <h4 className="text-white font-semibold mb-4">Business Benefits</h4>
-                        <p className="text-gray-300 text-sm">{s.benefits}</p>
+                      <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h4 className="text-slate-900 font-bold mb-4">Business Benefits</h4>
+                        <p className="text-slate-600 text-sm font-medium leading-relaxed">{s.benefits}</p>
                       </div>
                     </div>
 
                     <div className="mb-10">
-                      <h4 className="text-white font-semibold mb-4">Development Workflow</h4>
-                      <div className="p-4 bg-gray-950 rounded-xl border border-gray-800">
-                        <p className="text-cyan-400 text-sm font-mono">{s.workflow}</p>
+                      <h4 className="text-slate-900 font-bold mb-4">Development Workflow</h4>
+                      <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <p className="text-blue-600 text-sm font-mono font-semibold">{s.workflow}</p>
                       </div>
-                      <p className="text-gray-400 text-sm mt-3">Estimated Timeline: <span className="text-white">{s.timeline}</span></p>
+                      <p className="text-slate-500 text-sm mt-3 font-semibold">Estimated Timeline: <span className="text-slate-800 font-bold">{s.timeline}</span></p>
                     </div>
 
                     <div className="flex justify-end">
-                      <button className="px-8 py-3 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-semibold shadow-lg transition-colors">
+                      <button className="px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold shadow-md shadow-blue-500/10 transition-colors cursor-pointer">
                         Get Quote
                       </button>
                     </div>
