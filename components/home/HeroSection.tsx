@@ -14,31 +14,23 @@ import {
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-sky-50/80 via-white to-amber-50/60 pt-32 pb-24 md:pt-40 md:pb-32">
+    <section className="relative overflow-hidden bg-gradient-to-br from-sky-50/80 via-white to-amber-50/60 pt-28 pb-14 md:pt-32 md:pb-16">
       {/* Background decoration */}
       <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:32px_32px] opacity-45 pointer-events-none" />
       <div className="absolute top-1/4 left-0 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full bg-[#5EC6D9]/20 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 translate-x-1/4 w-[40rem] h-[40rem] rounded-full bg-[#FFD98A]/25 blur-[120px] pointer-events-none" />
 
       <div className="container mx-auto px-4 max-w-7xl relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+
           {/* Left Side: Headline, description, CTA, trust badges */}
-          <div className="lg:col-span-6 flex flex-col space-y-8">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-950 border border-neutral-800 text-xs font-semibold text-neutral-100 tracking-wide w-fit shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#5EC6D9]" />
-              <span>SaaS &amp; Enterprise Product Suite</span>
-            </div>
-            
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-8">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 leading-[1.15] font-sans">
               We Architect{' '}
               <span className="font-extrabold text-[#0E7490]">
                 Scalable SaaS Platforms
               </span>{' '}
-              — Engineered for{' '}
-              <span className="underline decoration-[#E6A93B] decoration-4 underline-offset-8">
-                Enterprise Ambition.
-              </span>
+              Engineered for Enterprise Ambition.
             </h1>
 
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl font-medium">
@@ -47,7 +39,7 @@ export default function HeroSection() {
 
             {/* Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/products" className="group px-8 py-4 rounded-xl bg-gradient-to-r from-[#0E7490] to-[#0284C7] text-white font-semibold hover:from-[#0C5F76] hover:to-[#0369A1] shadow-lg shadow-cyan-600/25 hover:shadow-cyan-700/35 transition-all duration-300 flex items-center justify-center gap-2">
+              <Link href="/products" className="group px-8 py-4 rounded-xl bg-[#0B1F3A] text-white font-semibold hover:bg-[#132E52] shadow-lg shadow-[#0B1F3A]/25 hover:shadow-[#0B1F3A]/35 transition-all duration-300 flex items-center justify-center gap-2">
                 Explore Products
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
               </Link>
@@ -75,33 +67,27 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Side: Tech Visual Beside Headline */}
-          <div className="lg:col-span-6 relative flex items-center justify-center">
+          {/* Right Side: Transparent PNG Portrait Merged Seamlessly with Background */}
+          <div className="lg:col-span-6 relative flex items-start justify-center lg:-mt-6">
+            <div className="absolute inset-0 bg-radial from-[#5EC6D9]/20 via-transparent to-transparent blur-3xl pointer-events-none" />
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-              className="w-full max-w-[580px] rounded-3xl overflow-hidden border border-cyan-200/80 bg-white shadow-2xl shadow-cyan-900/10"
+              transition={{ duration: 0.7, ease: 'easeOut' }}
+              className="relative w-full h-[430px] sm:h-[520px] lg:h-[600px]"
+              style={{
+                maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+              }}
             >
-              <div className="relative w-full aspect-[16/10]">
-                <Image
-                  src="/images/hero-tech.jpg"
-                  alt="Scalable SaaS cloud architecture and enterprise analytics ecosystem"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 580px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="px-5 py-3.5 bg-white/95 border-t border-cyan-100 flex items-center justify-between text-xs sm:text-sm">
-                <span className="font-bold text-neutral-900 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#0E7490]" />
-                  Cloud-Native SaaS Architecture
-                </span>
-                <span className="px-3 py-1 rounded-full bg-cyan-50 text-[#0E7490] font-semibold border border-cyan-200 text-xs">
-                  99.99% Uptime SLA
-                </span>
-              </div>
+              <Image
+                src="/images/hero-girl.png"
+                alt="Enterprise software leader"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-contain object-top"
+              />
             </motion.div>
           </div>
 

@@ -1,16 +1,16 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Stethoscope, GraduationCap, Building2, ShoppingBag, Factory, Truck, Home, Landmark } from 'lucide-react';
+import Image from 'next/image';
 
 const industries = [
-  { name: 'Healthcare', icon: Stethoscope, color: 'group-hover:text-blue-600' },
-  { name: 'Education', icon: GraduationCap, color: 'group-hover:text-amber-600' },
-  { name: 'Finance', icon: Building2, color: 'group-hover:text-emerald-600' },
-  { name: 'Retail', icon: ShoppingBag, color: 'group-hover:text-rose-600' },
-  { name: 'Manufacturing', icon: Factory, color: 'group-hover:text-orange-600' },
-  { name: 'Logistics', icon: Truck, color: 'group-hover:text-sky-600' },
-  { name: 'Real Estate', icon: Home, color: 'group-hover:text-purple-600' },
-  { name: 'Government', icon: Landmark, color: 'group-hover:text-slate-700' }
+  { name: 'Healthcare', image: '/images/industries/healthcare.jpg', color: 'group-hover:text-blue-600' },
+  { name: 'Education', image: '/seminar_jit.jpg', color: 'group-hover:text-amber-600' },
+  { name: 'Finance', image: '/images/industries/finance.jpg', color: 'group-hover:text-emerald-600' },
+  { name: 'Retail', image: '/images/industries/retail.jpg', color: 'group-hover:text-rose-600' },
+  { name: 'Manufacturing', image: '/images/industries/manufacturing.jpg', color: 'group-hover:text-orange-600' },
+  { name: 'Logistics', image: '/images/industries/logistics.jpg', color: 'group-hover:text-sky-600' },
+  { name: 'Real Estate', image: '/images/industries/real-estate.jpg', color: 'group-hover:text-purple-600' },
+  { name: 'Government', image: '/images/industries/government.jpg', color: 'group-hover:text-slate-700' }
 ];
 
 export default function IndustryExpertise() {
@@ -24,19 +24,25 @@ export default function IndustryExpertise() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           {industries.map((ind, i) => (
-            <motion.div 
+            <motion.div
               key={ind.name}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
               whileHover={{ y: -5, scale: 1.02 }}
-              className="p-6 md:p-8 bg-slate-50 border border-slate-200/80 rounded-3xl flex flex-col items-center justify-center gap-4 hover:bg-white hover:border-blue-200 transition-all group cursor-pointer shadow-sm hover:shadow-md"
+              className="p-4 md:p-5 bg-slate-50 border border-slate-200/80 rounded-3xl flex flex-col items-center justify-between gap-4 hover:bg-white hover:border-cyan-300 transition-all group cursor-pointer shadow-sm hover:shadow-md"
             >
-              <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center border border-slate-200 transition-all duration-300 shadow-2xs group-hover:border-slate-300">
-                <ind.icon className={`w-8 h-8 text-slate-400 transition-colors duration-300 ${ind.color}`} />
+              <div className="relative w-full h-36 sm:h-40 rounded-2xl overflow-hidden border border-slate-200/70 bg-white">
+                <Image
+                  src={ind.image}
+                  alt={ind.name}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-              <h4 className="text-slate-700 font-bold text-center group-hover:text-blue-600 transition-colors">{ind.name}</h4>
+              <h4 className={`text-slate-800 font-bold text-center transition-colors ${ind.color}`}>{ind.name}</h4>
             </motion.div>
           ))}
         </div>

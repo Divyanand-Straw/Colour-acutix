@@ -35,9 +35,9 @@ const Header = () => {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="fixed top-4 left-0 w-full z-50 px-4 sm:px-6 lg:px-8 pointer-events-none">
-      <div ref={headerRef} className="mx-auto max-w-7xl pointer-events-auto">
-        <div className="flex items-center justify-between h-16 sm:h-[72px] px-4 sm:px-6 lg:px-8 rounded-full bg-black/95 backdrop-blur-md border border-white/10 shadow-xl shadow-black/25 transition-all duration-300">
+    <header className="fixed top-4 left-0 w-full z-50 px-4 pointer-events-none">
+      <div ref={headerRef} className="mx-auto w-full max-w-md sm:max-w-xl lg:w-fit lg:max-w-5xl pointer-events-auto">
+        <div className="flex items-center justify-between lg:justify-center lg:gap-6 h-14 sm:h-16 px-4 sm:px-6 rounded-full bg-[#06132B]/95 backdrop-blur-md border border-blue-300/15 shadow-xl shadow-[#06132B]/30 transition-all duration-300">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
@@ -47,24 +47,23 @@ const Header = () => {
                 width={80}
                 height={68}
                 priority
-                className="h-11 sm:h-12 w-auto object-contain"
+                className="h-10 sm:h-11 w-auto object-contain"
               />
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
-                    isActive
-                      ? 'bg-white/15 text-white shadow-inner'
-                      : 'text-neutral-300 hover:text-white hover:bg-white/10'
-                  }`}
+                  className={`relative whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition-all duration-200 ${isActive
+                    ? 'bg-white/15 text-white shadow-inner'
+                    : 'text-neutral-300 hover:text-white hover:bg-white/10'
+                    }`}
                 >
                   {item.name}
                 </Link>
@@ -88,7 +87,7 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 rounded-3xl bg-black/95 backdrop-blur-lg border border-white/10 shadow-2xl shadow-black/30 p-3">
+          <div className="lg:hidden mt-3 rounded-3xl bg-[#06132B]/95 backdrop-blur-lg border border-blue-300/15 shadow-2xl shadow-[#06132B]/35 p-3">
             <div className="space-y-1">
               {NAV_LINKS.map((item) => {
                 const isActive = pathname === item.href;
@@ -96,11 +95,10 @@ const Header = () => {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`block px-4 py-2.5 rounded-full text-sm font-semibold transition-colors duration-150 text-center ${
-                      isActive
-                        ? 'bg-white/15 text-white'
-                        : 'text-neutral-300 hover:text-white hover:bg-white/10'
-                    }`}
+                    className={`block px-4 py-2.5 rounded-full text-sm font-semibold transition-colors duration-150 text-center ${isActive
+                      ? 'bg-white/15 text-white'
+                      : 'text-neutral-300 hover:text-white hover:bg-white/10'
+                      }`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.name}

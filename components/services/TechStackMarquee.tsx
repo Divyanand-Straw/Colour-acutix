@@ -50,9 +50,9 @@ export default function TechStackMarquee() {
         >
           {/* Double map to ensure seamless looping without glitch */}
           {[...techs, ...techs, ...techs, ...techs].map((tech, i) => (
-            <div key={i} className="inline-flex flex-col items-center gap-3 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300">
+            <div key={i} className="inline-flex flex-col items-center gap-3 hover:scale-110 transition-transform duration-300">
               <tech.icon className={`w-12 h-12 ${tech.color}`} />
-              <span className="text-xs text-slate-500 font-semibold">{tech.name}</span>
+              <span className="text-xs text-slate-700 font-semibold">{tech.name}</span>
             </div>
           ))}
         </motion.div>

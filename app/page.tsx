@@ -3,11 +3,9 @@
 import React from 'react';
 import HeroSection from '@/components/home/HeroSection';
 import FeaturedProducts from '@/components/home/FeaturedProducts';
+import AcademicAlliance from '@/components/home/AcademicAlliance';
 import ServicesPreview from '@/components/home/ServicesPreview';
-import SuccessMetrics from '@/components/home/SuccessMetrics';
 import IndustriesWeServe from '@/components/home/IndustriesWeServe';
-import DevelopmentProcess from '@/components/home/DevelopmentProcess';
-import WhyChooseUs from '@/components/home/WhyChooseUs';
 import TechStack from '@/components/home/TechStack';
 import Testimonials from '@/components/home/Testimonials';
 import CollaborationPreview from '@/components/home/CollaborationPreview';
@@ -22,20 +20,14 @@ export default function Home() {
       {/* 3. Featured Products */}
       <FeaturedProducts />
 
+      {/* Academic Alliance & Incubation */}
+      <AcademicAlliance />
+
       {/* 4. Services Preview */}
       <ServicesPreview />
 
-      {/* 5. Success Metrics Statistics */}
-      <SuccessMetrics />
-
       {/* 6. Industries We Serve */}
       <IndustriesWeServe />
-
-      {/* 7. Enterprise Software Development Process */}
-      <DevelopmentProcess />
-
-      {/* 8. Why Choose Acutix */}
-      <WhyChooseUs />
 
       {/* 9. Technology Stack Marquee */}
       <TechStack />

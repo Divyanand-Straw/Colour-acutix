@@ -1,14 +1,38 @@
 'use client';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Zap, Maximize, HeadphonesIcon, Users, Clock } from 'lucide-react';
+import Image from 'next/image';
 
 const reasons = [
-  { title: 'Secure Architecture', icon: ShieldCheck, desc: 'Enterprise-grade security built into every layer of your application.' },
-  { title: 'Agile Development', icon: Zap, desc: 'Iterative approach ensuring flexibility and rapid delivery of features.' },
-  { title: 'Scalable Solutions', icon: Maximize, desc: 'Cloud-native architectures that grow effortlessly with your business.' },
-  { title: 'Dedicated Support', icon: HeadphonesIcon, desc: '24/7 technical support and maintenance to keep your systems running.' },
-  { title: 'Experienced Engineers', icon: Users, desc: 'Top-tier talent with years of experience across multiple tech stacks.' },
-  { title: 'Fast Delivery', icon: Clock, desc: 'Optimized workflows to ensure on-time delivery without compromising quality.' },
+  {
+    title: 'Secure Architecture',
+    image: '/images/why-choose/secure-architecture.jpg',
+    desc: 'Enterprise-grade security built into every layer of your application.'
+  },
+  {
+    title: 'Agile Development',
+    image: '/images/why-choose/agile-development.jpg',
+    desc: 'Iterative approach ensuring flexibility and rapid delivery of features.'
+  },
+  {
+    title: 'Scalable Solutions',
+    image: '/images/why-choose/scalable-solutions.jpg',
+    desc: 'Cloud-native architectures that grow effortlessly with your business.'
+  },
+  {
+    title: 'Dedicated Support',
+    image: '/images/why-choose/dedicated-support.jpg',
+    desc: '24/7 technical support and maintenance to keep your systems running.'
+  },
+  {
+    title: 'Experienced Engineers',
+    image: '/images/why-choose/experienced-engineers.jpg',
+    desc: 'Top-tier talent with years of experience across multiple tech stacks.'
+  },
+  {
+    title: 'Fast Delivery',
+    image: '/images/why-choose/fast-delivery.jpg',
+    desc: 'Optimized workflows to ensure on-time delivery without compromising quality.'
+  },
 ];
 
 export default function WhyChooseUs() {
@@ -24,20 +48,26 @@ export default function WhyChooseUs() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {reasons.map((reason, i) => (
-            <motion.div 
+            <motion.div
               key={reason.title}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
               whileHover={{ y: -5 }}
-              className="p-8 bg-slate-50 border border-slate-200/80 rounded-3xl hover:border-blue-200 hover:bg-white hover:shadow-md transition-all duration-300 group shadow-sm"
+              className="p-6 bg-slate-50 border border-slate-200/80 rounded-3xl hover:border-cyan-300 hover:bg-white hover:shadow-lg transition-all duration-300 group shadow-sm flex flex-col"
             >
-              <div className="w-14 h-14 bg-white border border-slate-200 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 group-hover:scale-110 transition-transform duration-300 shadow-2xs">
-                <reason.icon className="w-7 h-7 text-blue-600 group-hover:text-indigo-600 transition-colors" />
+              <div className="relative w-full h-48 rounded-2xl overflow-hidden mb-6 border border-slate-200/70 bg-white">
+                <Image
+                  src={reason.image}
+                  alt={reason.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">{reason.title}</h3>
-              <p className="text-slate-500 leading-relaxed text-sm font-medium">{reason.desc}</p>
+              <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-[#0E7490] transition-colors">{reason.title}</h3>
+              <p className="text-slate-600 leading-relaxed text-sm font-medium">{reason.desc}</p>
             </motion.div>
           ))}
         </div>

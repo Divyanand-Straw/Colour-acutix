@@ -36,7 +36,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   }, [isInView, value]);
 
   return (
-    <div ref={ref} className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-2">
+    <div ref={ref} className="text-4xl md:text-5xl font-extrabold text-black mb-2">
       {count}{suffix}
     </div>
   );
@@ -57,7 +57,7 @@ export default function StatsSection() {
               className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 backdrop-blur-xs shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-300"
             >
               <Counter value={stat.value} suffix={stat.suffix} />
-              <div className="text-slate-500 font-bold text-xs md:text-sm uppercase tracking-wider">{stat.label}</div>
+              <div className="text-black font-bold text-xs md:text-sm uppercase tracking-wider">{stat.label}</div>
             </motion.div>
           ))}
         </div>
