@@ -27,8 +27,8 @@ import {
 } from 'lucide-react';
 import { sendForm } from '../lib/sendForm';
 
-type JobCategory = 'Engineering' | 'Design' | 'Cloud & DevOps';
-type JobTypeFilter = 'All' | 'Full Time' | 'Onsite';
+type JobCategory = 'Engineering' | 'Design' | 'Cloud & DevOps' | 'Internship';
+type JobTypeFilter = 'All' | 'Full Time' | 'Onsite' | 'Internship';
 
 interface JobOpening {
   id: string;
@@ -36,7 +36,7 @@ interface JobOpening {
   category: JobCategory;
   experience: string;
   rawExperienceLabel: string;
-  employmentType: 'Full Time';
+  employmentType: 'Full Time' | 'Internship';
   workMode: 'Chennai' | 'Onsite · Chennai';
   location: string;
   summary: string;
@@ -118,6 +118,31 @@ const JOB_OPENINGS: JobOpening[] = [
     ],
     icon: CloudCog,
   },
+  {
+    id: 'student-internship-program',
+    title: 'Student Internship Program',
+    category: 'Internship',
+    experience: 'Pre-final & Final Year Students',
+    rawExperienceLabel: 'Students & Freshers, Internship',
+    employmentType: 'Internship',
+    workMode: 'Chennai',
+    location: 'Chennai, India',
+    summary:
+      'Hands-on training on live commercial projects in Web Development, AI Tools, and UI/UX with mentorship',
+    responsibilities: [
+      'Contribute directly to live, commercial-grade Web Development, AI Tools, and UI/UX projects alongside Acutix engineers.',
+      'Master modern full-stack architectures including Next.js, React, Node.js, Flutter, and AWS cloud workflows.',
+      'Participate in structured code reviews, sprint standups, and final-year research or project mentorship.',
+      'Build verified production portfolio deliverables with personalized guidance and placement preparation.',
+    ],
+    qualifications: [
+      'Pre-final or final-year university students and emerging tech talent eager for practical software execution.',
+      'Foundational knowledge in programming, web technologies (HTML/CSS/JavaScript/React), or UI/UX design principles.',
+      'Strong curiosity, collaborative mindset, and commitment to continuous hands-on learning.',
+      'Prior academic or personal project work demonstrating problem-solving initiative.',
+    ],
+    icon: GraduationCap,
+  },
 ];
 
 const JOB_CATEGORIES: ('All' | JobCategory)[] = [
@@ -125,9 +150,10 @@ const JOB_CATEGORIES: ('All' | JobCategory)[] = [
   'Engineering',
   'Design',
   'Cloud & DevOps',
+  'Internship',
 ];
 
-const JOB_TYPES: JobTypeFilter[] = ['All', 'Full Time', 'Onsite'];
+const JOB_TYPES: JobTypeFilter[] = ['All', 'Full Time', 'Onsite', 'Internship'];
 
 const PERKS = [
   {
@@ -156,11 +182,48 @@ const PERKS = [
   },
 ];
 
-const GALLERY_IMAGES = Array.from({ length: 8 }, (_, i) => ({
-  src: `/gallery_0${i + 1}.jpg`,
-  alt: `Acutix team meetup and workplace culture moment ${i + 1}`,
-  caption: `Tech Meetups & Company Life — 0${i + 1}`,
-}));
+const GALLERY_IMAGES = [
+  {
+    src: '/gallery_01.jpg',
+    alt: 'Acutix team meetup and workplace culture moment 1',
+    caption: 'Tech Meetups & Company Life — 01',
+  },
+  {
+    src: '/gallery_02.jpg',
+    alt: 'Acutix team meetup and workplace culture moment 2',
+    caption: 'Tech Meetups & Company Life — 02',
+  },
+  {
+    src: '/images/gallery/gallery_07.jpg',
+    alt: 'Acutix team meetup and workplace culture moment 3',
+    caption: 'Tech Meetups & Company Life — 03',
+  },
+  {
+    src: '/gallery_04.jpg',
+    alt: 'Acutix team meetup and workplace culture moment 4',
+    caption: 'Tech Meetups & Company Life — 04',
+  },
+  {
+    src: '/images/gallery/gallery_05.jpg',
+    alt: 'Acutix team meetup and workplace culture moment 5',
+    caption: 'Tech Meetups & Company Life — 05',
+  },
+  {
+    src: '/images/gallery/gallery_06.jpg',
+    alt: 'Acutix team meetup and workplace culture moment 6',
+    caption: 'Tech Meetups & Company Life — 06',
+  },
+  {
+    src: '/images/gallery/gallery_03.jpg',
+    alt: 'Acutix team meetup and workplace culture moment 7',
+    caption: 'Tech Meetups & Company Life — 07',
+  },
+  {
+    src: '/images/gallery/gallery_08.jpg',
+    alt: 'Acutix team meetup and workplace culture moment 8',
+    caption: 'Tech Meetups & Company Life — 08',
+  },
+];
 
 const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -209,7 +272,8 @@ const CareersSection = () => {
       const matchesType =
         selectedJobType === 'All' ||
         (selectedJobType === 'Full Time' && job.employmentType === 'Full Time') ||
-        (selectedJobType === 'Onsite' && job.workMode.includes('Onsite'));
+        (selectedJobType === 'Onsite' && job.workMode.includes('Onsite')) ||
+        (selectedJobType === 'Internship' && job.employmentType === 'Internship');
       if (!matchesCategory || !matchesType) return false;
       if (!q) return true;
       return (
@@ -362,42 +426,123 @@ const CareersSection = () => {
       }}
     >
       {/* 1. Hero Section */}
-      <section className="pt-36 pb-20 sm:pt-44 sm:pb-24 border-b border-[#E5E5E5]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      <section className="pt-36 pb-16 sm:pt-44 sm:pb-24 border-b border-[#E5E5E5] overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            {/* Left Side: Heading, description & Explore Opportunities CTA (unchanged copy) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: EASE_SMOOTH }}
-              className="lg:col-span-8"
+              className="lg:col-span-6 space-y-6"
             >
-              <span className="inline-block text-xs font-bold uppercase tracking-[0.22em] text-[#0E7490] mb-5">
+              <span className="inline-block text-xs font-bold uppercase tracking-[0.22em] text-[#0E7490]">
                 CAREERS AT ACUTIX
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#111111] leading-[1.06] mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#111111] leading-[1.06]">
                 Build Your Future With Acutix
               </h1>
-              <p className="text-lg sm:text-xl text-[#555555] leading-relaxed max-w-2xl">
+              <p className="text-lg sm:text-xl text-[#555555] leading-relaxed max-w-xl">
                 Build the future of technology with us. Join a product-driven engineering and design team in Chennai creating scalable SaaS platforms and impactful enterprise software.
               </p>
+
+              <div className="pt-2 flex flex-wrap items-center gap-5">
+                <a
+                  href="#open-positions"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#111111] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-black"
+                >
+                  <span>Explore Opportunities</span>
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <p className="text-xs font-medium text-[#666666]">
+                  {JOB_OPENINGS.length} open positions · Chennai, India
+                </p>
+              </div>
             </motion.div>
 
+            {/* Right Side: Immersive Asymmetrical Editorial Team Collaboration Composition */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1, ease: EASE_SMOOTH }}
-              className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col lg:items-end gap-4"
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.8, ease: EASE_SMOOTH }}
+              className="lg:col-span-6 relative flex items-center justify-center lg:justify-end"
             >
-              <a
-                href="#open-positions"
-                className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#111111] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-black"
-              >
-                <span>Explore Opportunities</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <p className="text-xs font-medium text-[#666666] lg:text-right">
-                {JOB_OPENINGS.length} open positions · Chennai, India
-              </p>
+              {/* Inline SVG organic flowing clip-path definition */}
+              <svg width="0" height="0" className="absolute" aria-hidden="true">
+                <defs>
+                  <clipPath id="careers-hero-organic-mask" clipPathUnits="objectBoundingBox">
+                    <path d="M 0.14,0.05 C 0.36,-0.02 0.72,0.01 0.94,0.10 C 1.02,0.32 1.00,0.70 0.92,0.90 C 0.76,1.02 0.36,0.98 0.12,0.92 C -0.02,0.76 0.05,0.48 0.03,0.26 C 0.02,0.14 0.06,0.08 0.14,0.05 Z" />
+                  </clipPath>
+                </defs>
+              </svg>
+
+              <div className="relative w-full max-w-[560px] lg:max-w-[600px]">
+                {/* Minimal Floating Label positioned cleanly above the curve */}
+                <motion.div
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: EASE_SMOOTH }}
+                  className="mb-3 flex items-center gap-2.5"
+                >
+                  <span className="h-px w-6 bg-[#111111]" aria-hidden="true" />
+                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-[#111111]">
+                    EXPLORE YOUR NEXT CHAPTER
+                  </span>
+                </motion.div>
+
+                <div className="relative w-full aspect-[16/11]">
+                  {/* Subtle editorial contour line behind for depth (no box or border) */}
+                  <svg
+                    viewBox="0 0 600 412"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-3 w-[calc(100%+1.5rem)] h-[calc(100%+1.5rem)] text-[#CCCCCC]"
+                  >
+                    <path
+                      d="M 98,28 C 245,-4 445,16 558,72 C 602,175 582,300 526,374 C 392,418 175,402 64,354"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      strokeDasharray="4 6"
+                    />
+                  </svg>
+
+                  {/* Organically masked team collaboration photograph with crystal-clear contrast and soft perimeter fade */}
+                  <div
+                    className="relative w-full h-full overflow-hidden"
+                    style={{
+                      clipPath: 'url(#careers-hero-organic-mask)',
+                      WebkitMaskImage:
+                        'radial-gradient(ellipse 94% 92% at 52% 50%, #000000 76%, rgba(0,0,0,0.7) 90%, transparent 100%)',
+                      maskImage:
+                        'radial-gradient(ellipse 94% 92% at 52% 50%, #000000 76%, rgba(0,0,0,0.7) 90%, transparent 100%)',
+                    }}
+                  >
+                    <Image
+                      src="/images/careers-team.jpg"
+                      alt="Acutix engineering and product team collaborating around a meeting table"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 600px"
+                      className="object-cover object-[center_55%] scale-[1.04] contrast-[1.04]"
+                    />
+                  </div>
+                </div>
+
+                {/* Small Elegant Editorial Typography Overlay anchored along the lower-left edge */}
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.35, ease: EASE_SMOOTH }}
+                  className="mt-3 sm:mt-2 relative z-10 max-w-[300px] sm:max-w-[340px] border-l-2 border-[#111111] pl-3.5 py-0.5 bg-white"
+                >
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#111111] leading-relaxed">
+                    EVERY JOURNEY STARTS WITH AN OPPORTUNITY.
+                  </p>
+                </motion.div>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -620,8 +765,8 @@ const CareersSection = () => {
                 'col-span-1 md:col-span-4 aspect-[4/3]',
                 'col-span-1 md:col-span-4 aspect-[4/3]',
                 'col-span-2 md:col-span-4 aspect-[4/3]',
-                'col-span-1 md:col-span-5 aspect-[4/3] md:aspect-auto md:h-full',
-                'col-span-1 md:col-span-7 aspect-[16/10]',
+                'col-span-2 md:col-span-6 aspect-[16/9]',
+                'col-span-2 md:col-span-6 aspect-[16/9]',
               ][idx];
 
               return (
