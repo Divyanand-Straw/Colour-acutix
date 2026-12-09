@@ -68,8 +68,8 @@ export default async function ProductDetailPage({
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: product.name,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
+    applicationCategory: product.applicationCategory ?? 'BusinessApplication',
+    operatingSystem: product.operatingSystem ?? 'Web',
     description: product.seoDescription,
     publisher: {
       '@type': 'Organization',

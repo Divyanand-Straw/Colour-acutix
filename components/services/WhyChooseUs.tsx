@@ -57,7 +57,7 @@ export default function WhyChooseUs() {
               whileHover={{ y: -5 }}
               className="p-6 bg-slate-50 border border-slate-200/80 rounded-3xl hover:border-cyan-300 hover:bg-white hover:shadow-lg transition-all duration-300 group shadow-sm flex flex-col"
             >
-              <div className="relative w-full h-48 rounded-2xl overflow-hidden mb-6 border border-slate-200/70 bg-white">
+              <div className="relative w-full h-48 rounded-2xl overflow-hidden mb-6 border border-slate-800/30 bg-slate-950">
                 <Image
                   src={reason.image}
                   alt={reason.title}

@@ -3,7 +3,8 @@ export type ProductSlug =
   | 'gympad'
   | 'aculabs'
   | 'motorconsult'
-  | 'boxcare';
+  | 'boxcare'
+  | 'thai-seyali';
 
 export interface ProductValueProp {
   number?: string;
@@ -43,7 +44,15 @@ export interface ProductLandingData {
   themeColor: 'rose' | 'blue' | 'cyan' | 'amber' | 'purple';
   deviceVariant: 'laptop' | 'tablet';
   image: string;
+  imageFit?: 'cover' | 'contain';
+  wideScreen?: boolean;
   statusBadge?: string;
+  applicationCategory?: string;
+  operatingSystem?: string;
+  distinctionNote?: {
+    title: string;
+    description: string;
+  };
   hero: {
     eyebrow: string;
     headline: string;
@@ -83,6 +92,20 @@ export interface ProductLandingData {
         intro?: string;
         steps: ProductWorkflowStep[];
       };
+  secondarySpecialSection?:
+    | {
+        kind: 'bullets';
+        heading: string;
+        intro?: string;
+        bullets: string[];
+        note?: string;
+      }
+    | {
+        kind: 'workflow';
+        heading: string;
+        intro?: string;
+        steps: ProductWorkflowStep[];
+      };
   faqs: {
     heading: string;
     items: ProductFAQ[];
@@ -105,7 +128,9 @@ export const PRODUCTS_LANDING_DATA: Record<ProductSlug, ProductLandingData> = {
     canonicalPath: '/products/ferticare',
     themeColor: 'rose',
     deviceVariant: 'laptop',
-    image: '/ascas.png',
+    image: '/images/products/ferticare.png',
+    imageFit: 'contain',
+    wideScreen: true,
     hero: {
       eyebrow: 'FERTILITY CENTRE MANAGEMENT PLATFORM',
       headline:
@@ -1032,7 +1057,7 @@ export const PRODUCTS_LANDING_DATA: Record<ProductSlug, ProductLandingData> = {
     canonicalPath: '/products/boxcare',
     themeColor: 'purple',
     deviceVariant: 'laptop',
-    image: '/03.jpg',
+    image: '/images/products/boxcare.jpg',
     hero: {
       eyebrow: 'PACKAGING & E-COMMERCE PLATFORM',
       headline:
@@ -1281,6 +1306,288 @@ export const PRODUCTS_LANDING_DATA: Record<ProductSlug, ProductLandingData> = {
       secondaryCta: {
         label: 'Launch 3D Builder',
         href: '#box-builder',
+      },
+    },
+  },
+  'thai-seyali': {
+    slug: 'thai-seyali',
+    name: 'Thai Seyali',
+    seoTitle: 'Thai Seyali – ASCAS Fertility Clinic Patient Mobile App | Acutix',
+    seoDescription:
+      'Thai Seyali is a patient-focused mobile application for ASCAS Fertility Clinic, helping patients access appointments, IVF/IUI milestones, prescriptions, medication reminders, and medical reports.',
+    canonicalPath: '/products/thai-seyali',
+    themeColor: 'rose',
+    deviceVariant: 'tablet',
+    image: '/images/products/thai-seyali.png',
+    statusBadge: 'Patient Mobile App',
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'Android, iOS',
+    distinctionNote: {
+      title: 'Patient-Facing Mobile Application — Not a Doctor or Hospital Admin System',
+      description:
+        'Thai Seyali is built exclusively for patients to stay informed and organised alongside ASCAS Fertility Clinic care. Doctors and clinical staff continue using the clinic’s designated clinical EMR systems for medical records, prescriptions, and treatment decisions, and patients cannot independently alter clinical records.',
+    },
+    hero: {
+      eyebrow: 'ASCAS FERTILITY CARE | PATIENT MOBILE APPLICATION',
+      headline: 'Thai Seyali – Your Fertility Care Journey, Connected.',
+      descriptions: [
+        'Thai Seyali is a patient-focused mobile application designed to make fertility care more accessible, organised and convenient. It connects patients with their fertility treatment journey by bringing appointments, prescriptions, medical reports, treatment updates and important healthcare information into one convenient mobile experience.',
+        'Designed to complement ASCAS Fertility Clinic’s existing digital healthcare ecosystem, Thai Seyali helps patients stay informed, follow their care schedules and access important treatment-related information.',
+      ],
+      primaryCta: {
+        label: 'Explore the App',
+        href: '#modules',
+      },
+      secondaryCta: {
+        label: 'Contact ASCAS',
+        href: '/contact?subject=Thai%20Seyali%20Patient%20Mobile%20App',
+      },
+    },
+    valueProposition: {
+      heading: 'Your Fertility Care. Everything You Need in One Place.',
+      items: [
+        {
+          number: '01',
+          title: 'Stay Connected with Your Treatment',
+          description:
+            'Access relevant treatment information, IVF and IUI journey updates, appointment details and clinic-provided records through a centralised patient experience.',
+        },
+        {
+          number: '02',
+          title: 'Never Miss Important Care Activities',
+          description:
+            'Stay informed about appointments, prescribed medication schedules and important treatment-related notifications through organised reminders.',
+        },
+        {
+          number: '03',
+          title: 'Access Your Healthcare Information',
+          description:
+            'View clinic-released prescriptions, laboratory reports, scan records, discharge summaries and other authorised medical documents from your mobile device.',
+        },
+      ],
+    },
+    overview: {
+      heading: 'A More Connected Experience for Every Step of Your Fertility Journey',
+      paragraphs: [
+        'Fertility treatment involves multiple appointments, consultations, investigations, medications and important milestones. Keeping track of all this information can become challenging for patients.',
+        'Thai Seyali aims to simplify this experience by providing a dedicated mobile platform that connects patients with their fertility care information from ASCAS Fertility Clinic.',
+        'From appointment details and treatment updates to prescriptions and medical reports, the application brings important patient-facing information into one accessible environment. It complements the clinic’s existing website and clinical record systems, helping patients stay informed without replacing the clinical systems used by healthcare professionals.',
+      ],
+      supportingStatement:
+        'Your treatment journey. Your healthcare information. One connected experience.',
+      highlights: [
+        'Patient-focused mobile experience (not a doctor management portal)',
+        'Authorised access to clinic-released records & PDFs',
+        'Clinic-approved IVF & IUI journey milestones',
+        'English & Tamil language support planned for accessibility',
+      ],
+    },
+    modules: {
+      heading: 'Everything You Need to Stay Connected with Your Fertility Care',
+      items: [
+        {
+          number: '01',
+          title: 'Patient Registration & Secure Login',
+          description:
+            'Designed to provide a dedicated patient onboarding and authentication experience, supporting phone-based OTP authentication and account sessions with patient identity linked to the clinic’s existing patient records.',
+        },
+        {
+          number: '02',
+          title: 'Personalised Patient Dashboard',
+          description:
+            'Designed as a centralised home screen where patients can access upcoming appointments, recent updates, available reports, prescribed medications and relevant treatment activities.',
+        },
+        {
+          number: '03',
+          title: 'Fertility Journey & Treatment Tracking',
+          description:
+            'Helps patients understand their fertility care journey through organised treatment milestones and clinic-approved IVF and IUI progress updates presented in an easy-to-follow timeline.',
+        },
+        {
+          number: '04',
+          title: 'Appointment Management',
+          description:
+            'Designed to let patients view upcoming appointments and access appointment history through a connected experience with the clinic’s existing website and scheduling system.',
+        },
+        {
+          number: '05',
+          title: 'Prescriptions & Medication Reminders',
+          description:
+            'Supports authorised access to clinic-issued prescriptions and prescribed medication schedules, along with reminders based on clinic-authorised instructions to help patients stay on schedule.',
+        },
+        {
+          number: '06',
+          title: 'Medical Reports & Documents',
+          description:
+            'Provides authorised patient access to clinic-released laboratory reports, scan reports, IVF/IUI records, discharge summaries and medical documents with PDF viewing and downloads where available.',
+        },
+        {
+          number: '07',
+          title: 'Billing & Invoice Access',
+          description:
+            'Planned capability to provide a patient-facing view of available bills and invoices generated through the clinic’s existing billing system, with downloadable documents subject to clinic integration.',
+        },
+        {
+          number: '08',
+          title: 'Notifications & Important Updates',
+          description:
+            'Designed to keep patients informed about upcoming appointments, prescribed medication reminders, newly released reports and clinic-related updates through organised notifications.',
+        },
+        {
+          number: '09',
+          title: 'Language & Patient Accessibility',
+          description:
+            'Designed to support English and Tamil language options so patients can access and understand their fertility care information more comfortably.',
+        },
+      ],
+    },
+    roles: {
+      heading: 'Designed Around the Needs of Every Patient',
+      items: [
+        {
+          role: 'Patients Undergoing Fertility Treatment',
+          description:
+            'Access relevant treatment updates, appointments, prescriptions and clinic-released medical reports through one dedicated patient mobile application.',
+        },
+        {
+          role: 'Patients Undergoing IVF & IUI',
+          description:
+            'Follow clinic-provided treatment milestones and access relevant updates throughout their IVF and IUI fertility care journey.',
+        },
+        {
+          role: 'Patients Managing Regular Appointments',
+          description:
+            'View upcoming appointment details, access appointment history and stay informed about upcoming visits to ASCAS Fertility Clinic.',
+        },
+        {
+          role: 'Patients Following Medication Schedules',
+          description:
+            'Access prescribed medication instructions and receive authorised reminders designed to help maintain consistent medication routines.',
+        },
+      ],
+    },
+    specialSection: {
+      kind: 'workflow',
+      heading: 'From Your First Login to Every Important Treatment Milestone',
+      intro:
+        'A connected patient experience structured step by step around authorised ASCAS Fertility Clinic records.',
+      steps: [
+        {
+          step: '01',
+          title: 'Get Started',
+          description:
+            'Access the application through secure login and connect with your registered clinic identity.',
+        },
+        {
+          step: '02',
+          title: 'Explore Your Dashboard',
+          description:
+            'View upcoming appointments, recent updates, available reports and key patient information.',
+        },
+        {
+          step: '03',
+          title: 'Follow Your Fertility Journey',
+          description:
+            'Access clinic-provided IVF and IUI treatment milestones and relevant journey updates.',
+        },
+        {
+          step: '04',
+          title: 'Stay on Top of Appointments',
+          description:
+            'View upcoming appointment schedules and access previous clinic visit history.',
+        },
+        {
+          step: '05',
+          title: 'Access Prescriptions & Reports',
+          description:
+            'View authorised prescriptions, laboratory reports, scan records and released medical documents.',
+        },
+        {
+          step: '06',
+          title: 'Follow Medication Schedules',
+          description:
+            'Receive reminders based on prescribed medication instructions authorised by the clinic.',
+        },
+        {
+          step: '07',
+          title: 'Stay Informed',
+          description:
+            'Receive important updates and notifications related to your fertility care journey.',
+        },
+      ],
+    },
+    secondarySpecialSection: {
+      kind: 'bullets',
+      heading: 'Your Mobile App, Connected with ASCAS Clinic Services',
+      intro:
+        'Thai Seyali is designed to complement the existing ASCAS Fertility Clinic website and clinical information systems, subject to clinic integration and authorised patient access.',
+      bullets: [
+        'Patient registration and identity synchronisation',
+        'Appointment information synchronisation',
+        'Access to clinic-released prescriptions and medical records',
+        'Availability of laboratory and scan reports',
+        'Discharge summary and document access',
+        'Billing and invoice visibility (subject to integration)',
+        'Medication schedule and notification coordination',
+      ],
+      note: 'Important: The existing ASCAS clinic EMR remains the authoritative source for clinical records, prescriptions and treatment decisions. Thai Seyali presents authorised patient-facing information without independently modifying clinical records or prescriptions.',
+    },
+    faqs: {
+      heading: 'Frequently Asked Questions About Thai Seyali',
+      items: [
+        {
+          question: 'What is Thai Seyali?',
+          answer:
+            'Thai Seyali is a patient-facing mobile application for ASCAS Fertility Clinic, designed to help patients access appointments, treatment information, prescriptions, reports and important healthcare updates.',
+        },
+        {
+          question: 'Can patients track their fertility treatment journey?',
+          answer:
+            'The application is designed to provide access to clinic-approved IVF and IUI treatment milestones and relevant journey updates.',
+        },
+        {
+          question: 'Can patients view their medical reports through the application?',
+          answer:
+            'Yes. The planned patient experience includes access to authorised laboratory reports, scan records, discharge summaries and other clinic-released medical documents.',
+        },
+        {
+          question: 'Can patients access their prescriptions?',
+          answer:
+            'Patients can access prescriptions issued by the clinic through the connected patient experience, subject to record availability and authorised access.',
+        },
+        {
+          question: 'Does Thai Seyali provide medication reminders?',
+          answer:
+            'The application is designed to support medication reminders based on schedules and instructions authorised by the clinic.',
+        },
+        {
+          question: 'Can patients manage their appointments?',
+          answer:
+            'The application is designed to connect with ASCAS appointment information so patients can view upcoming appointments and appointment history.',
+        },
+        {
+          question: 'Does the application support Tamil?',
+          answer:
+            'Tamil and English language support are part of the intended patient experience to improve accessibility.',
+        },
+        {
+          question: 'Is Thai Seyali a doctor management application?',
+          answer:
+            'No. Thai Seyali is specifically designed for patients. Doctors and clinical staff continue using the clinic’s designated clinical systems to manage medical records, prescriptions and treatment decisions.',
+        },
+      ],
+    },
+    finalCta: {
+      headline: 'Your Fertility Journey Deserves a More Connected Experience.',
+      description:
+        'Stay informed, access important healthcare information and keep track of your fertility care journey with Thai Seyali, the patient-focused mobile application from ASCAS Fertility Clinic.',
+      primaryCta: {
+        label: 'Discover Thai Seyali',
+        href: '#app-preview',
+      },
+      secondaryCta: {
+        label: 'Contact ASCAS Fertility Clinic',
+        href: '/contact?subject=Thai%20Seyali%20ASCAS%20Fertility%20Clinic',
       },
     },
   },

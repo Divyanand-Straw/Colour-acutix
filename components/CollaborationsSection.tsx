@@ -357,6 +357,7 @@ export default function CollaborationsSection() {
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const gallerySectionRef = useRef<HTMLElement | null>(null);
+  const isFirstGalleryRender = useRef(true);
 
   const filteredPhotos = useMemo(() => {
     if (galleryCategory === 'All') return GALLERY_PHOTOS;
@@ -396,15 +397,29 @@ export default function CollaborationsSection() {
   };
 
   useEffect(() => {
+    if (isFirstGalleryRender.current) {
+      isFirstGalleryRender.current = false;
+      return;
+    }
+    const carousel = carouselRef.current;
     const activeThumb = thumbnailRefs.current[safeActiveIndex];
-    if (activeThumb) {
-      activeThumb.scrollIntoView({
+    if (carousel && activeThumb) {
+      const targetLeft =
+        activeThumb.offsetLeft - (carousel.clientWidth - activeThumb.clientWidth) / 2;
+      carousel.scrollTo({
+        left: Math.max(0, targetLeft),
         behavior: 'smooth',
-        inline: 'nearest',
-        block: 'nearest',
       });
     }
   }, [safeActiveIndex]);
+
+  useEffect(() => {
+    if (lightboxOpen || filteredPhotos.length <= 1) return;
+    const timer = window.setInterval(() => {
+      goToNextPhoto();
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, [lightboxOpen, filteredPhotos.length, goToNextPhoto]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -463,7 +478,7 @@ export default function CollaborationsSection() {
   return (
     <div className="bg-white text-[#111111] selection:bg-[#111111] selection:text-white">
       {/* 1. HERO SECTION */}
-      <section className="border-b border-[#E5E5E5] bg-white pt-16 pb-20 lg:pt-24 lg:pb-24">
+      <section className="border-b border-[#E5E5E5] bg-white pt-28 pb-16 lg:pt-28 lg:pb-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <RevealBlock>
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5 mb-10">
@@ -476,7 +491,7 @@ export default function CollaborationsSection() {
               </span>
             </div>
 
-            <div className="grid lg:grid-cols-12 gap-12 items-end">
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-8">
                 <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-semibold tracking-[-0.03em] leading-[1.04] text-[#111111]">
                   Building Partnerships.{' '}

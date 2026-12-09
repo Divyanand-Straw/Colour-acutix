@@ -104,14 +104,14 @@ export default function HeroSection() {
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="relative w-full max-w-[380px] sm:max-w-[400px] aspect-[935/1024] rounded-3xl overflow-hidden shadow-2xl shadow-slate-900/20 border border-slate-200/80 bg-black"
+              className="relative w-full max-w-[350px] sm:max-w-[370px] aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl shadow-slate-900/15 border border-slate-200/80 bg-slate-100"
             >
               <Image
                 src="/images/services-hero-team.jpg"
-                alt="Software engineering team collaborating on enterprise digital solutions"
+                alt="Team collaborating on enterprise digital solutions around a laptop"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 400px"
+                sizes="(max-width: 1024px) 100vw, 370px"
                 className="object-cover"
               />
             </motion.div>

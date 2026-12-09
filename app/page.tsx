@@ -7,7 +7,7 @@ import AcademicAlliance from '@/components/home/AcademicAlliance';
 import ServicesPreview from '@/components/home/ServicesPreview';
 import IndustriesWeServe from '@/components/home/IndustriesWeServe';
 import TechStack from '@/components/home/TechStack';
-import Testimonials from '@/components/home/Testimonials';
+// import Testimonials from '@/components/home/Testimonials';
 import CollaborationPreview from '@/components/home/CollaborationPreview';
 import FinalCTA from '@/components/home/FinalCTA';
 
@@ -32,8 +32,8 @@ export default function Home() {
       {/* 9. Technology Stack Marquee */}
       <TechStack />
 
-      {/* 10. Testimonials Carousel */}
-      <Testimonials />
+      {/* 10. Testimonials Carousel (hidden as of now) */}
+      {/* <Testimonials /> */}
 
       {/* 11. Academic Collaboration Preview */}
       <CollaborationPreview />

@@ -23,7 +23,8 @@ const products = [
   {
     id: 'ferticare',
     name: 'FertiCare Suite',
-    image: '/ascas.png',
+    image: '/images/products/ferticare.png',
+    fit: 'contain' as const,
     accentColor: 'purple',
     link: '/products/ferticare',
   },
@@ -44,7 +45,7 @@ const products = [
   {
     id: 'box-care',
     name: 'BoxCare',
-    image: '/03.jpg',
+    image: '/images/products/boxcare.jpg',
     accentColor: 'emerald',
     link: '/products/boxcare',
   },
@@ -112,13 +113,23 @@ export default function FeaturedProducts() {
               >
                 <div>
                   {/* Product Image */}
-                  <div className={`relative h-52 w-full rounded-xl mb-5 overflow-hidden border transition-colors duration-300 ${styles.imageWrap}`}>
+                  <div
+                    className={`relative h-52 w-full rounded-xl mb-5 overflow-hidden border transition-colors duration-300 ${
+                      'fit' in product && product.fit === 'contain'
+                        ? 'bg-white border-purple-200/80'
+                        : styles.imageWrap
+                    }`}
+                  >
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`${
+                        'fit' in product && product.fit === 'contain'
+                          ? 'object-contain bg-white'
+                          : 'object-cover'
+                      } transition-transform duration-500 group-hover:scale-105`}
                     />
                   </div>
 

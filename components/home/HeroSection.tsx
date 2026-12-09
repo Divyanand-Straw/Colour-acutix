@@ -25,12 +25,16 @@ export default function HeroSection() {
 
           {/* Left Side: Headline, description, CTA, trust badges */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-8">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 leading-[1.15] font-sans">
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-neutral-950 leading-[1.18] font-sans">
               We Architect{' '}
               <span className="font-extrabold text-[#0E7490]">
-                Scalable SaaS Platforms
+                Scalable
+                <br className="hidden lg:inline" />{' '}
+                SaaS Platforms
               </span>{' '}
-              Engineered for Enterprise Ambition.
+              Engineered
+              <br className="hidden lg:inline" />{' '}
+              for Enterprise Ambition.
             </h1>
 
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl font-medium">

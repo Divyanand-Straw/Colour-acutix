@@ -12,6 +12,7 @@ import {
   Car,
   Package,
   Beaker,
+  Smartphone,
 } from 'lucide-react';
 import DeviceShowcase from '@/components/products/DeviceShowcase';
 
@@ -23,7 +24,9 @@ const products = [
     tagline: 'Fertility Centre Management Platform',
     shortDesc:
       'An integrated fertility centre management platform connecting patient administration, IVF/ICSI/IUI treatment workflows, embryology laboratories, operation theatres, and multi-branch financials.',
-    image: '/ascas.png',
+    image: '/images/products/ferticare.png',
+    fit: 'contain' as const,
+    wideScreen: true,
     themeColor: 'rose',
     href: '/products/ferticare',
     ctaLabel: 'Learn More',
@@ -77,11 +80,26 @@ const products = [
     tagline: 'Packaging & E-Commerce Platform',
     shortDesc:
       'An integrated packaging procurement and e-commerce platform uniting standard corrugated cartons, custom-printed boxes, interactive 3D box sizing, wholesale pricing, and order tracking.',
-    image: '/03.jpg',
+    image: '/images/products/boxcare.jpg',
     themeColor: 'purple',
     href: '/products/boxcare',
     ctaLabel: 'Learn More',
     highlights: ['Interactive 3D Box Builder', 'Find My Size Finder', 'Custom Brand Printing', 'Production-to-Delivery Tracking'],
+  },
+  {
+    id: 'thai-seyali',
+    name: 'Thai Seyali',
+    icon: <Smartphone className="w-9 h-9 text-rose-600" />,
+    tagline: 'ASCAS Fertility Care · Patient Mobile App',
+    statusBadge: 'Patient Mobile App',
+    shortDesc:
+      'A patient-focused digital healthcare mobile app for ASCAS Fertility Clinic, connecting patients with appointments, IVF/IUI milestones, prescriptions, medication reminders, and medical reports.',
+    image: '/images/products/thai-seyali.png',
+    themeColor: 'rose',
+    href: '/products/thai-seyali',
+    ctaLabel: 'Learn More',
+    techStack: ['React Native', 'Android', 'iOS', 'OTP Auth'],
+    highlights: ['Patient Dashboard & Timeline', 'IVF & IUI Milestones', 'Prescriptions & Med Reminders', 'English & Tamil Support'],
   },
   {
     id: 'clinic-cms',
@@ -168,6 +186,8 @@ const ProductSection = () => {
                       name={product.name}
                       variant={pIdx % 2 === 0 ? 'laptop' : 'tablet'}
                       techStack={product.techStack}
+                      fit={'fit' in product ? product.fit : undefined}
+                      wideScreen={'wideScreen' in product ? product.wideScreen : undefined}
                     />
                   </motion.div>
 

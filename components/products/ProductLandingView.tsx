@@ -15,6 +15,7 @@ import {
 import type { ProductLandingData } from '@/data/productsLanding';
 import DeviceShowcase from '@/components/products/DeviceShowcase';
 import BoxBuilderPreview from '@/components/products/BoxBuilderPreview';
+import ThaiSeyaliPreview from '@/components/products/ThaiSeyaliPreview';
 
 const THEME_ACCENTS: Record<
   ProductLandingData['themeColor'],
@@ -139,6 +140,8 @@ export default function ProductLandingView({ product }: { product: ProductLandin
                 image={product.image}
                 name={product.name}
                 variant={product.deviceVariant}
+                fit={product.imageFit}
+                wideScreen={product.wideScreen}
               />
             </div>
           </div>
@@ -208,6 +211,16 @@ export default function ProductLandingView({ product }: { product: ProductLandin
                   {product.overview.supportingStatement}
                 </p>
               )}
+              {product.distinctionNote && (
+                <div className="rounded-2xl bg-rose-50/75 border border-rose-200 p-5 space-y-1.5">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-rose-700">
+                    {product.distinctionNote.title}
+                  </p>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    {product.distinctionNote.description}
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="lg:col-span-5">
@@ -234,6 +247,9 @@ export default function ProductLandingView({ product }: { product: ProductLandin
 
       {/* Interactive 3D Box Builder for Box Care */}
       {product.slug === 'boxcare' && <BoxBuilderPreview />}
+
+      {/* Interactive Mobile App Preview for Thai Seyali */}
+      {product.slug === 'thai-seyali' && <ThaiSeyaliPreview />}
 
       {/* 4. Core Product Modules / Capabilities */}
       <section id="modules" className="py-24 bg-white">
@@ -300,11 +316,12 @@ export default function ProductLandingView({ product }: { product: ProductLandin
           </div>
 
           <div
-            className={`grid gap-6 ${
-              product.roles.items.length === 3
-                ? 'md:grid-cols-3'
+            className={`grid gap-6 ${product.roles.items.length === 3
+              ? 'md:grid-cols-3'
+              : product.roles.items.length === 4
+                ? 'md:grid-cols-2'
                 : 'md:grid-cols-2 lg:grid-cols-3'
-            }`}
+              }`}
           >
             {product.roles.items.map((item) => (
               <div
@@ -381,6 +398,53 @@ export default function ProductLandingView({ product }: { product: ProductLandin
         </div>
       </section>
 
+      {/* Secondary Connected Ecosystem Section (e.g. Clinic EMR Sync) */}
+      {product.secondarySpecialSection && (
+        <section className="py-20 bg-gradient-to-br from-slate-50 via-rose-50/25 to-white border-t border-slate-200/70">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="max-w-3xl mx-auto text-center mb-14 space-y-3">
+              <span
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest border ${accent.eyebrow}`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Connected Clinic Ecosystem
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-[#06132B] tracking-tight">
+                {product.secondarySpecialSection.heading}
+              </h2>
+              {product.secondarySpecialSection.intro && (
+                <p className="text-slate-600 text-base md:text-lg leading-relaxed">
+                  {product.secondarySpecialSection.intro}
+                </p>
+              )}
+            </div>
+
+            {product.secondarySpecialSection.kind === 'bullets' && (
+              <div className="max-w-4xl mx-auto">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {product.secondarySpecialSection.bullets.map((bullet) => (
+                    <div
+                      key={bullet}
+                      className={`flex items-center gap-3 p-5 rounded-2xl border shadow-2xs ${accent.roleCard}`}
+                    >
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <span className="text-sm md:text-base font-bold text-[#06132B]">
+                        {bullet}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                {product.secondarySpecialSection.note && (
+                  <p className="text-center text-sm text-slate-600 mt-6 font-medium max-w-3xl mx-auto leading-relaxed">
+                    {product.secondarySpecialSection.note}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* 7. Frequently Asked Questions */}
       <section className="py-20 bg-slate-50/80 border-t border-slate-200/80">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
@@ -411,9 +475,8 @@ export default function ProductLandingView({ product }: { product: ProductLandin
                   >
                     <h3 className="text-base font-bold text-[#06132B]">{faq.question}</h3>
                     <ChevronDown
-                      className={`w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
+                      className={`w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
                   {isOpen && (
