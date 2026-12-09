@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { 
   ArrowRight, 
@@ -152,12 +153,12 @@ export default function HeroProductScroll() {
             </p>
 
             <div className="flex flex-wrap gap-4 items-center mt-8">
-              <a 
+              <Link 
                 href="/contact" 
                 className="px-6 py-3 rounded-lg font-bold text-sm bg-[#f97316] text-black shadow-lg hover:scale-105 transition duration-200 flex items-center gap-2"
               >
                 Explore B2B Solutions <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -216,18 +217,18 @@ export default function HeroProductScroll() {
             </div>
 
             <div className="flex flex-wrap gap-4 items-center mt-8">
-              <a 
+              <Link 
                 href="/services" 
                 className="px-6 py-3 rounded-lg font-bold text-sm bg-emerald-500 text-black shadow-lg hover:scale-105 transition duration-200 inline-flex items-center gap-2"
               >
                 Our Services <ArrowRight className="w-4 h-4" />
-              </a>
-              <a 
+              </Link>
+              <Link 
                 href="/blogs" 
                 className="px-6 py-3 rounded-lg font-bold text-sm border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 hover:border-emerald-500 transition duration-200 inline-flex items-center gap-2"
               >
                 Read Tech Blogs <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -281,12 +282,12 @@ export default function HeroProductScroll() {
             </div>
 
             <div className="pt-2">
-              <a 
+              <Link 
                 href="/products" 
                 className="px-6 py-3 rounded-lg font-bold text-sm bg-black hover:bg-neutral-900 text-white border border-white/15 shadow-lg transition-all duration-200 inline-flex items-center gap-2"
               >
                 View All Products <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -332,12 +333,12 @@ export default function HeroProductScroll() {
             </div>
 
             <div className="pt-4 flex flex-wrap gap-4 items-center">
-              <a 
+              <Link 
                 href="/careers" 
                 className="px-6 py-3 rounded-lg font-bold text-sm bg-[#ec4899] text-white shadow-lg hover:scale-105 transition duration-200 inline-flex items-center gap-2"
               >
                 Apply for Internship <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
 
             {/* Legacy Core values text row */}

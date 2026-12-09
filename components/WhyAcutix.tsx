@@ -54,13 +54,14 @@ export default function WhyAcutix() {
       { threshold: 0.2 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+    const sectionEl = sectionRef.current;
+    if (sectionEl) {
+      observer.observe(sectionEl);
     }
 
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
+      if (sectionEl) {
+        observer.unobserve(sectionEl);
       }
     };
   }, []);
