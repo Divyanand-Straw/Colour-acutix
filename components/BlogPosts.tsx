@@ -1,159 +1,567 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Calendar, Clock, Search, X } from 'lucide-react';
+import {
+  BLOG_CATEGORIES,
+  BlogCategory,
+  BlogPost,
+  blogPosts,
+} from '@/lib/blogPosts';
 
-const blogPosts = [
-  {
-    image: '/blog_01.jpg',
-    title: 'Why Do We Need an AI Expert System in 2025?',
-    summary:
-      'In 2025, AI expert systems are essential for industries demanding transparency, reliability, and rule-based control. Unlike black-box AI models, expert systems offer explainability, making them ideal for regulated domains like healthcare, finance, and aviation. In areas with limited data but rich domain knowledge — such as civil engineering — expert systems leverage rule-based logic for real-time, auditable decision-making. Their predictable behavior suits safety-critical applications like robotics and aerospace. With the rise of neuro-symbolic AI, these systems blend the strengths of symbolic logic with neural networks, offering both accuracy and accountability.'
-  },
-  {
-    image: '/blog_02.jpg',
-    title: 'What is AIOps and Why It Matters',
-    summary:
-      'AIOps (Artificial Intelligence for IT Operations) transforms how IT environments are managed. By leveraging machine learning on operational data, AIOps automates issue detection, improves monitoring, and enables predictive maintenance. With reduced downtime and enhanced efficiency, businesses benefit from proactive alerts and optimized workflows. To implement AIOps successfully, start with high-quality data, define goals, and promote collaboration between IT and data teams.'
-  },
-  {
-    image: '/blog_03.jpg',
-    title: 'How a Sitemap Helps Google Index Your Website Better',
-    summary:
-      'A sitemap is vital for ensuring your web pages are quickly and accurately indexed by search engines. It informs Google about the structure of your site, helping it discover even deeply nested or newly added pages. By generating and submitting an XML sitemap to Google Search Console, you enhance visibility, improve SEO rankings, and boost discoverability for your most important content.'
-  },
-  {
-    image: '/blog_04.jpg',
-    title: 'How Generative AI Makes Debugging Easier',
-    summary:
-      'Generative AI is reshaping software debugging by simplifying complex error handling. It translates error messages into human-readable explanations, suggests code fixes, and even rewrites functions to handle edge cases. Integrated with IDEs, GenAI offers real-time suggestions, debugging scripts, and testing enhancements. This leads to faster development, cleaner code, and fewer production bugs.'
-  },
-  {
-    image: '/blog_05.jpg',
-    title: 'Is Agentic AI Killing Developer Jobs?',
-    summary:
-      'Agentic AI systems automate repetitive tasks like boilerplate coding, test generation, and performance optimization. They now plan and execute complex development cycles, raising concerns about job security for low-skill roles. However, skilled developers remain crucial — not just as coders but as orchestrators, architects, and domain experts. Future roles will focus on AI-augmented workflows, system design, and cross-domain knowledge integration.'
-  },
-  {
-    image: '/blog_06.jpg',
-    title: '5 AI Tools to Create Websites Effortlessly',
-    summary:
-      'AI is revolutionizing website creation. Tools like WIX ADI and Framer AI offer instant layout generation from prompts. Durable is ideal for small businesses, delivering websites in under 2 minutes. 10Web empowers WordPress users with AI-powered migration and building tools, while Bookmark’s AIDA allows full customization with AI assistance. These tools make web design faster, easier, and more intuitive.'
-  },
-  {
-    image: '/blog_07.jpg',
-    title: 'Acutix Mentorship Program: Learn. Build. Grow.',
-    summary:
-      'Our mentorship program targets pre-final and final-year students with prior internship experience. Students gain hands-on exposure to real-world projects in domains like Web Development, AI Tools, and UI/UX. With personalized mentoring from Acutix experts, certifications, and career networking opportunities, the program enhances resumes and accelerates professional growth. Apply now and take your skills to the next level.'
-  },
-  {
-    image: '/blog_08.jpg',
-    title: 'What Are Large Video Models (LVMs)?',
-    summary:
-      'LVMs are powerful AI models built to process, understand, and generate video content. They handle multimodal inputs — video, audio, and text — enabling sophisticated applications in video summarization, surveillance, and sports analytics. Their temporal awareness allows them to track motion and events over time. Trained on massive datasets, LVMs are revolutionizing how machines understand dynamic visual content.'
-  },
-  {
-    image: '/blog_09.jpg',
-    title: 'Why Choose Node.js Over Spring Boot?',
-    summary:
-      'Node.js excels in real-time, I/O-heavy applications thanks to its non-blocking, event-driven model. Its use of JavaScript across the stack allows rapid development and unified logic. However, Spring Boot is better suited for enterprise systems requiring transaction control, strong type safety, and robust security features. Choose based on your app’s performance, scale, and existing tech stack.'
-  }
-];
+const INITIAL_VISIBLE_COUNT = 5;
+const LOAD_MORE_STEP = 4;
 
 const BlogPosts = () => {
-  const [modalIdx, setModalIdx] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] = useState<'All' | BlogCategory>('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [railTab, setRailTab] = useState<'latest' | 'popular'>('latest');
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
-  return (
-    <section className="bg-gradient-to-br from-white via-gray-50 to-secondary-50 dark:from-gray-900 dark:via-gray-800 dark:to-secondary-900">
-      <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-extrabold text-[#323b42] dark:text-white mb-2 tracking-tight animate-fadeUp drop-shadow-lg flex items-center justify-center gap-2">
-            Latest Insights
-          </h1>
+  const featuredPost = useMemo(
+    () => blogPosts.find((p) => p.featured) ?? blogPosts[0],
+    []
+  );
 
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto animate-fadeIn">
-            Discover the latest trends, insights, and best practices in technology and digital transformation
-          </p>
-        </div>
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {blogPosts.map((post, idx) => (
+  const latestPosts = useMemo(
+    () => blogPosts.filter((p) => p.slug !== featuredPost.slug).slice(0, 4),
+    [featuredPost.slug]
+  );
+
+  const popularPosts = useMemo(
+    () =>
+      [...blogPosts]
+        .filter((p) => typeof p.popularRank === 'number')
+        .sort((a, b) => (a.popularRank ?? 99) - (b.popularRank ?? 99))
+        .slice(0, 4),
+    []
+  );
+
+  const isFiltering = activeCategory !== 'All' || searchQuery.trim().length > 0;
+
+  const filteredPosts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return blogPosts.filter((post) => {
+      if (!isFiltering && post.slug === featuredPost.slug) {
+        return false;
+      }
+      const matchesCategory =
+        activeCategory === 'All' || post.category === activeCategory;
+      if (!matchesCategory) return false;
+      if (!query) return true;
+      return (
+        post.title.toLowerCase().includes(query) ||
+        post.summary.toLowerCase().includes(query) ||
+        post.category.toLowerCase().includes(query) ||
+        post.author.toLowerCase().includes(query)
+      );
+    });
+  }, [activeCategory, featuredPost.slug, isFiltering, searchQuery]);
+
+  const visiblePosts = filteredPosts.slice(0, visibleCount);
+  const remainingCount = Math.max(0, filteredPosts.length - visiblePosts.length);
+
+  const handleCategoryChange = (category: 'All' | BlogCategory) => {
+    setActiveCategory(category);
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  };
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  };
+
+  const resetFilters = () => {
+    setActiveCategory('All');
+    setSearchQuery('');
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  };
+
+  const railPosts = railTab === 'latest' ? latestPosts : popularPosts;
+
+  const renderEditorialCard = (
+    post: BlogPost,
+    layout: 'lead' | 'column' | 'standard' | 'horizontal' | 'banner'
+  ) => {
+    if (layout === 'horizontal' || layout === 'banner') {
+      return (
+        <article key={post.slug} className="group border-t border-[#E5E5E5] pt-7">
+          <Link
+            href={`/blogs/${post.slug}`}
+            className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center"
+          >
             <div
-              key={post.title}
-              className="group relative bg-white dark:bg-gray-900 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300 border border-gray-100 dark:border-gray-800">
-              <div className="relative w-full h-44 overflow-hidden">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  priority={idx < 3}
-                />
+              className={`relative overflow-hidden rounded-md border border-[#E5E5E5] bg-[#F7F7F7] ${
+                layout === 'banner'
+                  ? 'sm:col-span-5 aspect-[16/10]'
+                  : 'sm:col-span-5 aspect-[4/3]'
+              }`}
+            >
+              <Image
+                src={post.image}
+                alt={post.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 40vw"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+
+            <div className="sm:col-span-7 flex flex-col justify-between space-y-3">
+              <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em]">
+                <span className="text-[#0E7490]">{post.category}</span>
+                <span className="text-[#CCCCCC]">/</span>
+                <span className="text-[#666666] font-medium">{post.readTime}</span>
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                  {post.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-6">{post.summary}</p>
-                <button
-                  className="inline-flex items-center text-[#a52a2a] font-semibold hover:underline text-base transition-colors duration-200 focus:outline-none cursor-pointer"
-                  onClick={() => setModalIdx(idx)}>
-                  Read More
-                  <svg
-                    className="ml-2 w-5 h-5"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      fillRule="evenodd"
-                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </button>
+
+              <h3
+                className={`font-bold tracking-tight text-[#111111] leading-snug group-hover:underline decoration-1 underline-offset-4 ${
+                  layout === 'banner' ? 'text-2xl sm:text-3xl' : 'text-xl'
+                }`}
+              >
+                {post.title}
+              </h3>
+
+              <p
+                className={`text-sm text-[#555555] leading-relaxed ${
+                  layout === 'banner' ? 'line-clamp-3 max-w-2xl' : 'line-clamp-3'
+                }`}
+              >
+                {post.summary}
+              </p>
+
+              <div className="pt-1 flex items-center justify-between text-xs text-[#666666]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5" />
+                  {post.publishedAt}
+                </span>
+                <span className="inline-flex items-center gap-1 font-semibold text-[#111111] group-hover:translate-x-0.5 transition-transform">
+                  Read Article <ArrowRight className="h-3.5 w-3.5" />
+                </span>
               </div>
             </div>
-          ))}
-        </div>
-        <AnimatePresence>
-          {typeof modalIdx === 'number' && (
-            <motion.div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}>
-              <motion.div
-                className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-8 max-w-xl w-full relative"
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 30 }}>
-                <button
-                  className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-2xl text-gray-500 hover:bg-[#a52a2a] hover:text-white shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-secondary cursor-pointer"
-                  onClick={() => setModalIdx(null)}
-                  aria-label="Close">
-                  <span className="pointer-events-none">✖</span>
-                </button>
-                <div className="mb-4">
-                  <Image
-                    src={blogPosts[modalIdx].image}
-                    alt={blogPosts[modalIdx].title}
-                    width={600}
-                    height={260}
-                    className="rounded-xl object-cover w-full h-56"
-                  />
+          </Link>
+        </article>
+      );
+    }
+
+    return (
+      <article key={post.slug} className="group border-t border-[#E5E5E5] pt-6 flex flex-col">
+        <Link href={`/blogs/${post.slug}`} className="flex flex-col h-full">
+          <div
+            className={`relative w-full overflow-hidden rounded-md border border-[#E5E5E5] bg-[#F7F7F7] mb-5 ${
+              layout === 'lead'
+                ? 'aspect-[16/10]'
+                : layout === 'column'
+                ? 'aspect-[4/3]'
+                : 'aspect-[16/10]'
+            }`}
+          >
+            <Image
+              src={post.image}
+              alt={post.title}
+              fill
+              sizes={
+                layout === 'lead'
+                  ? '(max-width: 1024px) 100vw, 58vw'
+                  : '(max-width: 768px) 100vw, 33vw'
+              }
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+
+          <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] mb-2.5">
+            <span className="text-[#0E7490]">{post.category}</span>
+          </div>
+
+          <h3
+            className={`font-bold tracking-tight text-[#111111] leading-snug mb-3 group-hover:underline decoration-1 underline-offset-4 ${
+              layout === 'lead' ? 'text-2xl sm:text-3xl' : 'text-xl'
+            }`}
+          >
+            {post.title}
+          </h3>
+
+          <p
+            className={`text-sm text-[#555555] leading-relaxed mb-5 flex-1 ${
+              layout === 'lead' ? 'line-clamp-3' : 'line-clamp-3'
+            }`}
+          >
+            {post.summary}
+          </p>
+
+          <div className="pt-3 border-t border-[#F0F0F0] flex items-center justify-between text-xs text-[#666666]">
+            <div className="flex items-center gap-3">
+              <span>{post.publishedAt}</span>
+              <span>·</span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3 w-3" />
+                {post.readTime}
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1 font-semibold text-[#111111]">
+              Read <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
+        </Link>
+      </article>
+    );
+  };
+
+  return (
+    <div className="bg-white text-[#111111] pt-32 pb-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* 1. Editorial Hero Section */}
+        <header className="pb-12 border-b border-[#111111]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-10 border-b border-[#E5E5E5] text-[11px] font-semibold uppercase tracking-[0.22em] text-[#666666]">
+            <span>Acutix Journal</span>
+            <span>Engineering · Artificial Intelligence · Design</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[#111111] leading-[1.05]">
+                Ideas. Insights. Innovation.
+              </h1>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-base text-[#555555] leading-relaxed">
+                Essays, technical dispatches, and industry perspectives from Acutix Soft LLP on AI systems, cloud infrastructure, and modern software craft.
+              </p>
+            </div>
+          </div>
+        </header>
+
+        {/* 2. Featured Article + Latest / Popular Editorial Rail */}
+        {!isFiltering && (
+          <section className="py-12 border-b border-[#E5E5E5]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+              {/* Featured Story */}
+              <article className="lg:col-span-8 group">
+                <Link href={`/blogs/${featuredPost.slug}`} className="block">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-md border border-[#E5E5E5] bg-[#F7F7F7] mb-6">
+                    <Image
+                      src={featuredPost.image}
+                      alt={featuredPost.title}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] mb-3">
+                    <span className="bg-[#111111] text-white px-2.5 py-0.5 rounded-sm text-[10px]">
+                      Featured
+                    </span>
+                    <span className="text-[#0E7490]">{featuredPost.category}</span>
+                  </div>
+
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#111111] leading-[1.15] mb-4 group-hover:underline decoration-1 underline-offset-4">
+                    {featuredPost.title}
+                  </h2>
+
+                  <p className="text-base text-[#555555] leading-relaxed mb-6 line-clamp-3 max-w-3xl">
+                    {featuredPost.summary}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E5E5E5] text-xs text-[#666666]">
+                    <div className="flex items-center gap-4 font-medium">
+                      <span className="text-[#111111] font-semibold">
+                        {featuredPost.author}
+                      </span>
+                      <span>·</span>
+                      <span>{featuredPost.publishedAt}</span>
+                      <span>·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="h-3.5 w-3.5" />
+                        {featuredPost.readTime}
+                      </span>
+                    </div>
+
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#111111]">
+                      Read Full Story <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              </article>
+
+              {/* Latest & Popular Sidebar Rail */}
+              <aside className="lg:col-span-4 lg:border-l lg:border-[#E5E5E5] lg:pl-10 flex flex-col">
+                <div
+                  role="tablist"
+                  aria-label="Latest and popular articles"
+                  className="flex items-center gap-6 border-b border-[#E5E5E5] mb-6"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={railTab === 'latest'}
+                    onClick={() => setRailTab('latest')}
+                    className={`pb-3 text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer border-b-2 -mb-px ${
+                      railTab === 'latest'
+                        ? 'border-[#111111] text-[#111111]'
+                        : 'border-transparent text-[#777777] hover:text-[#111111]'
+                    }`}
+                  >
+                    Latest
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={railTab === 'popular'}
+                    onClick={() => setRailTab('popular')}
+                    className={`pb-3 text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer border-b-2 -mb-px ${
+                      railTab === 'popular'
+                        ? 'border-[#111111] text-[#111111]'
+                        : 'border-transparent text-[#777777] hover:text-[#111111]'
+                    }`}
+                  >
+                    Popular
+                  </button>
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{blogPosts[modalIdx].title}</h2>
-                <p className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed mb-2 whitespace-pre-line">
-                  {blogPosts[modalIdx].summary}
-                </p>
-              </motion.div>
-            </motion.div>
+
+                <div className="divide-y divide-[#E5E5E5] flex-1">
+                  {railPosts.map((item, idx) => (
+                    <Link
+                      key={item.slug}
+                      href={`/blogs/${item.slug}`}
+                      className="group block py-4 first:pt-0 last:pb-0"
+                    >
+                      <div className="flex items-start gap-4">
+                        <span className="font-mono text-xs font-semibold text-[#888888] pt-1">
+                          0{idx + 1}
+                        </span>
+                        <div className="space-y-1.5">
+                          <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#0E7490]">
+                            {item.category}
+                          </span>
+                          <h3 className="text-sm font-bold text-[#111111] leading-snug group-hover:underline decoration-1 underline-offset-4">
+                            {item.title}
+                          </h3>
+                          <p className="text-[11px] text-[#666666]">
+                            {item.publishedAt} · {item.readTime}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </aside>
+            </div>
+          </section>
+        )}
+
+        {/* 3. Category Filters & Search Toolbar */}
+        <section className="py-7 border-b border-[#E5E5E5] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+            {BLOG_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => handleCategoryChange(category)}
+                  aria-pressed={isActive}
+                  className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors duration-200 cursor-pointer border ${
+                    isActive
+                      ? 'bg-[#111111] text-white border-[#111111]'
+                      : 'bg-white text-[#555555] border-[#D4D4D4] hover:border-[#111111] hover:text-[#111111]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full md:w-72">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#777777]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={handleSearchChange}
+              placeholder="Search articles..."
+              aria-label="Search articles"
+              className="w-full rounded-md border border-[#D4D4D4] bg-white pl-9 pr-9 py-2 text-sm text-[#111111] placeholder:text-[#888888] focus:border-[#111111] focus:outline-none transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#777777] hover:text-[#111111] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </section>
+
+        {/* 4. Asymmetric Magazine Grid */}
+        <section className="py-12">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#555555]">
+              {isFiltering
+                ? `${filteredPosts.length} Matching ${
+                    filteredPosts.length === 1 ? 'Article' : 'Articles'
+                  }`
+                : 'More Dispatches'}
+            </h2>
+            {isFiltering && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="text-xs font-semibold text-[#111111] underline underline-offset-4 hover:text-[#0E7490] cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            )}
+          </div>
+
+          {visiblePosts.length === 0 ? (
+            <div className="rounded-lg border border-[#E5E5E5] py-16 px-6 text-center">
+              <p className="text-lg font-bold text-[#111111] mb-2">
+                No articles found
+              </p>
+              <p className="text-sm text-[#666666] mb-6">
+                Try adjusting your search keywords or selecting another category.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center justify-center rounded-md bg-[#111111] px-5 py-2.5 text-xs font-semibold text-white hover:bg-black transition-colors cursor-pointer"
+              >
+                View All Articles
+              </button>
+            </div>
+          ) : isFiltering ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              {visiblePosts.map((post) => renderEditorialCard(post, 'standard'))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12">
+              {visiblePosts.map((post, idx) => {
+                // Asymmetric editorial rhythm:
+                // Row 1: 7-col lead + 5-col column
+                // Row 2: 4-col + 4-col + 4-col
+                // Row 3: 6-col horizontal + 6-col horizontal
+                // Row 4: 12-col full-width banner
+                if (idx === 0) {
+                  return (
+                    <div key={post.slug} className="md:col-span-7">
+                      {renderEditorialCard(post, 'lead')}
+                    </div>
+                  );
+                }
+                if (idx === 1) {
+                  return (
+                    <div key={post.slug} className="md:col-span-5">
+                      {renderEditorialCard(post, 'column')}
+                    </div>
+                  );
+                }
+                if (idx >= 2 && idx <= 4) {
+                  return (
+                    <div key={post.slug} className="md:col-span-4">
+                      {renderEditorialCard(post, 'standard')}
+                    </div>
+                  );
+                }
+                if (idx === 5 || idx === 6) {
+                  return (
+                    <div key={post.slug} className="md:col-span-6">
+                      {renderEditorialCard(post, 'horizontal')}
+                    </div>
+                  );
+                }
+                return (
+                  <div key={post.slug} className="md:col-span-12">
+                    {renderEditorialCard(post, 'banner')}
+                  </div>
+                );
+              })}
+            </div>
           )}
-        </AnimatePresence>
+
+          {/* 5. Load More / Pagination Control */}
+          {filteredPosts.length > 0 && (
+            <div className="mt-14 pt-8 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p className="text-xs font-medium text-[#666666]">
+                Showing {visiblePosts.length} of {filteredPosts.length}{' '}
+                {isFiltering ? 'matching ' : ''}articles
+              </p>
+
+              {remainingCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
+                  className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] transition-colors duration-200 hover:bg-[#111111] hover:text-white cursor-pointer"
+                >
+                  <span>Load More Articles ({remainingCount} remaining)</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              ) : (
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#888888]">
+                  End of Edition
+                </span>
+              )}
+            </div>
+          )}
+        </section>
+
+        {/* 6. Refined Acutix Editorial Footer / Colophon Band */}
+        <section className="mt-6 pt-10 border-t border-[#111111] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <div className="h-11 w-11 rounded-md bg-[#111111] p-2 flex items-center justify-center shrink-0">
+              <Image
+                src="/logo.png"
+                alt="Acutix Logo"
+                width={36}
+                height={36}
+                className="h-full w-auto object-contain"
+              />
+            </div>
+            <div>
+              <p className="text-sm font-bold text-[#111111]">
+                Acutix Journal · Acutix Soft LLP
+              </p>
+              <p className="text-xs text-[#666666]">
+                Engineering notes on scalable SaaS, AI workflows, and developer mentorship.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
+            <Link
+              href="/products"
+              className="text-[#555555] hover:text-[#111111] transition-colors"
+            >
+              Explore Products
+            </Link>
+            <span className="text-[#D4D4D4]">·</span>
+            <Link
+              href="/careers"
+              className="text-[#555555] hover:text-[#111111] transition-colors"
+            >
+              Mentorship &amp; Careers
+            </Link>
+            <span className="text-[#D4D4D4]">·</span>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#111111] px-4 py-2 text-white hover:bg-black transition-colors"
+            >
+              <span>Collaborate With Us</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   );
 };
 

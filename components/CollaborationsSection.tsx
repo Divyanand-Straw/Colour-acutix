@@ -1,594 +1,1256 @@
 'use client';
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import { sendForm } from '../lib/sendForm';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
-  ChevronRight,
-  Send,
-  X,
-  School,
-  Terminal,
+  ArrowLeft,
   ArrowRight,
-  Image as ImageIcon
+  ArrowUpRight,
+  Briefcase,
+  Building2,
+  CheckCircle2,
+  Compass,
+  Expand,
+  Handshake,
+  Laptop,
+  Lightbulb,
+  Share2,
+  Users,
+  X,
 } from 'lucide-react';
+import { sendForm } from '../lib/sendForm';
 
-// Academic Alliance Hub Data in user-requested order:
-// 1. VISTAS 2. SRM 3. SA Engineering 4. Jeppiaar
-const institutions = [
+type GalleryCategory = 'All' | 'MoU Signings' | 'Campus Engagement';
+
+interface AcademicPartner {
+  id: string;
+  index: string;
+  name: string;
+  shortName: string;
+  logo: string;
+  location: string;
+  partnershipType: string;
+  summary: string;
+  focusAreas: string[];
+  featuredPhotoId: string;
+}
+
+interface GalleryPhoto {
+  id: string;
+  src: string;
+  title: string;
+  institution: string;
+  partnerId: string;
+  category: Exclude<GalleryCategory, 'All'>;
+  caption: string;
+  alt: string;
+}
+
+interface ImpactPillar {
+  number: string;
+  title: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+}
+
+const ACADEMIC_PARTNERS: AcademicPartner[] = [
   {
-    id: "vistas",
-    name: "Vels Institute of Science Technology & Advanced Studies (VISTAS)",
-    location: "Pallavaram, TN",
-    desc: "Co-hosts of national initiatives, advanced healthcare AI hackathons, and research mentorship.",
-    details: {
-      framework: "Advanced academic research and co-venturing alliance. Main partnership items include:\n- Co-hosting of regional hackathons and technology incubation challenges.\n- Research collaboration in machine learning applications within women's health.\n- Development of pilot AI models alongside industry specialists.\n- Mentorship of graduate-level research designs and scientific projects.",
-      initiatives: ["MedNexus AI Hackathons", "Healthcare AI Research", "Faculty System Design Workshops"]
-    },
-    images: {
-      mou: "/gallery_02.jpg",
-      event1: "/gallery_03.jpg",
-      event2: "/gallery_04.jpg"
-    },
-    logo: "/logo_vistas.png"
+    id: 'srm',
+    index: '01',
+    name: 'SRM Institute of Science and Technology',
+    shortName: 'SRM IST',
+    logo: '/logo_srmv.png',
+    location: 'Chennai, Tamil Nadu',
+    partnershipType: 'Memorandum of Understanding',
+    summary:
+      'Strategic industry–academia alliance focused on bridging academic engineering fundamentals with real-world software engineering workflows, technical mentorship, and collaborative student initiatives.',
+    focusAreas: [
+      'Industry–Academia Interaction',
+      'Technical Workshops',
+      'Student Mentorship',
+    ],
+    featuredPhotoId: 'mou-srm',
   },
   {
-    id: "srmv",
-    name: "SRM Valliammai Engineering College",
-    location: "Kattankulathur, TN",
-    desc: "Joint industrial training programs, technical webinars, and emerging talent acceleration.",
-    details: {
-      framework: "Strategic talent alliance targeting modern web development. Collaborative tracks include:\n- Accelerated industrial full stack development courses.\n- Specialized webinars on AWS cloud integration and containerization.\n- Active faculty development programs on agile software execution.\n- Fast-track placement evaluation pathways for final-year candidates.",
-      initiatives: ["Cloud Architecture Webinars", "Fast-track Placement Interviews", "Fullstack Bootcamps"]
-    },
-    images: {
-      mou: "/mou_srmv.jpg",
-      event1: "/gallery_05.jpg",
-      event2: "/gallery_06.jpg"
-    },
-    logo: "/logo_srmv.png"
+    id: 'saec',
+    index: '02',
+    name: 'S.A. Engineering College',
+    shortName: 'S.A. Engineering College',
+    logo: '/logo_saec.png',
+    location: 'Chennai, Tamil Nadu',
+    partnershipType: 'MoU & Student Engagement',
+    summary:
+      'Formal institutional partnership supporting applied technical learning, student recognition programs, internship pathways, and faculty-guided industry engagement.',
+    focusAreas: [
+      'Internship Opportunities',
+      'Student Mentorship',
+      'Knowledge Exchange',
+    ],
+    featuredPhotoId: 'mou-saec',
   },
   {
-    id: "saec",
-    name: "SA Engineering College",
-    location: "Chennai, TN",
-    desc: "Industry internships, workshops, project mentoring, and technology initiatives.",
-    details: {
-      framework: "Established a strategic cooperation focused on frontend and fullstack developer preparation. Keys of alliance include:\n- Allocation of semester-long internships for core development teams.\n- Direct mentorship on real-world engineering project lifecycles.\n- On-campus web framework seminars and coding competitions.\n- Direct recruitment channels for outstanding final-year graduates.",
-      initiatives: ["React & Node Training", "Final Year Capstone Mentoring", "Intern Cohorts"]
-    },
-    images: {
-      mou: "/mou_saec.png",
-      event1: "/gallery_02.jpg",
-      event2: "/gallery_03.jpg"
-    },
-    logo: "/logo_saec.png"
+    id: 'vels',
+    index: '03',
+    name: 'Vels University',
+    shortName: 'Vels University (VISTAS)',
+    logo: '/logo_vistas.png',
+    location: 'Chennai, Tamil Nadu',
+    partnershipType: 'Academic MoU & Guest Sessions',
+    summary:
+      'Collaborative partnership connecting university faculty and students with Acutix practitioners through formal MoU initiatives, expert guest lectures, and knowledge exchange.',
+    focusAreas: [
+      'Technical Workshops',
+      'Knowledge Exchange',
+      'Industry–Academia Interaction',
+    ],
+    featuredPhotoId: 'mou-vels',
   },
   {
-    id: "jit",
-    name: "Jeppiaar Institute of Technology",
-    location: "Sriperumbudur, TN",
-    desc: "Live commercial-grade project immersion, tech meetups, and specialized developer training.",
-    details: {
-      framework: "Joint innovation incubation pathway targeting mobile and web product engineering. Activities involve:\n- Active training bootcamps using React Native and Flutter environments.\n- Practical engineering sprints inside proprietary SaaS product lines.\n- Campus hackathons with technical evaluations and career fast-tracks.\n- Structured visits to the development head office for project reviews.",
-      initiatives: ["Live SaaS Coding Immersion", "Flutter Bootcamps", "Bi-monthly Campus Meetups"]
-    },
-    images: {
-      mou: "/mou_jit.png",
-      event1: "/hackathon_jit.jpg",
-      event2: "/seminar_jit.jpg"
-    },
-    logo: "/logo_jit.png"
-  }
+    id: 'jeppiaar',
+    index: '04',
+    name: 'Jeppiaar University',
+    shortName: 'Jeppiaar University',
+    logo: '/logo_jit.png',
+    location: 'Chennai, Tamil Nadu',
+    partnershipType: 'MoU, Mentoring & Project Reviews',
+    summary:
+      'Active campus collaboration spanning formal MoU signing, interactive project mentoring roundtables, technical evaluations, and student capability development.',
+    focusAreas: [
+      'Student Mentorship',
+      'Innovation & Joint Initiatives',
+      'Internship Opportunities',
+    ],
+    featuredPhotoId: 'mou-jeppiaar',
+  },
 ];
 
-// Color-coded initiatives styles mapping for premium B2B visual tags
-const tagStyles: { [key: string]: string } = {
-  "MedNexus AI Hackathons": "bg-blue-50 text-blue-700 border-blue-200/60",
-  "Healthcare AI Research": "bg-purple-50 text-purple-700 border-purple-200/60",
-  "Faculty System Design Workshops": "bg-indigo-50 text-indigo-700 border-indigo-200/60",
-  "Cloud Architecture Webinars": "bg-sky-50 text-sky-700 border-sky-200/60",
-  "Fast-track Placement Interviews": "bg-emerald-50 text-emerald-700 border-emerald-200/60",
-  "Fullstack Bootcamps": "bg-amber-50 text-amber-700 border-amber-200/60",
-  "React & Node Training": "bg-blue-50 text-blue-700 border-blue-200/60",
-  "Final Year Capstone Mentoring": "bg-rose-50 text-rose-700 border-rose-200/60",
-  "Intern Cohorts": "bg-teal-50 text-teal-700 border-teal-200/60",
-  "Live SaaS Coding Immersion": "bg-cyan-50 text-cyan-700 border-cyan-200/60",
-  "Flutter Bootcamps": "bg-orange-50 text-orange-700 border-orange-200/60",
-  "Bi-monthly Campus Meetups": "bg-violet-50 text-violet-700 border-violet-200/60",
-};
+const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'mou-srm',
+    src: '/images/collaborations/mou-srm.jpg',
+    title: 'Formal MoU Signing with SRM',
+    institution: 'SRM Institute of Science and Technology',
+    partnerId: 'srm',
+    category: 'MoU Signings',
+    caption:
+      'Exchange of the signed Memorandum of Understanding between Acutix and institutional leadership during the campus academic event.',
+    alt: 'Acutix signs MoU with SRM Valliammai College leadership',
+  },
+  {
+    id: 'mou-saec',
+    src: '/images/collaborations/mou-saec.jpg',
+    title: 'Formal MoU Signing with S.A. Engineering College',
+    institution: 'S.A. Engineering College',
+    partnerId: 'saec',
+    category: 'MoU Signings',
+    caption:
+      'Acutix and S.A. Engineering College faculty formalizing collaboration for internships, mentoring, and joint academic programs.',
+    alt: 'Acutix signs MoU with S.A. Engineering College faculty',
+  },
+  {
+    id: 'mou-vels',
+    src: '/images/collaborations/mou-vels.jpg',
+    title: 'Formal MoU Signing with Vels University',
+    institution: 'Vels University',
+    partnerId: 'vels',
+    category: 'MoU Signings',
+    caption:
+      'Official MoU exchange at Vels University establishing an ongoing framework for industry–academia knowledge exchange.',
+    alt: 'Acutix signs MoU with Vels University officials',
+  },
+  {
+    id: 'mou-jeppiaar',
+    src: '/images/collaborations/mou-jeppiaar.jpg',
+    title: 'Formal MoU Signing with Jeppiaar',
+    institution: 'Jeppiaar University',
+    partnerId: 'jeppiaar',
+    category: 'MoU Signings',
+    caption:
+      'On-stage MoU exchange ceremony bringing Acutix engineering mentors and academic leadership together on a shared roadmap.',
+    alt: 'Acutix signs MoU with Jeppiaar leadership on auditorium stage',
+  },
+  {
+    id: 'jeppiaar-roundtable',
+    src: '/images/collaborations/jeppiaar-roundtable.jpg',
+    title: 'Student Project Mentoring Roundtable',
+    institution: 'Jeppiaar University',
+    partnerId: 'jeppiaar',
+    category: 'Campus Engagement',
+    caption:
+      'Interactive roundtable session with students and faculty reviewing live technical demonstrations and engineering approaches.',
+    alt: 'Interactive mentoring roundtable with students and faculty at Jeppiaar',
+  },
+  {
+    id: 'vels-lecture',
+    src: '/images/collaborations/vels-lecture.jpg',
+    title: 'Guest Lecture & Faculty Felicitation',
+    institution: 'Vels University',
+    partnerId: 'vels',
+    category: 'Campus Engagement',
+    caption:
+      'Vels University faculty presenting an appreciation memento following an industry guest lecture on digital systems and AI.',
+    alt: 'Guest lecture appreciation ceremony with Vels University faculty',
+  },
+  {
+    id: 'saec-students',
+    src: '/images/collaborations/saec-students.jpg',
+    title: 'Student Certification & Cohort Recognition',
+    institution: 'S.A. Engineering College',
+    partnerId: 'saec',
+    category: 'Campus Engagement',
+    caption:
+      'Participating students recognized on stage alongside S.A. Engineering College faculty and Acutix mentors.',
+    alt: 'Students and faculty holding certificates on stage at S.A. Engineering College',
+  },
+  {
+    id: 'jeppiaar-group',
+    src: '/images/collaborations/jeppiaar-group.jpg',
+    title: 'Institutional Cohort & Leadership Photo',
+    institution: 'Jeppiaar University',
+    partnerId: 'jeppiaar',
+    category: 'Campus Engagement',
+    caption:
+      'Students, academic coordinators, and Acutix representatives celebrating completed partnership milestones together.',
+    alt: 'Group photograph of students, faculty, and Acutix team at Jeppiaar',
+  },
+  {
+    id: 'jeppiaar-memento',
+    src: '/images/collaborations/jeppiaar-memento.jpg',
+    title: 'Academic Event Recognition',
+    institution: 'Jeppiaar University',
+    partnerId: 'jeppiaar',
+    category: 'Campus Engagement',
+    caption:
+      'Traditional felicitation and memento presentation honoring collaborative industry participation on campus.',
+    alt: 'On-stage felicitation ceremony at Jeppiaar',
+  },
+  {
+    id: 'saec-ceremony',
+    src: '/images/collaborations/saec-ceremony.jpg',
+    title: 'Partnership Felicitation at S.A. Engineering College',
+    institution: 'S.A. Engineering College',
+    partnerId: 'saec',
+    category: 'Campus Engagement',
+    caption:
+      'Formal campus ceremony strengthening ties between faculty leadership and Acutix industry mentors.',
+    alt: 'On-stage felicitation with S.A. Engineering College leadership',
+  },
+  {
+    id: 'jeppiaar-felicitation',
+    src: '/images/collaborations/jeppiaar-felicitation.jpg',
+    title: 'Leadership Exchange on Stage',
+    institution: 'Jeppiaar University',
+    partnerId: 'jeppiaar',
+    category: 'Campus Engagement',
+    caption:
+      'Academic administrators and Acutix leadership recognizing mutual commitment to student technical readiness.',
+    alt: 'Campus leadership honoring Acutix representative on stage at Jeppiaar',
+  },
+];
 
-const CollaborationsSection = () => {
-  // Modal states
-  const [selectedInst, setSelectedInst] = useState<typeof institutions[0] | null>(null);
-  const [activeModal, setActiveModal] = useState<'mou' | null>(null);
+const IMPACT_PILLARS: ImpactPillar[] = [
+  {
+    number: '01',
+    title: 'Industry–Academia Interaction',
+    description:
+      'Structured institutional dialogues and formal MoUs aligning academic direction with modern engineering standards.',
+    icon: Building2,
+  },
+  {
+    number: '02',
+    title: 'Student Mentorship',
+    description:
+      'Direct project roundtables and architecture guidance from practicing engineers to build real problem-solving habits.',
+    icon: Compass,
+  },
+  {
+    number: '03',
+    title: 'Internship Opportunities',
+    description:
+      'Clear pathways for motivated students to contribute alongside engineering teams and gain hands-on product exposure.',
+    icon: Briefcase,
+  },
+  {
+    number: '04',
+    title: 'Technical Workshops',
+    description:
+      'Focused guest lectures and practical campus sessions introducing current software tools, AI workflows, and design thinking.',
+    icon: Laptop,
+  },
+  {
+    number: '05',
+    title: 'Knowledge Exchange',
+    description:
+      'Two-way sharing between faculty researchers and industry builders to keep learning relevant and grounded in practice.',
+    icon: Share2,
+  },
+  {
+    number: '06',
+    title: 'Innovation & Joint Initiatives',
+    description:
+      'Collaborative student initiatives, applied prototypes, and institutional programs that turn classroom ideas into action.',
+    icon: Lightbulb,
+  },
+];
 
-  // Form state
+function RevealBlock({
+  children,
+  className = '',
+  delayMs = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delayMs?: number;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`transition-all duration-700 ease-out ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+export default function CollaborationsSection() {
+  const [selectedPartnerId, setSelectedPartnerId] = useState<string>('srm');
+  const [galleryCategory, setGalleryCategory] = useState<GalleryCategory>('All');
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+
+  const [isMouModalOpen, setIsMouModalOpen] = useState<boolean>(false);
   const [mouForm, setMouForm] = useState({
-    collegeName: '',
+    institution: '',
     contactPerson: '',
-    designation: '',
     email: '',
-    phone: '',
-    proposalType: 'Workshop & Training',
-    details: ''
+    scope: 'Academic MoU & Student Programs',
+    message: '',
   });
+  const [mouSubmitting, setMouSubmitting] = useState(false);
+  const [mouSuccess, setMouSuccess] = useState(false);
+  const [mouError, setMouError] = useState('');
 
-  const [submittingMou, setSubmittingMou] = useState(false);
+  const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const gallerySectionRef = useRef<HTMLElement | null>(null);
 
-  // Handle Form Inputs
-  const handleMouChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setMouForm({ ...mouForm, [e.target.name]: e.target.value });
+  const filteredPhotos = useMemo(() => {
+    if (galleryCategory === 'All') return GALLERY_PHOTOS;
+    return GALLERY_PHOTOS.filter((photo) => photo.category === galleryCategory);
+  }, [galleryCategory]);
+
+  const safeActiveIndex =
+    activePhotoIndex >= 0 && activePhotoIndex < filteredPhotos.length ? activePhotoIndex : 0;
+  const currentPhoto = filteredPhotos[safeActiveIndex] || GALLERY_PHOTOS[0];
+  const selectedPartner =
+    ACADEMIC_PARTNERS.find((p) => p.id === selectedPartnerId) || ACADEMIC_PARTNERS[0];
+
+  const handleCategoryChange = (category: GalleryCategory) => {
+    setGalleryCategory(category);
+    setActivePhotoIndex(0);
   };
 
-  // Submit MoU Form
+  const goToPrevPhoto = useCallback(() => {
+    setActivePhotoIndex((prev) =>
+      prev <= 0 ? filteredPhotos.length - 1 : prev - 1
+    );
+  }, [filteredPhotos.length]);
+
+  const goToNextPhoto = useCallback(() => {
+    setActivePhotoIndex((prev) =>
+      prev >= filteredPhotos.length - 1 ? 0 : prev + 1
+    );
+  }, [filteredPhotos.length]);
+
+  const jumpToPartnerPhoto = (photoId: string) => {
+    setGalleryCategory('All');
+    const idx = GALLERY_PHOTOS.findIndex((p) => p.id === photoId);
+    if (idx !== -1) {
+      setActivePhotoIndex(idx);
+    }
+    gallerySectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  useEffect(() => {
+    const activeThumb = thumbnailRefs.current[safeActiveIndex];
+    if (activeThumb) {
+      activeThumb.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'nearest',
+        block: 'nearest',
+      });
+    }
+  }, [safeActiveIndex]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+      if (e.key === 'ArrowLeft') goToPrevPhoto();
+      if (e.key === 'ArrowRight') goToNextPhoto();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxOpen, goToPrevPhoto, goToNextPhoto]);
+
+  const scrollCarouselBy = (direction: 'left' | 'right') => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const distance = direction === 'left' ? -320 : 320;
+    el.scrollBy({ left: distance, behavior: 'smooth' });
+  };
+
   const handleMouSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmittingMou(true);
-    toast.info('Submitting MoU request...', { autoClose: false, toastId: 'submittingMou' });
+    setMouSubmitting(true);
+    setMouError('');
+    setMouSuccess(false);
 
-    const result = await sendForm({
-      ...mouForm,
+    const res = await sendForm({
       type: 'Academic MoU Request',
-      to: process.env.EMAIL_RECEIVER
+      institution: mouForm.institution,
+      name: mouForm.contactPerson,
+      email: mouForm.email,
+      subject: mouForm.scope,
+      message:
+        mouForm.message ||
+        `Partnership inquiry from ${mouForm.institution} regarding ${mouForm.scope}.`,
     });
+    setMouSubmitting(false);
 
-    toast.dismiss('submittingMou');
-    setSubmittingMou(false);
-
-    if (result.success) {
-      toast.success('Thank you! Your Academic MoU request has been submitted. Our team will contact you shortly.');
-      setMouForm({
-        collegeName: '',
-        contactPerson: '',
-        designation: '',
-        email: '',
-        phone: '',
-        proposalType: 'Workshop & Training',
-        details: ''
-      });
-      setActiveModal(null);
+    if (res.success) {
+      setMouSuccess(true);
+      setTimeout(() => {
+        setIsMouModalOpen(false);
+        setMouSuccess(false);
+        setMouForm({
+          institution: '',
+          contactPerson: '',
+          email: '',
+          scope: 'Academic MoU & Student Programs',
+          message: '',
+        });
+      }, 2400);
     } else {
-      toast.error(result.error || 'Failed to submit request. Please try again.');
+      setMouError(res.error || 'Could not submit your inquiry. Please try again.');
     }
   };
 
   return (
-    <div className="bg-white min-h-screen text-slate-800 selection:bg-blue-500/20 selection:text-blue-900 relative overflow-hidden font-sans pb-24 pt-32 z-10">
-      {/* Background elements */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:30px_30px] opacity-70 pointer-events-none z-0"></div>
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-500/5 rounded-full blur-[128px] pointer-events-none"></div>
-      <div className="absolute top-1/3 -right-32 w-96 h-96 bg-indigo-500/5 rounded-full blur-[128px] pointer-events-none"></div>
+    <div className="bg-white text-[#111111] selection:bg-[#111111] selection:text-white">
+      {/* 1. HERO SECTION */}
+      <section className="border-b border-[#E5E5E5] bg-white pt-16 pb-20 lg:pt-24 lg:pb-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <RevealBlock>
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5 mb-10">
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#666666]">
+                <span className="h-2 w-2 rounded-full bg-[#0E7490]" />
+                Academic &amp; Industry Collaborations
+              </div>
+              <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#777777]">
+                4 Partner Institutions · MoU Network
+              </span>
+            </div>
 
-      {/* College Showcases Grid */}
-      <section className="relative z-10 px-6 max-w-7xl mx-auto mb-20 pt-8">
-        {/* Header Block */}
-        <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <h1 className="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight uppercase leading-tight">
-              Academic <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Alliance Hub</span>
-            </h1>
-            <p className="text-lg text-slate-550 max-w-3xl mx-auto font-medium leading-relaxed">
-              Bridging the gap between commercial software development and hands-on developer training through strategic collaborations with leading institutions.
-            </p>
-          </motion.div>
+            <div className="grid lg:grid-cols-12 gap-12 items-end">
+              <div className="lg:col-span-8">
+                <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-semibold tracking-[-0.03em] leading-[1.04] text-[#111111]">
+                  Building Partnerships.{' '}
+                  <span className="text-[#0E7490]">Creating Possibilities.</span>
+                </h1>
+              </div>
+
+              <div className="lg:col-span-4 lg:pb-1">
+                <p className="text-base sm:text-lg leading-relaxed text-[#555555] mb-7">
+                  Connecting industry and academia to empower innovation, knowledge
+                  sharing and future-ready talent.
+                </p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href="#partners"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#0E7490]"
+                  >
+                    Our Academic Partners
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="#gallery"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#D4D4D4] bg-white px-5 py-3 text-sm font-medium text-[#111111] transition-colors hover:border-[#111111]"
+                  >
+                    Partnerships in Action
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Subtle editorial index strip */}
+            <div className="mt-14 pt-7 border-t border-[#E5E5E5] grid grid-cols-2 sm:grid-cols-4 gap-7">
+              {ACADEMIC_PARTNERS.map((partner) => (
+                <button
+                  key={partner.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedPartnerId(partner.id);
+                    document
+                      .getElementById('partners')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="group text-left transition-colors"
+                >
+                  <div className="text-[11px] font-semibold tracking-[0.18em] text-[#888888] group-hover:text-[#0E7490] transition-colors">
+                    {partner.index}
+                  </div>
+                  <div className="mt-1 text-sm font-semibold text-[#111111] group-hover:text-[#0E7490] transition-colors line-clamp-1">
+                    {partner.shortName}
+                  </div>
+                  <div className="mt-0.5 text-xs text-[#666666]">
+                    {partner.partnershipType}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </RevealBlock>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {institutions.map((inst, idx) => (
-            <motion.div
-              key={inst.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              whileHover={{ y: -6, scale: 1.01 }}
-              className="bg-slate-50 border border-slate-200/80 hover:border-blue-200 hover:bg-white hover:shadow-lg rounded-3xl p-8 transition-all duration-300 group flex flex-col justify-between shadow-sm cursor-pointer"
-            >
-              <div>
-                {/* Top Header: Logo & Title Layout */}
-                <div className="flex items-center gap-4 mb-4">
-                  {/* Round profile picture logo container */}
-                  <div className="w-16 h-16 rounded-2xl overflow-hidden border border-slate-200 bg-white relative flex-shrink-0 shadow-3xs group-hover:scale-105 group-hover:rotate-2 transition-transform duration-300">
-                    <Image
-                      src={inst.logo}
-                      alt={`${inst.name} Logo`}
-                      fill
-                      className="object-contain p-1"
+      {/* 2. OUR ACADEMIC PARTNERS */}
+      <section id="partners" className="border-b border-[#E5E5E5] bg-[#FAFAFA] py-20 lg:py-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <RevealBlock>
+            <div className="grid lg:grid-cols-12 gap-7 items-end mb-14">
+              <div className="lg:col-span-7">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0E7490] mb-3">
+                  Institutional Network
+                </p>
+                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#111111]">
+                  Our Academic Partners
+                </h2>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
+                  Formal Memoranda of Understanding with leading universities and
+                  engineering colleges to align mentorship, workshops, and talent
+                  readiness.
+                </p>
+              </div>
+            </div>
+          </RevealBlock>
+
+          <div className="grid lg:grid-cols-12 gap-12 items-start">
+            {/* Editorial interactive directory rows (left 7 cols) */}
+            <div className="lg:col-span-7 border-t border-[#D4D4D4]">
+              {ACADEMIC_PARTNERS.map((partner) => {
+                const isSelected = partner.id === selectedPartner.id;
+                return (
+                  <div
+                    key={partner.id}
+                    onClick={() => setSelectedPartnerId(partner.id)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedPartnerId(partner.id);
+                      }
+                    }}
+                    className={`group cursor-pointer border-b border-[#D4D4D4] py-7 transition-colors duration-300 ${
+                      isSelected ? 'bg-white px-5 -mx-5' : 'hover:bg-white/70'
+                    }`}
+                  >
+                    <div className="flex items-start gap-5">
+                      <span
+                        className={`mt-1 text-xs font-semibold tracking-[0.16em] transition-colors ${
+                          isSelected ? 'text-[#0E7490]' : 'text-[#888888]'
+                        }`}
+                      >
+                        {partner.index}
+                      </span>
+
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-[#E5E5E5] bg-white p-2">
+                        <img
+                          src={partner.logo}
+                          alt={`${partner.name} official logo`}
+                          className="max-h-full max-w-full object-contain"
+                        />
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#111111] group-hover:text-[#0E7490] transition-colors">
+                            {partner.name}
+                          </h3>
+                          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#777777]">
+                            {partner.location}
+                          </span>
+                        </div>
+
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#555555]">
+                          {partner.summary}
+                        </p>
+
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex flex-wrap gap-2">
+                            {partner.focusAreas.map((area) => (
+                              <span
+                                key={area}
+                                className="inline-block border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-1 text-[11px] font-medium text-[#333333]"
+                              >
+                                {area}
+                              </span>
+                            ))}
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedPartnerId(partner.id);
+                              jumpToPartnerPhoto(partner.featuredPhotoId);
+                            }}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111111] hover:text-[#0E7490] transition-colors"
+                          >
+                            View MoU Photo
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Editorial spotlight panel (right 5 cols) */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24">
+              <div className="border border-[#D4D4D4] bg-white p-7 sm:p-9">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-5">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0E7490]">
+                    Partner Spotlight · {selectedPartner.index}
+                  </span>
+                  <span className="text-xs font-medium text-[#666666]">
+                    {selectedPartner.partnershipType}
+                  </span>
+                </div>
+
+                <div className="mt-7 flex items-center gap-5">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center border border-[#E5E5E5] bg-white p-2.5">
+                    <img
+                      src={selectedPartner.logo}
+                      alt={`${selectedPartner.name} logo`}
+                      className="max-h-full max-w-full object-contain"
                     />
                   </div>
                   <div>
-                    <div className="inline-flex items-center gap-1 font-mono text-[9px] tracking-wider text-blue-600 uppercase bg-blue-50/50 px-2.5 py-0.5 rounded-full border border-blue-200/60 font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
-                      {inst.location}
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors duration-300 mt-1 leading-snug">
-                      {inst.name}
+                    <h3 className="text-xl font-semibold leading-snug text-[#111111]">
+                      {selectedPartner.name}
                     </h3>
-                  </div>
-                </div>
-
-                {/* Description */}
-                <p className="text-sm text-slate-600 mt-4 leading-relaxed font-medium">
-                  {inst.desc}
-                </p>
-                
-                {/* Initiatives/Tags */}
-                <div className="flex flex-wrap gap-2 mt-5">
-                  {inst.details.initiatives.map((tag) => {
-                    const tagClass = tagStyles[tag] || "bg-slate-50 text-slate-600 border-slate-200/60";
-                    return (
-                      <span 
-                        key={tag} 
-                        className={`text-[10px] font-mono px-2.5 py-1 rounded-full border shadow-3xs font-semibold tracking-wide transition-colors ${tagClass}`}
-                      >
-                        {tag}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Bottom: View Gallery Button */}
-              <button
-                onClick={() => setSelectedInst(inst)}
-                className="w-full mt-8 px-5 py-3.5 bg-white hover:bg-blue-600 text-blue-600 hover:text-white border border-blue-200 hover:border-blue-600 rounded-xl font-bold text-xs tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 shadow-2xs hover:shadow-md cursor-pointer group/btn"
-              >
-                <ImageIcon className="w-4 h-4 group-hover/btn:rotate-6 transition-transform" />
-                View MoU & Event Gallery
-                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Onboarding CTA Section */}
-      <section className="relative z-10 px-6 max-w-7xl mx-auto">
-        <div className="max-w-3xl mx-auto bg-slate-50 border border-slate-200/80 rounded-3xl p-8 sm:p-12 shadow-sm relative overflow-hidden">
-          {/* Decorative backdrop gradients */}
-          <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-blue-500/5 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-indigo-500/5 blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 text-center space-y-6 max-w-2xl mx-auto">
-            <div className="flex justify-center">
-              <div className="p-4 bg-blue-50 rounded-2xl text-blue-600 border border-blue-200">
-                <School className="w-8 h-8" />
-              </div>
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900">Partner With Acutix</h3>
-            <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Connect your engineering department with our software labs. Establish a structured MoU for student internships, industrial visits, guest workshops, and curriculum alignment.
-            </p>
-            <div className="pt-4 flex justify-center">
-              <button
-                onClick={() => setActiveModal('mou')}
-                className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer text-sm hover:scale-102"
-              >
-                Initiate Academic MoU <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Gallery Modal */}
-      <AnimatePresence>
-        {selectedInst && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop overlay */}
-            <motion.div
-              className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedInst(null)}
-            />
-
-            {/* Modal Box */}
-            <motion.div
-              className="bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 md:p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto relative z-10 text-slate-800"
-              initial={{ scale: 0.92, opacity: 0, y: 15 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.92, opacity: 0, y: 15 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            >
-              {/* Header */}
-              <div className="flex justify-between items-start mb-6 pb-4 border-b border-slate-200">
-                <div>
-                  <span className="text-[10px] font-mono text-blue-600 uppercase tracking-widest block mb-1 font-bold">
-                    Partnership Gallery & MoU details
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
-                    {selectedInst.name}
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setSelectedInst(null)}
-                  className="p-1.5 rounded-full bg-slate-100 border border-slate-200/60 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Layout: Split Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-6">
-                {/* Details Section */}
-                <div className="md:col-span-2 space-y-4">
-                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 font-mono text-xs text-slate-650 space-y-3 leading-relaxed h-full">
-                    <div className="flex items-center gap-2 border-b border-slate-200 pb-2 text-blue-600 font-bold">
-                      <Terminal className="w-4 h-4" />
-                      <span>COOPERATION_MANIFEST // ACTIVE</span>
-                    </div>
-                    <p className="whitespace-pre-line leading-relaxed text-slate-600 font-medium font-sans text-sm">
-                      {selectedInst.details.framework}
+                    <p className="mt-1 text-xs uppercase tracking-[0.16em] text-[#666666]">
+                      {selectedPartner.location}
                     </p>
                   </div>
                 </div>
 
-                {/* Images Section */}
-                <div className="md:col-span-3 space-y-4">
-                  {/* Left/Main Column: Official MoU Signing Moment */}
-                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-200 group bg-slate-50">
-                    <Image
-                      src={selectedInst.images.mou}
-                      alt="MoU Signing Moment"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent flex items-end p-4">
-                      <span className="font-mono text-[9px] text-white bg-blue-600 px-2 py-1 rounded border border-blue-400 uppercase font-semibold">
-                        ⚡ MoU Signing Moment
-                      </span>
-                    </div>
-                  </div>
+                <p className="mt-6 text-sm leading-relaxed text-[#555555]">
+                  {selectedPartner.summary}
+                </p>
 
-                  {/* Two Smaller Live Campus Photos */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 group bg-slate-50">
-                      <Image
-                        src={selectedInst.images.event1}
-                        alt="Live campus technical seminar"
-                        fill
-                        sizes="(max-width: 768px) 50vw, 25vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
-                        <span className="font-mono text-[8px] text-white bg-indigo-600 px-2 py-0.5 rounded uppercase font-semibold">
-                          🖥️ Live Seminars
-                        </span>
-                      </div>
-                    </div>
-                    <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 group bg-slate-50">
-                      <Image
-                        src={selectedInst.images.event2}
-                        alt="Technical hackathon and workshop"
-                        fill
-                        sizes="(max-width: 768px) 50vw, 25vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
-                        <span className="font-mono text-[8px] text-white bg-indigo-600 px-2 py-0.5 rounded uppercase font-semibold">
-                          ⚙️ Hackathons
-                        </span>
-                      </div>
-                    </div>
+                <div className="mt-7 border-t border-[#E5E5E5] pt-6">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#777777] mb-3.5">
+                    Active Collaboration Pillars
                   </div>
+                  <ul className="space-y-2.5">
+                    {selectedPartner.focusAreas.map((area) => (
+                      <li
+                        key={area}
+                        className="flex items-center gap-2.5 text-sm font-medium text-[#111111]"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#0E7490]" />
+                        {area}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => jumpToPartnerPhoto(selectedPartner.featuredPhotoId)}
+                    className="inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0E7490]"
+                  >
+                    See Partner Gallery
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMouForm((prev) => ({
+                        ...prev,
+                        institution: '',
+                      }));
+                      setIsMouModalOpen(true);
+                    }}
+                    className="inline-flex items-center gap-2 border border-[#D4D4D4] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#111111] transition-colors hover:border-[#111111]"
+                  >
+                    Inquire About MoU
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. PARTNERSHIPS IN ACTION (MoU & COLLABORATION GALLERY) */}
+      <section ref={gallerySectionRef} id="gallery" className="border-b border-[#E5E5E5] bg-white py-20 lg:py-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <RevealBlock>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 mb-12">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0E7490] mb-3">
+                  MoU Signings &amp; Campus Moments
+                </p>
+                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#111111]">
+                  Partnerships in Action
+                </h2>
+              </div>
+
+              {/* Minimal filter tabs */}
+              <div className="flex flex-wrap items-center gap-2">
+                {(['All', 'MoU Signings', 'Campus Engagement'] as GalleryCategory[]).map(
+                  (category) => {
+                    const active = galleryCategory === category;
+                    const count =
+                      category === 'All'
+                        ? GALLERY_PHOTOS.length
+                        : GALLERY_PHOTOS.filter((p) => p.category === category).length;
+                    return (
+                      <button
+                        key={category}
+                        type="button"
+                        onClick={() => handleCategoryChange(category)}
+                        className={`px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors border ${
+                          active
+                            ? 'border-[#111111] bg-[#111111] text-white'
+                            : 'border-[#D4D4D4] bg-white text-[#555555] hover:border-[#111111] hover:text-[#111111]'
+                        }`}
+                      >
+                        {category} ({count})
+                      </button>
+                    );
+                  }
+                )}
+              </div>
+            </div>
+
+            {/* Large Featured Editorial Photograph */}
+            <div className="border border-[#D4D4D4] bg-white">
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-[#141414]">
+                <img
+                  key={currentPhoto.id}
+                  src={currentPhoto.src}
+                  alt={currentPhoto.alt}
+                  className="h-full w-full object-contain transition-opacity duration-500"
+                />
+
+                {/* Top-right fullscreen button */}
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label="Open photograph in fullscreen"
+                  className="absolute top-4 right-4 inline-flex items-center gap-2 bg-white/95 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] border border-[#D4D4D4] transition-colors hover:bg-[#111111] hover:text-white"
+                >
+                  <Expand className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Fullscreen</span>
+                </button>
+
+                {/* Prev / Next stage controls */}
+                <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                  <button
+                    type="button"
+                    onClick={goToPrevPhoto}
+                    aria-label="Previous photograph"
+                    className="pointer-events-auto flex h-10 w-10 items-center justify-center border border-[#D4D4D4] bg-white/95 text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+                  <button
+                    type="button"
+                    onClick={goToNextPhoto}
+                    aria-label="Next photograph"
+                    className="pointer-events-auto flex h-10 w-10 items-center justify-center border border-[#D4D4D4] bg-white/95 text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
 
-              {/* Modal Actions */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
-                <button
-                  onClick={() => setSelectedInst(null)}
-                  className="bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition cursor-pointer font-mono px-5 py-2.5 rounded-xl text-xs font-bold"
-                >
-                  Close Document
-                </button>
-                <button
-                  onClick={() => {
-                    setSelectedInst(null);
-                    setMouForm(prev => ({ ...prev, collegeName: selectedInst.name }));
-                    setActiveModal('mou');
-                  }}
-                  className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs hover:from-blue-500 hover:to-indigo-500 transition cursor-pointer font-mono flex items-center gap-1.5"
-                >
-                  Expand Cooperation <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* MODAL FORM: INITIATE MOU */}
-      <AnimatePresence>
-        {activeModal === 'mou' && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div
-              className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setActiveModal(null)}
-            />
-
-            <motion.div
-              className="bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 md:p-8 max-w-2xl w-full relative z-10 text-slate-800"
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-            >
-              <div className="flex justify-between items-start mb-6">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-900">
-                    <School className="text-blue-600 w-6 h-6" /> Initiate Academic MoU
+              {/* Caption & metadata bar */}
+              <div className="grid md:grid-cols-12 gap-5 items-center border-t border-[#E5E5E5] px-6 py-6 sm:px-8">
+                <div className="md:col-span-8">
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0E7490]">
+                    <span>{currentPhoto.institution}</span>
+                    <span className="text-[#CCCCCC]">/</span>
+                    <span className="text-[#666666]">{currentPhoto.category}</span>
+                  </div>
+                  <h3 className="mt-1.5 text-xl sm:text-2xl font-semibold tracking-tight text-[#111111]">
+                    {currentPhoto.title}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1 font-medium">
-                    Connect your institution with our engineering training framework.
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#555555]">
+                    {currentPhoto.caption}
                   </p>
                 </div>
-                <button
-                  onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-full bg-slate-100 border border-slate-200/60 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+
+                <div className="md:col-span-4 flex md:justify-end items-center gap-4">
+                  <span className="text-sm font-semibold tracking-[0.14em] text-[#111111]">
+                    {String(safeActiveIndex + 1).padStart(2, '0')} /{' '}
+                    {String(filteredPhotos.length).padStart(2, '0')}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={goToPrevPhoto}
+                      aria-label="Previous slide"
+                      className="flex h-9 w-9 items-center justify-center border border-[#D4D4D4] text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goToNextPhoto}
+                      aria-label="Next slide"
+                      className="flex h-9 w-9 items-center justify-center border border-[#D4D4D4] text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive Horizontal Thumbnail Carousel */}
+            <div className="mt-7">
+              <div className="flex items-center justify-between mb-3.5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#666666]">
+                  Browse Archive ({filteredPhotos.length} Photographs)
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => scrollCarouselBy('left')}
+                    aria-label="Scroll thumbnails left"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-[#D4D4D4] text-[#111111] hover:border-[#111111]"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollCarouselBy('right')}
+                    aria-label="Scroll thumbnails right"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-[#D4D4D4] text-[#111111] hover:border-[#111111]"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
 
-              <form onSubmit={handleMouSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
-                      Institution Name *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      name="collegeName"
-                      value={mouForm.collegeName}
-                      onChange={handleMouChange}
-                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
-                      placeholder="e.g. SRM Valliammai"
-                      disabled={submittingMou}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
-                      Contact Person Name *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      name="contactPerson"
-                      value={mouForm.contactPerson}
-                      onChange={handleMouChange}
-                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
-                      placeholder="e.g. Dr. A. Kumar"
-                      disabled={submittingMou}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
-                      Designation *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      name="designation"
-                      value={mouForm.designation}
-                      onChange={handleMouChange}
-                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
-                      placeholder="e.g. HOD / Placement Officer"
-                      disabled={submittingMou}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
-                      Email Address *
-                    </label>
-                    <input
-                      required
-                      type="email"
-                      name="email"
-                      value={mouForm.email}
-                      onChange={handleMouChange}
-                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
-                      placeholder="hod.cse@college.edu"
-                      disabled={submittingMou}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
-                      Phone Number *
-                    </label>
-                    <input
-                      required
-                      type="tel"
-                      name="phone"
-                      value={mouForm.phone}
-                      onChange={handleMouChange}
-                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
-                      placeholder="+91 98765 43210"
-                      disabled={submittingMou}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
-                      Cooperation Focus *
-                    </label>
-                    <select
-                      name="proposalType"
-                      value={mouForm.proposalType}
-                      onChange={handleMouChange}
-                      className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
-                      disabled={submittingMou}
+              <div
+                ref={carouselRef}
+                className="flex gap-4 overflow-x-auto pb-3 scroll-smooth"
+              >
+                {filteredPhotos.map((photo, idx) => {
+                  const isActive = idx === safeActiveIndex;
+                  return (
+                    <button
+                      key={photo.id}
+                      ref={(el) => {
+                        thumbnailRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      onClick={() => setActivePhotoIndex(idx)}
+                      className={`group shrink-0 w-44 sm:w-52 text-left transition-all ${
+                        isActive ? 'opacity-100' : 'opacity-65 hover:opacity-100'
+                      }`}
                     >
-                      <option>Workshop & Technical Training</option>
-                      <option>Semester Internships</option>
-                      <option>Joint AI/SaaS Research</option>
-                      <option>Comprehensive institutional MoU</option>
-                    </select>
-                  </div>
-                </div>
+                      <div
+                        className={`relative aspect-[16/10] w-full overflow-hidden border bg-[#161618] transition-all ${
+                          isActive
+                            ? 'border-[#111111] ring-1 ring-[#111111]'
+                            : 'border-[#D4D4D4] group-hover:border-[#111111]'
+                        }`}
+                      >
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="mt-2 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-[#111111] truncate">
+                          {photo.institution}
+                        </span>
+                        <span
+                          className={`text-[10px] font-semibold tracking-[0.14em] ${
+                            isActive ? 'text-[#0E7490]' : 'text-[#888888]'
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </RevealBlock>
+        </div>
+      </section>
 
+      {/* 4. COLLABORATION IMPACT ("Turning Partnerships into Opportunities") */}
+      <section className="border-b border-[#E5E5E5] bg-[#FAFAFA] py-20 lg:py-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <RevealBlock>
+            <div className="grid lg:grid-cols-12 gap-7 items-end mb-14">
+              <div className="lg:col-span-7">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0E7490] mb-3">
+                  Collaboration Impact
+                </p>
+                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#111111]">
+                  Turning Partnerships into Opportunities
+                </h2>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
+                  Every institutional collaboration is structured to deliver measurable
+                  learning outcomes for students, faculty, and engineering teams.
+                </p>
+              </div>
+            </div>
+          </RevealBlock>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#D4D4D4] bg-white">
+            {IMPACT_PILLARS.map((pillar, index) => {
+              const Icon = pillar.icon;
+              return (
+                <RevealBlock
+                  key={pillar.number}
+                  delayMs={index * 60}
+                  className="border-r border-b border-[#D4D4D4]"
+                >
+                  <div className="group h-full p-8 sm:p-9 transition-colors duration-300 hover:bg-[#FAFAFA]">
+                    <div className="flex items-center justify-between mb-10">
+                      <Icon
+                        className="w-6 h-6 text-[#111111] transition-colors duration-300 group-hover:text-[#0E7490]"
+                        strokeWidth={1.6}
+                      />
+                      <span className="text-xs font-semibold tracking-[0.18em] text-[#888888] group-hover:text-[#0E7490] transition-colors">
+                        {pillar.number}
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#111111] transition-transform duration-300 group-hover:translate-x-0.5">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#555555]">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </RevealBlock>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. CLOSING SECTION */}
+      <section className="bg-white py-20 lg:py-24">
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 text-center">
+          <RevealBlock>
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0E7490] mb-4">
+              <Handshake className="w-4 h-4" />
+              Academic Alliances
+            </div>
+
+            <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#111111]">
+              Let&apos;s Build the Future Together.
+            </h2>
+
+            <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-[#555555]">
+              Partner with Acutix to bring technical workshops, student mentorship,
+              internships, and industry–academia initiatives to your campus.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href="/contact?subject=Academic%20Partnership%20Inquiry"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#111111] px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#0E7490]"
+              >
+                Become Our Academic Partner
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setIsMouModalOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full border border-[#D4D4D4] bg-white px-7 py-4 text-sm font-semibold text-[#111111] transition-colors hover:border-[#111111]"
+              >
+                <Users className="w-4 h-4" />
+                Initiate MoU Proposal
+              </button>
+            </div>
+          </RevealBlock>
+        </div>
+      </section>
+
+      {/* FULLSCREEN LIGHTBOX MODAL */}
+      {lightboxOpen && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col bg-black/95 text-white"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Gallery Lightbox"
+        >
+          <div className="flex items-center justify-between border-b border-white/15 px-5 py-4 sm:px-8">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5EC6D9]">
+                {currentPhoto.institution}
+              </span>
+              <h3 className="text-base sm:text-lg font-semibold text-white">
+                {currentPhoto.title}
+              </h3>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <span className="text-xs font-semibold tracking-[0.16em] text-white/75">
+                {String(safeActiveIndex + 1).padStart(2, '0')} /{' '}
+                {String(filteredPhotos.length).padStart(2, '0')}
+              </span>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close fullscreen preview"
+                className="flex h-10 w-10 items-center justify-center border border-white/25 text-white transition-colors hover:bg-white hover:text-[#111111]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="relative flex-1 flex items-center justify-center p-4 sm:p-10 overflow-hidden">
+            <img
+              src={currentPhoto.src}
+              alt={currentPhoto.alt}
+              className="max-h-full max-w-full object-contain"
+            />
+
+            <button
+              type="button"
+              onClick={goToPrevPhoto}
+              aria-label="Previous image"
+              className="absolute left-3 sm:left-6 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/70 text-white transition-colors hover:bg-white hover:text-[#111111]"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={goToNextPhoto}
+              aria-label="Next image"
+              className="absolute right-3 sm:right-6 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/70 text-white transition-colors hover:bg-white hover:text-[#111111]"
+            >
+              <ArrowRight className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="border-t border-white/15 px-5 py-4 sm:px-8 text-center">
+            <p className="text-xs sm:text-sm text-white/80 max-w-3xl mx-auto">
+              {currentPhoto.caption}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* MoU PROPOSAL MODAL (Preserves /api/contact backend submission) */}
+      {isMouModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Initiate Academic MoU Proposal"
+        >
+          <div className="relative w-full max-w-lg border border-[#D4D4D4] bg-white p-7 sm:p-9 shadow-xl">
+            <button
+              type="button"
+              onClick={() => setIsMouModalOpen(false)}
+              aria-label="Close modal"
+              className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center border border-[#E5E5E5] text-[#555555] hover:border-[#111111] hover:text-[#111111]"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0E7490]">
+              Academic Collaboration Desk
+            </p>
+            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111]">
+              Initiate an Academic MoU
+            </h3>
+            <p className="mt-1.5 text-sm text-[#555555]">
+              Share your institution details and partnership focus areas. Our academic
+              alliances team will respond directly.
+            </p>
+
+            {mouSuccess ? (
+              <div className="mt-7 border border-[#E5E5E5] bg-[#FAFAFA] p-6 text-center">
+                <CheckCircle2 className="w-8 h-8 text-[#0E7490] mx-auto mb-2.5" />
+                <p className="text-base font-semibold text-[#111111]">
+                  Partnership Inquiry Received
+                </p>
+                <p className="mt-1 text-sm text-[#555555]">
+                  Thank you. Our academic collaborations team will reach out shortly.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleMouSubmit} className="mt-6 space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
-                    Additional Details / Proposals
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#333333] mb-1.5">
+                    Institution / University Name *
                   </label>
-                  <textarea
-                    name="details"
-                    rows={4}
-                    value={mouForm.details}
-                    onChange={handleMouChange}
-                    className="block w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-slate-800 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 focus:outline-none transition-all font-sans font-medium shadow-3xs"
-                    placeholder="Provide details on target student departments, year, or custom ideas..."
-                    disabled={submittingMou}
+                  <input
+                    type="text"
+                    required
+                    value={mouForm.institution}
+                    onChange={(e) =>
+                      setMouForm((prev) => ({ ...prev, institution: e.target.value }))
+                    }
+                    placeholder="e.g. SRM Institute of Science and Technology"
+                    className="w-full border border-[#D4D4D4] bg-white px-3.5 py-2.5 text-sm text-[#111111] outline-none focus:border-[#111111]"
                   />
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#333333] mb-1.5">
+                      Contact Person *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={mouForm.contactPerson}
+                      onChange={(e) =>
+                        setMouForm((prev) => ({ ...prev, contactPerson: e.target.value }))
+                      }
+                      placeholder="Dean / HOD / Coordinator"
+                      className="w-full border border-[#D4D4D4] bg-white px-3.5 py-2.5 text-sm text-[#111111] outline-none focus:border-[#111111]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#333333] mb-1.5">
+                      Official Email *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={mouForm.email}
+                      onChange={(e) =>
+                        setMouForm((prev) => ({ ...prev, email: e.target.value }))
+                      }
+                      placeholder="name@university.edu"
+                      className="w-full border border-[#D4D4D4] bg-white px-3.5 py-2.5 text-sm text-[#111111] outline-none focus:border-[#111111]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#333333] mb-1.5">
+                    Collaboration Focus
+                  </label>
+                  <select
+                    value={mouForm.scope}
+                    onChange={(e) =>
+                      setMouForm((prev) => ({ ...prev, scope: e.target.value }))
+                    }
+                    className="w-full border border-[#D4D4D4] bg-white px-3.5 py-2.5 text-sm text-[#111111] outline-none focus:border-[#111111]"
+                  >
+                    <option value="Academic MoU & Student Programs">
+                      Academic MoU &amp; Student Programs
+                    </option>
+                    <option value="Technical Workshops & Guest Lectures">
+                      Technical Workshops &amp; Guest Lectures
+                    </option>
+                    <option value="Internship Opportunities & Mentorship">
+                      Internship Opportunities &amp; Mentorship
+                    </option>
+                    <option value="Innovation & Joint Initiatives">
+                      Innovation &amp; Joint Initiatives
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#333333] mb-1.5">
+                    Partnership Notes
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={mouForm.message}
+                    onChange={(e) =>
+                      setMouForm((prev) => ({ ...prev, message: e.target.value }))
+                    }
+                    placeholder="Share your proposed objectives, department, or tentative timeline."
+                    className="w-full border border-[#D4D4D4] bg-white px-3.5 py-2.5 text-sm text-[#111111] outline-none focus:border-[#111111]"
+                  />
+                </div>
+
+                {mouError && (
+                  <p className="text-xs font-medium text-red-600">{mouError}</p>
+                )}
+
+                <div className="pt-2 flex items-center justify-end gap-3">
                   <button
                     type="button"
-                    onClick={() => setActiveModal(null)}
-                    className="bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition cursor-pointer font-mono px-5 py-2.5 rounded-xl text-xs font-bold"
-                    disabled={submittingMou}
+                    onClick={() => setIsMouModalOpen(false)}
+                    className="border border-[#D4D4D4] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#555555] hover:border-[#111111] hover:text-[#111111]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs hover:from-blue-500 hover:to-indigo-500 transition flex items-center gap-1.5 cursor-pointer font-mono"
-                    disabled={submittingMou}
+                    disabled={mouSubmitting}
+                    className="bg-[#111111] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0E7490] disabled:opacity-60"
                   >
-                    {submittingMou ? 'Sending...' : 'Send MoU Request'} <Send className="w-3.5 h-3.5" />
+                    {mouSubmitting ? 'Submitting...' : 'Submit Inquiry'}
                   </button>
                 </div>
               </form>
-            </motion.div>
+            )}
           </div>
-        )}
-      </AnimatePresence>
-
-      <ToastContainer position="bottom-right" />
+        </div>
+      )}
     </div>
   );
-};
-
-export default CollaborationsSection;
+}
