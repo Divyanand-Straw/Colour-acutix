@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
+import TechStack from './TechStack';
 import {
   Code2,
   Globe,
@@ -322,6 +323,11 @@ export default function ServicesPreview() {
 
         </div>
 
+      </div>
+
+      {/* Integrated Technology Stack Subsection */}
+      <div className="mt-20">
+        <TechStack />
       </div>
     </section>
   );

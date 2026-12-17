@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { 
   ShieldCheck, 
   Cloud, 
@@ -12,45 +13,51 @@ import {
 
 const reasons = [
   {
-    icon: <ShieldCheck className="w-6 h-6 text-emerald-600" />,
-    title: 'Enterprise-Grade Security',
-    desc: 'We adhere to stringent security protocols including HIPAA guidelines for medical data, end-to-end audit logs, and encryption at rest & transit.',
-    bgLight: 'bg-emerald-100/80 border-emerald-200',
+    icon: <Headphones className="w-5 h-5 text-emerald-600" />,
+    title: 'Customer-Focused Development',
+    desc: 'We align every interface, API, and workflow around real user operations so teams adopt systems smoothly and effectively.',
+    image: '/images/why-acutix/customer-focused.jpg',
+    bgLight: 'bg-emerald-100/90 border-emerald-200',
     cardStyle: 'bg-gradient-to-br from-emerald-50/75 to-white border-emerald-200/80 hover:border-emerald-300 hover:shadow-emerald-500/10'
   },
   {
-    icon: <Cloud className="w-6 h-6 text-blue-600" />,
-    title: 'Scalable Cloud Solutions',
-    desc: 'Our architectures are cloud-native, running containerized microservices on AWS and Azure that auto-scale based on computational load.',
-    bgLight: 'bg-blue-100/80 border-blue-200',
+    icon: <Cloud className="w-5 h-5 text-blue-600" />,
+    title: 'Scalable Technology Solutions',
+    desc: 'Cloud-native architectures on AWS and Azure designed to grow seamlessly as your user base, records, and branch operations expand.',
+    image: '/images/why-acutix/scalable-solutions.jpg',
+    bgLight: 'bg-blue-100/90 border-blue-200',
     cardStyle: 'bg-gradient-to-br from-blue-50/75 to-white border-blue-200/80 hover:border-blue-300 hover:shadow-blue-500/10'
   },
   {
-    icon: <Sparkles className="w-6 h-6 text-indigo-600" />,
-    title: 'AI-Powered Innovation',
-    desc: 'We integrate cognitive services, fine-tuned LLM agents, and smart heuristics to automate repetitive manual entry and audit tasks.',
-    bgLight: 'bg-indigo-100/80 border-indigo-200',
+    icon: <Layers className="w-5 h-5 text-indigo-600" />,
+    title: 'Modern Development Practices',
+    desc: 'Built using React, Next.js, Python, Node.js, and Docker with structured version control, clean code standards, and iterative delivery.',
+    image: '/images/why-acutix/modern-practices.jpg',
+    bgLight: 'bg-indigo-100/90 border-indigo-200',
     cardStyle: 'bg-gradient-to-br from-indigo-50/75 to-white border-indigo-200/80 hover:border-indigo-300 hover:shadow-indigo-500/10'
   },
   {
-    icon: <IterationCcw className="w-6 h-6 text-purple-600" />,
-    title: 'Agile Development',
-    desc: 'Fast, iterative sprint cycles that keep product iterations high, ensuring feedback is incorporated and changes are deployed securely.',
-    bgLight: 'bg-purple-100/80 border-purple-200',
+    icon: <IterationCcw className="w-5 h-5 text-purple-600" />,
+    title: 'Reliable Support',
+    desc: 'Dedicated post-launch maintenance, responsive troubleshooting support, system monitoring, and scheduled updates to keep platforms running smoothly.',
+    image: '/images/why-acutix/reliable-support.jpg',
+    bgLight: 'bg-purple-100/90 border-purple-200',
     cardStyle: 'bg-gradient-to-br from-purple-50/75 to-white border-purple-200/80 hover:border-purple-300 hover:shadow-purple-500/10'
   },
   {
-    icon: <Headphones className="w-6 h-6 text-cyan-700" />,
-    title: 'Dedicated Support',
-    desc: 'Comprehensive B2B SLA agreements offering responsive troubleshooting support, active cluster monitoring, and scheduled backups.',
-    bgLight: 'bg-cyan-100/80 border-cyan-200',
+    icon: <Sparkles className="w-5 h-5 text-cyan-700" />,
+    title: 'Business-Oriented Solutions',
+    desc: 'Practical enterprise software engineered to eliminate manual tracking, integrate departments, and improve operational visibility.',
+    image: '/images/why-acutix/business-solutions.jpg',
+    bgLight: 'bg-cyan-100/90 border-cyan-200',
     cardStyle: 'bg-gradient-to-br from-cyan-50/75 to-white border-cyan-200/80 hover:border-cyan-300 hover:shadow-cyan-500/10'
   },
   {
-    icon: <Layers className="w-6 h-6 text-amber-600" />,
-    title: 'Modern Technology Stack',
-    desc: 'Built using React, Next.js, Python, Node.js, and Docker to guarantee lightning-fast load times, semantic structure, and modern codebases.',
-    bgLight: 'bg-amber-100/80 border-amber-200',
+    icon: <ShieldCheck className="w-5 h-5 text-amber-600" />,
+    title: 'Security & Access Control',
+    desc: 'Structured role-based access controls, audit logging, and data protection tailored to healthcare, financial, and business records.',
+    image: '/images/why-acutix/security-access.jpg',
+    bgLight: 'bg-amber-100/90 border-amber-200',
     cardStyle: 'bg-gradient-to-br from-amber-50/75 to-white border-amber-200/80 hover:border-amber-300 hover:shadow-amber-500/10'
   }
 ];
@@ -78,17 +85,26 @@ export default function WhyChooseUs() {
 
         {/* Reasons Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {reasons.map((item, idx) => (
+          {reasons.map((item) => (
             <div 
-              key={idx}
-              className={`group p-8 rounded-2xl border transition-all duration-300 hover:shadow-xl flex flex-col justify-between hover:-translate-y-1 ${item.cardStyle}`}
+              key={item.title}
+              className={`group p-6 rounded-2xl border transition-all duration-300 hover:shadow-xl flex flex-col justify-between hover:-translate-y-1 ${item.cardStyle}`}
             >
-              <div className="space-y-5">
-                <div className={`p-3 w-fit rounded-xl border ${item.bgLight} transition-all duration-300 group-hover:scale-110`}>
-                  {item.icon}
+              <div>
+                <div className="relative w-full h-48 rounded-xl overflow-hidden mb-5 border border-white/80 shadow-xs bg-white">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className={`absolute top-3 left-3 p-2.5 rounded-xl border backdrop-blur-xs shadow-sm transition-transform duration-300 group-hover:scale-110 ${item.bgLight}`}>
+                    {item.icon}
+                  </div>
                 </div>
                 
-                <h3 className="text-lg font-bold text-slate-900 font-sans">
+                <h3 className="text-lg font-bold text-slate-900 font-sans mb-2.5">
                   {item.title}
                 </h3>
                 

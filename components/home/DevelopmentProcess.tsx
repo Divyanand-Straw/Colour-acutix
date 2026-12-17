@@ -25,51 +25,51 @@ interface ProcessStep {
 const steps: ProcessStep[] = [
   {
     step: '01',
-    title: 'Discovery & Architecture',
+    title: 'Understanding Requirements',
     icon: <Compass className="w-5 h-5 text-blue-600" />,
-    shortDesc: 'Scoping requirements and designing robust schema blueprints.',
-    fullDesc: 'We coordinate with your executive team to draft comprehensive technical scopes. This includes entity relationship diagrams (ERD), API specifications, cloud infrastructure budgets, and a detailed milestone delivery roadmap.',
-    deliverables: ['API Scope Document', 'AWS/Azure Architecture Blueprint', 'Database Entity Relationship Design (ERD)']
+    shortDesc: 'Gathering business goals, workflows, and functional scope.',
+    fullDesc: 'We collaborate closely with your stakeholders to understand operational bottlenecks, user roles, compliance needs, and technical requirements before writing a single line of code.',
+    deliverables: ['Requirement Specification Document', 'User Role & Workflow Mapping', 'Feature Priority Scope']
   },
   {
     step: '02',
-    title: 'Agile Prototyping',
+    title: 'Planning and Strategy',
     icon: <Layers className="w-5 h-5 text-indigo-600" />,
-    shortDesc: 'Iterative sprint releases transforming wireframes into React UI.',
-    fullDesc: 'Our engineers run weekly agile sprints to translate wireframes into pixel-perfect frontend layouts. Clients review live test instances on Vercel at the end of every sprint, offering immediate feedback loops.',
-    deliverables: ['High-Fidelity UI Mockups', 'Vercel Deployment Staging Links', 'Sprint Burndown Charts']
+    shortDesc: 'Designing scalable system architecture and delivery milestones.',
+    fullDesc: 'Our architects design modular database schemas, API integration blueprints, cloud infrastructure plans, and an actionable milestone schedule.',
+    deliverables: ['System Architecture Blueprint', 'Database Schema & ERD', 'Milestone Delivery Roadmap']
   },
   {
     step: '03',
-    title: 'Continuous Integration',
+    title: 'UI/UX Design',
     icon: <GitPullRequest className="w-5 h-5 text-purple-600" />,
-    shortDesc: 'Automated code merges backed by rigorous TypeScript audits.',
-    fullDesc: 'Every pull request submitted to our core repository triggers automated pipelines checking for typescript errors, linting issues, and unit test validations before merge, maintaining high codebase health.',
-    deliverables: ['GitHub Action CI Workflows', 'Unit Test Coverage Logs', 'Automated Code Quality Scans']
+    shortDesc: 'Crafting clear wireframes, prototypes, and intuitive interfaces.',
+    fullDesc: 'We design responsive, accessible interfaces focused on everyday usability across desktop, tablet, and mobile devices, validating flows through interactive prototypes.',
+    deliverables: ['Information Architecture & Wireframes', 'High-Fidelity UI Screens', 'Responsive Design System']
   },
   {
     step: '04',
-    title: 'Security & Compliance Audits',
-    icon: <Lock className="w-5 h-5 text-rose-500 animate-pulse" />,
-    shortDesc: 'Strict HIPAA / GDPR mappings and database audits.',
-    fullDesc: 'Prior to staging deployment, the codebase undergoes manual vulnerability scanning. We implement standard JWT/OAuth authorization protocols, data encryption keys, and HIPAA logs for medical platform data integrity.',
-    deliverables: ['OWASP ZAP Intrusion Scans', 'Data Encryption Keys Configuration', 'HIPAA compliant Audit Trails']
+    title: 'Development',
+    icon: <Lock className="w-5 h-5 text-rose-500" />,
+    shortDesc: 'Iterative agile engineering using modern full-stack technologies.',
+    fullDesc: 'Engineers build frontend portals, backend APIs, database integrations, and role-based workflows in structured sprints with continuous review cycles.',
+    deliverables: ['Frontend & Backend Modules', 'API & Database Integrations', 'Clean Version-Controlled Source Code']
   },
   {
     step: '05',
-    title: 'Cloud Deployment',
+    title: 'Testing and Quality Assurance',
     icon: <CloudUpload className="w-5 h-5 text-sky-500" />,
-    shortDesc: 'Containerized Kubernetes cluster deployment on AWS.',
-    fullDesc: 'We package the software into secure Docker containers, deploying them across autoscaling Kubernetes clusters. We route webhooks, configure SSL domains, and verify telemetry parameters.',
-    deliverables: ['Kubernetes Deployment Manifests', 'AWS CloudWatch Performance Alerts', 'HTTPS SSL Certification']
+    shortDesc: 'Validating functionality, security, and cross-device reliability.',
+    fullDesc: 'Every module undergoes functional testing, edge-case validation, type safety checks, responsive layout audits, and security verification prior to release.',
+    deliverables: ['Functional & Regression QA', 'Security & Access Checks', 'Performance & Responsive Verification']
   },
   {
     step: '06',
-    title: 'SLA Support Operations',
+    title: 'Deployment and Support',
     icon: <HeartHandshake className="w-5 h-5 text-emerald-600" />,
-    shortDesc: 'Continuous uptime logging and automated db backups.',
-    fullDesc: 'Acutix maintains long-term B2B SLA partnerships. We configure daily encrypted database backups, monitor server telemetry metrics, and deliver responsive patches to accommodate traffic increases.',
-    deliverables: ['Daily Encrypted Backups', 'Telemetry Server Logging Dashboard', 'Guaranteed B2B SLA Response Matrix']
+    shortDesc: 'Launching to production and providing ongoing technical support.',
+    fullDesc: 'We handle cloud deployment, domain and SSL setup, monitoring, regular updates, and post-launch technical support to keep systems running reliably.',
+    deliverables: ['Production Cloud Deployment', 'Monitoring & Backup Setup', 'Ongoing Maintenance & Support']
   }
 ];
 
@@ -91,7 +91,7 @@ export default function DevelopmentProcess() {
             Our Workflow
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
-            Enterprise Software Delivery Lifecycle
+            Our Development Process
           </h2>
           <p className="text-slate-600 text-lg">
             We employ a rigorous, structured engineering lifecycle to ensure your software is deployed on-time, bug-free, and fully secure.
