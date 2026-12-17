@@ -31,9 +31,9 @@ const servicesData = [
     image: '/images/services/healthcare.png',
     description: 'We provide comprehensive healthcare software solutions for hospitals, fertility centers, clinics, and diagnostic laboratories with complete patient lifecycle management.',
     features: ['Hospital Management System (HMS)', 'IVF & Fertility Management', 'Laboratory Information System (LIS)', 'Electronic Medical Records (EMR)', 'Appointment & Billing Management'],
-    tech: ['Next.js', 'Python', 'AWS Healthcare', 'HL7'],
+    tech: ['Next.js', 'Python', 'AWS', 'HL7'],
     benefits: 'Streamline patient care and clinic operations.',
-    workflow: 'Compliance Check ➔ UI/UX ➔ Secure Development ➔ HIPAA Audit ➔ Launch',
+    workflow: 'Workflow Discovery ➔ UI/UX ➔ Secure Development ➔ Security Review ➔ Launch',
     timeline: '4-8 months'
   },
   {

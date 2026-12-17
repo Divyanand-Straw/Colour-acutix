@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   Code2,
   Globe,
@@ -36,7 +37,7 @@ const servicesData: ServiceData[] = [
     fullDesc: 'We architect and build modular, secure, and highly scalable software solutions aligned directly with your unique corporate workflows and integrations.',
     features: ['Modular Microservices', 'Enterprise REST/GraphQL APIs', 'Legacy System Migration', 'Automated QA Pipelines'],
     techStack: ['Node.js', 'Python', 'Java', 'Go', 'Docker'],
-    benefits: ['100% Alignment with Business', 'Zero Licensing Fees', 'Full Code Ownership'],
+    benefits: ['Aligned with Your Workflows', 'Zero Licensing Fees', 'Full Code Ownership'],
     color: 'blue',
     image: '/images/services/custom_software.png',
   },
@@ -48,7 +49,7 @@ const servicesData: ServiceData[] = [
     fullDesc: 'We construct lightning-fast web environments utilizing Next.js Server Components, optimized image assets, and structured data layouts for optimal SEO and conversion.',
     features: ['Next.js App Router Core', 'Answer Engine Optimizations', 'Dynamic Client Portals', 'Headless CMS Configurations'],
     techStack: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'PostgreSQL'],
-    benefits: ['Sub-second Page Load Times', 'Top Google Search Rankings', 'Max User Mobile Conversion'],
+    benefits: ['Fast Page Performance', 'SEO-Ready Markup', 'Responsive Across Devices'],
     color: 'indigo',
     image: '/images/services/website_development.png',
   },
@@ -72,7 +73,7 @@ const servicesData: ServiceData[] = [
     fullDesc: 'We manage and orchestrate multi-tenant server configurations, setting up containerized Kubernetes pods and robust REST API pipelines to guarantee maximum uptime.',
     features: ['Kubernetes Cluster Design', 'Docker Container Pipelines', 'CI/CD Jenkins/Actions Setups', 'Serverless APIs Operations'],
     techStack: ['AWS', 'Azure', 'Docker', 'Kubernetes', 'Terraform'],
-    benefits: ['99.99% Guaranteed SLA Uptime', 'Reduced Annual Cloud Costs', 'Automatic Peak Traffic Scaling'],
+    benefits: ['High-Availability Hosting', 'Controlled Cloud Costs', 'Scalable Deployments'],
     color: 'sky',
     image: '/images/services/cloud_solutions.png',
   },
@@ -84,7 +85,7 @@ const servicesData: ServiceData[] = [
     fullDesc: 'We integrate cognitive services, fine-tuned large language model executors, and workflow bots to automate clinical intakes, invoice parsing, and operations.',
     features: ['LLM Workflow Hooking', 'Cognitive Text Extraction', 'Retrieval-Augmented Search (RAG)', 'Automated Slack/Teams Bots'],
     techStack: ['OpenAI API', 'LangChain', 'Python', 'PyTorch', 'Vector DBs'],
-    benefits: ['40% Manual Cost Overhead Cuts', 'Zero Data Entry Errors', '24/7 Auto-Pilot Workflows'],
+    benefits: ['Reduced Manual Entry', 'Consistent Data Accuracy', 'Human-in-the-Loop Workflows'],
     color: 'emerald',
     image: '/images/services/ai_automation.png',
   },
@@ -220,10 +221,10 @@ export default function ServicesPreview() {
                       {svc.icon}
                     </div>
                     <div>
-                      <h4 className={`text-base font-bold font-sans transition-colors duration-300 ${isActive ? 'text-slate-950' : 'text-slate-800 group-hover:text-slate-950'
+                      <span className={`block text-base font-bold font-sans transition-colors duration-300 ${isActive ? 'text-slate-950' : 'text-slate-800 group-hover:text-slate-950'
                         }`}>
                         {svc.title}
-                      </h4>
+                      </span>
                       <p className="text-xs text-slate-500 font-semibold line-clamp-1 mt-0.5">
                         {svc.shortDesc}
                       </p>
@@ -291,6 +292,13 @@ export default function ServicesPreview() {
                     </div>
                   </div>
 
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E7490] hover:text-[#0B5E75] transition-colors shrink-0"
+                  >
+                    Explore All Services
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
 
                 {/* Footer panel info */}
@@ -314,6 +322,13 @@ export default function ServicesPreview() {
                     </div>
                   </div>
 
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E7490] hover:text-[#0B5E75] transition-colors shrink-0"
+                  >
+                    Explore All Services
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
 
               </motion.div>

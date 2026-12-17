@@ -24,17 +24,24 @@ export async function generateMetadata({
     return { title: 'Product Not Found | Acutix' };
   }
 
+  const cleanTitle = product.seoTitle.replace(/\s*\|\s*Acutix$/i, '');
+
   return {
-    title: product.seoTitle,
+    title: cleanTitle,
     description: product.seoDescription,
     alternates: {
       canonical: product.canonicalPath,
     },
     openGraph: {
-      title: product.seoTitle,
+      title: `${cleanTitle} | Acutix Soft LLP`,
       description: product.seoDescription,
       url: product.canonicalPath,
       type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${cleanTitle} | Acutix Soft LLP`,
+      description: product.seoDescription,
     },
   };
 }
@@ -77,6 +84,16 @@ export default async function ProductDetailPage({
     },
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.acutixsoft.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://www.acutixsoft.com/products' },
+      { '@type': 'ListItem', position: 3, name: product.name, item: `https://www.acutixsoft.com${product.canonicalPath}` },
+    ],
+  };
+
   return (
     <>
       <Script
@@ -88,6 +105,11 @@ export default async function ProductDetailPage({
         id={`schema-faq-${product.slug}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <Script
+        id={`schema-breadcrumb-${product.slug}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <ProductLandingView product={product} />
     </>

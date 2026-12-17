@@ -59,7 +59,7 @@ export default function FinalCTA() {
             className="absolute right-10 bottom-1/4 hidden xl:flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 p-3 rounded-2xl z-10"
           >
             <Shield className="w-5 h-5 text-emerald-300" />
-            <span className="text-[10px] font-mono font-semibold text-emerald-100">HIPAA Secured</span>
+            <span className="text-[10px] font-mono font-semibold text-emerald-100">Security-First</span>
           </motion.div>
 
           {/* Content */}

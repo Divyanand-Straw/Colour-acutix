@@ -16,8 +16,8 @@ const options = [
   { label: 'Build Mobile App', id: 'mobile' },
   { label: 'Hospital Software', id: 'healthcare' },
   { label: 'Cloud Infrastructure', id: 'cloud' },
-  { label: 'AI Automation', id: 'ai' },
-  { label: 'Improve Security', id: 'security' },
+  { label: 'AI Automation', id: 'ai-automation' },
+  { label: 'Custom Software', id: 'custom-software' },
   { label: 'Business Dashboard', id: 'analytics' },
   { label: 'API Integration', id: 'api' },
   { label: 'SaaS Platform', id: 'saas' }

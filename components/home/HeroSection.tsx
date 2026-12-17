@@ -26,19 +26,14 @@ export default function HeroSection() {
           {/* Left Side: Headline, description, CTA, trust badges */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-8">
             <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-neutral-950 leading-[1.18] font-sans">
-              We Architect{' '}
+              Transform Your Business with{' '}
               <span className="font-extrabold text-[#0E7490]">
-                Scalable
-                <br className="hidden lg:inline" />{' '}
-                SaaS Platforms
-              </span>{' '}
-              Engineered
-              <br className="hidden lg:inline" />{' '}
-              for Enterprise Ambition.
+                Intelligent Software, SaaS &amp; AI Solutions
+              </span>
             </h1>
 
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl font-medium">
-              Acutix designs and builds software that businesses run on — from concept to scale, not just software that works.
+              Acutix Soft LLP designs and builds custom software, industry-specific SaaS platforms, cloud systems, and AI-enabled workflows that help organizations streamline operations and scale reliably.
             </p>
 
             {/* Buttons */}
@@ -47,8 +42,8 @@ export default function HeroSection() {
                 Explore Products
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
               </Link>
-              <Link href="/contact" className="px-8 py-4 rounded-xl bg-amber-50 text-amber-950 font-semibold border border-amber-200 hover:border-amber-300 hover:bg-amber-100/80 transition-all duration-300 shadow-sm flex items-center justify-center">
-                Contact Us
+              <Link href="/contact?subject=Schedule%20a%20Demo" className="px-8 py-4 rounded-xl bg-amber-50 text-amber-950 font-semibold border border-amber-200 hover:border-amber-300 hover:bg-amber-100/80 transition-all duration-300 shadow-sm flex items-center justify-center">
+                Request a Demo
               </Link>
             </div>
 
@@ -86,7 +81,7 @@ export default function HeroSection() {
             >
               <Image
                 src="/images/hero-girl.png"
-                alt="Enterprise software leader"
+                alt="Business software leader representing Acutix Soft LLP SaaS and AI solutions"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

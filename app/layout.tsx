@@ -19,10 +19,61 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Acutix Soft LLP',
-  description: 'Driving digital transformation for small businesses.',
+  metadataBase: new URL('https://www.acutixsoft.com'),
+  title: {
+    default: 'Acutix Soft LLP | Custom Software, SaaS & AI Solutions',
+    template: '%s | Acutix Soft LLP',
+  },
+  description:
+    'Acutix Soft LLP is a Chennai-based software engineering company building custom web and mobile applications, cloud infrastructure, AI automation, and domain-specific SaaS platforms.',
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    siteName: 'Acutix Soft LLP',
+    title: 'Acutix Soft LLP | Custom Software, SaaS & AI Solutions',
+    description:
+      'Custom software engineering, SaaS platforms, cloud infrastructure, and AI automation built for modern businesses.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Acutix Soft LLP | Custom Software, SaaS & AI Solutions',
+    description:
+      'Custom software engineering, SaaS platforms, cloud infrastructure, and AI automation built for modern businesses.',
+  },
   verification: {
     google: '7B92EabZ6IiowvMgLcEWulas2Z7nOG5o8AIbYRU_IXA',
+  },
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Acutix Soft LLP',
+  url: 'https://www.acutixsoft.com',
+  logo: 'https://www.acutixsoft.com/logo.png',
+  email: 'contact@acutixsoft.com',
+  telephone: '+91-6369936706',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'No: 4/110, 4th Cross, Kalathumettu Street, Kottivakkam',
+    addressLocality: 'Chennai',
+    postalCode: '600041',
+    addressCountry: 'IN',
+  },
+  sameAs: [
+    'https://www.linkedin.com/company/acutix-soft-llp/',
+    'https://www.instagram.com/acutixsoft',
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Acutix Soft LLP',
+  url: 'https://www.acutixsoft.com',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Acutix Soft LLP',
   },
 };
 
@@ -78,77 +129,20 @@ export default function RootLayout({
           }}
         />
 
+        <Script
+          id="organization-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <Script
+          id="website-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+
         <GoogleAnalyticsTracker />
         <Header />
         <main>{children}</main>
-        <Script
-          id="faq-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "What digital solutions help businesses improve efficiency and growth?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Custom software, web applications, mobile apps, SaaS platforms, and business automation solutions help organizations streamline operations, improve customer experiences, and support long-term growth through technology."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Why do businesses invest in custom software solutions?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Custom software is built around specific business needs, helping improve productivity, automate workflows, enhance data management, and provide greater flexibility than generic off-the-shelf solutions."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "How can SaaS platforms support modern business operations?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Cloud-based SaaS platforms simplify business processes, improve accessibility, reduce infrastructure costs, and enable teams to manage operations, customers, and workflows more efficiently from anywhere."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "What makes a successful website, application, or digital product?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Successful digital products combine clear business goals, user-focused design, reliable technology, scalability, security, and continuous optimization to deliver long-term value and performance."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "What technologies are commonly used to build scalable software solutions?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Modern software solutions leverage cloud infrastructure, APIs, databases, web technologies, mobile frameworks, and secure architectures to deliver reliable, high-performance digital experiences."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Why are maintenance, support, and continuous improvements important?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Regular updates, security enhancements, performance monitoring, and feature improvements help software remain reliable, secure, and aligned with evolving business and customer requirements."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "How do practical training programs and real-world projects benefit students?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Hands-on learning through live projects helps students develop technical skills, understand industry workflows, gain professional experience, and improve career readiness in the technology sector."
-                  }
-                }
-              ]
-            })
-          }}
-        />
         <Footer />
       </body>
     </html>

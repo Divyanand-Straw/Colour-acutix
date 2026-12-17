@@ -48,7 +48,7 @@ interface JobOpening {
 const JOB_OPENINGS: JobOpening[] = [
   {
     id: 'senior-full-stack-developer',
-    title: 'Senior Full stack Developer',
+    title: 'Senior Full-Stack Developer',
     category: 'Engineering',
     experience: '5+ years',
     rawExperienceLabel: '5+ years experience, Full time work',
@@ -96,10 +96,10 @@ const JOB_OPENINGS: JobOpening[] = [
   },
   {
     id: 'devops-engineer',
-    title: 'Devops Engineer',
+    title: 'DevOps Engineer',
     category: 'Cloud & DevOps',
     experience: '4+ years',
-    rawExperienceLabel: '4+ years experiences, full time',
+    rawExperienceLabel: '4+ years experience, full time',
     employmentType: 'Full Time',
     workMode: 'Chennai',
     location: 'Chennai, India',

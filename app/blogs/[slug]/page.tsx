@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
+import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
 import { blogPosts, getBlogBySlug } from '@/lib/blogPosts';
@@ -26,8 +27,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Article Not Found | Acutix Journal' };
   }
   return {
-    title: `${post.title} | Acutix Journal`,
+    title: post.title,
     description: post.summary.slice(0, 155),
+    alternates: {
+      canonical: `/blogs/${post.slug}`,
+    },
+    openGraph: {
+      title: `${post.title} | Acutix Journal`,
+      description: post.summary.slice(0, 155),
+      url: `/blogs/${post.slug}`,
+      type: 'article',
+      images: [post.image],
+    },
   };
 }
 
@@ -48,8 +59,45 @@ export default async function BlogArticlePage({ params }: PageProps) {
     })
     .slice(0, 3);
 
+  const blogPostingSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.summary,
+    image: `https://www.acutixsoft.com${post.image}`,
+    url: `https://www.acutixsoft.com/blogs/${post.slug}`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Acutix Soft LLP',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.acutixsoft.com/logo.png',
+      },
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.acutixsoft.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Blogs', item: 'https://www.acutixsoft.com/blogs' },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `https://www.acutixsoft.com/blogs/${post.slug}` },
+    ],
+  };
+
   return (
     <article className="bg-white text-[#111111] min-h-screen pt-32 pb-24">
+      <Script
+        id={`schema-blog-posting-${post.slug}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
+      />
+      <Script
+        id={`schema-blog-breadcrumb-${post.slug}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <ReadingProgressBar />
 
       {/* Top Back Navigation & Header */}
@@ -164,6 +212,14 @@ export default async function BlogArticlePage({ params }: PageProps) {
             <p className="text-base font-bold text-[#111111]">
               Building scalable SaaS or AI workflows for your team?
             </p>
+            <div className="mt-2 flex flex-wrap gap-4 text-xs font-semibold text-[#555555]">
+              <Link href="/services" className="hover:text-[#111111] underline underline-offset-4">
+                Explore Services
+              </Link>
+              <Link href="/products" className="hover:text-[#111111] underline underline-offset-4">
+                View SaaS Products
+              </Link>
+            </div>
           </div>
           <Link
             href="/contact"

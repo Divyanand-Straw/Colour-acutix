@@ -9,12 +9,10 @@ import {
   FaEnvelope,
   FaCode,
   FaMobileAlt,
-  FaUsers,
-  FaUniversity,
-  FaUserGraduate,
+  FaCloud,
+  FaLayerGroup,
   FaLinkedin,
   FaInstagram,
-  FaFacebook,
   FaMapMarkerAlt,
   FaPhone,
   FaRegCopyright,
@@ -22,6 +20,8 @@ import {
 } from 'react-icons/fa';
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="bg-gradient-to-b from-[#0b0f19] via-[#080a12] to-[#040508] border-t border-white/5 text-gray-200 pt-20 pb-8 relative overflow-hidden">
       {/* Background glow effects */}
@@ -39,7 +39,7 @@ const Footer = () => {
             </div>
 
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-              Innovative tech solutions for your business growth. We build scalable digital products and cultivate next-generation development talent.
+              Custom software engineering, SaaS platforms, cloud infrastructure, and AI automation built for modern businesses.
             </p>
 
             {/* Social Links */}
@@ -56,12 +56,6 @@ const Footer = () => {
                   icon: <FaInstagram size={18} />,
                   color: 'hover:text-[#e1306c] hover:border-[#e1306c]/40 hover:bg-[#e1306c]/10',
                   label: 'Instagram'
-                },
-                {
-                  href: 'https://facebook.com',
-                  icon: <FaFacebook size={18} />,
-                  color: 'hover:text-[#1877f2] hover:border-[#1877f2]/40 hover:bg-[#1877f2]/10',
-                  label: 'Facebook'
                 }
               ].map((social, index) => (
                 <a
@@ -80,20 +74,19 @@ const Footer = () => {
           {/* Quick Links */}
           <div className="flex flex-col items-center md:items-start">
             <h4 className="font-mono text-sm tracking-widest uppercase mb-8 flex items-center gap-3 justify-center md:justify-start text-blue-400">
-              <div className="p-2 bg-blue-500/10 border border-blue-500/30 rounded-lg">
+              <span className="p-2 bg-blue-500/10 border border-blue-500/30 rounded-lg">
                 <FaHome className="w-4 h-4" />
-              </div>
+              </span>
               Quick Links
             </h4>
             <ul className="space-y-4 w-full">
               {[
                 { href: '/', icon: <FaHome className="w-3.5 h-3.5" />, text: 'Home' },
+                { href: '/products', icon: <FaLayerGroup className="w-3.5 h-3.5" />, text: 'Products' },
                 { href: '/services', icon: <FaBriefcase className="w-3.5 h-3.5" />, text: 'Services' },
-                { href: '/collaborations', icon: <FaHandshake className="w-3.5 h-3.5" />, text: 'Collaboration' },
-                { href: '/careers', icon: <FaUserTie className="w-3.5 h-3.5" />, text: 'Careers' },
                 { href: '/blogs', icon: <FaBlog className="w-3.5 h-3.5" />, text: 'Blog' },
-                { href: '/about', icon: <FaInfoCircle className="w-3.5 h-3.5" />, text: 'About us' },
-                { href: '/contact', icon: <FaEnvelope className="w-3.5 h-3.5" />, text: 'Contact us' }
+                { href: '/about', icon: <FaInfoCircle className="w-3.5 h-3.5" />, text: 'About Us' },
+                { href: '/contact', icon: <FaEnvelope className="w-3.5 h-3.5" />, text: 'Contact Us' }
               ].map((item, index) => (
                 <li key={index}>
                   <Link
@@ -110,18 +103,19 @@ const Footer = () => {
           {/* Services */}
           <div className="flex flex-col items-center md:items-start">
             <h4 className="font-mono text-sm tracking-widest uppercase mb-8 flex items-center gap-3 justify-center md:justify-start text-teal-400">
-              <div className="p-2 bg-teal-500/10 border border-teal-500/30 rounded-lg">
+              <span className="p-2 bg-teal-500/10 border border-teal-500/30 rounded-lg">
                 <FaCode className="w-4 h-4" />
-              </div>
+              </span>
               Our Services
             </h4>
             <ul className="space-y-4 w-full">
               {[
-                { href: '/services', icon: <FaCode className="w-3.5 h-3.5" />, text: 'Software Development' },
-                { href: '/services', icon: <FaMobileAlt className="w-3.5 h-3.5" />, text: 'Application Development' },
-                { href: '/blogs', icon: <FaUsers className="w-3.5 h-3.5" />, text: 'Tech Meetups' },
-                { href: '/careers', icon: <FaUniversity className="w-3.5 h-3.5" />, text: 'Industrial Visits' },
-                { href: '/careers', icon: <FaUserGraduate className="w-3.5 h-3.5" />, text: 'Internship Training' }
+                { href: '/services', icon: <FaCode className="w-3.5 h-3.5" />, text: 'Custom Software' },
+                { href: '/products', icon: <FaLayerGroup className="w-3.5 h-3.5" />, text: 'SaaS Platforms' },
+                { href: '/services', icon: <FaMobileAlt className="w-3.5 h-3.5" />, text: 'Web & Mobile Apps' },
+                { href: '/services', icon: <FaCloud className="w-3.5 h-3.5" />, text: 'Cloud & AI Solutions' },
+                { href: '/collaborations', icon: <FaHandshake className="w-3.5 h-3.5" />, text: 'Academic Collaborations' },
+                { href: '/careers', icon: <FaUserTie className="w-3.5 h-3.5" />, text: 'Careers & Internships' }
               ].map((item, index) => (
                 <li key={index}>
                   <Link
@@ -138,9 +132,9 @@ const Footer = () => {
           {/* Contact Info */}
           <div className="flex flex-col items-center md:items-start">
             <h4 className="font-mono text-sm tracking-widest uppercase mb-8 flex items-center gap-3 justify-center md:justify-start text-purple-400">
-              <div className="p-2 bg-purple-500/10 border border-purple-500/30 rounded-lg">
+              <span className="p-2 bg-purple-500/10 border border-purple-500/30 rounded-lg">
                 <FaEnvelope className="w-4 h-4" />
-              </div>
+              </span>
               Contact Info
             </h4>
             <div className="space-y-6 w-full flex flex-col items-center md:items-start">
@@ -197,10 +191,10 @@ const Footer = () => {
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-center gap-4">
           <div className="text-xs text-gray-500 flex items-center gap-1.5 justify-center">
             <FaRegCopyright />
-            <span>2025 Acutix Soft LLP. All rights reserved.</span>
+            <span>{currentYear} Acutix Soft LLP. All rights reserved.</span>
           </div>
-          <div className="text-[10px] font-mono tracking-wider text-gray-600">
-            ENGINE_STATE: OPERATIONAL // PORT_3000
+          <div className="text-xs text-gray-500">
+            Chennai, India
           </div>
         </div>
       </div>

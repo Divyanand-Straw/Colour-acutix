@@ -7,47 +7,54 @@ import { ArrowRight } from 'lucide-react';
 
 const products = [
   {
-    id: 'hospital-management',
-    name: 'MedCare HMS',
-    image: '/images/services/healthcare.png',
-    accentColor: 'rose',
-    link: '/products#clinic-cms',
-  },
-  {
-    id: 'gym-pad',
-    name: 'GymPad Ecosystem',
-    image: '/fithub.png',
-    accentColor: 'blue',
-    link: '/products/gympad',
-  },
-  {
     id: 'ferticare',
-    name: 'FertiCare Suite',
+    name: 'FertiCare',
+    summary: 'Fertility centre management connecting patient care, IVF/ICSI/IUI workflows, labs, and multi-branch billing.',
     image: '/images/products/ferticare.png',
     fit: 'contain' as const,
     accentColor: 'purple',
     link: '/products/ferticare',
   },
   {
-    id: 'laboratory-information',
-    name: 'Laboratory LIS',
+    id: 'gym-pad',
+    name: 'GymPad',
+    summary: 'Fitness and gym management for member onboarding, trainer scheduling, session booking, and workout plans.',
+    image: '/fithub.png',
+    accentColor: 'blue',
+    link: '/products/gympad',
+  },
+  {
+    id: 'aculabs',
+    name: 'AcuLabs',
+    summary: 'Diagnostic laboratory management covering test catalogues, sample tracking, result entry, and billing.',
     image: '/images/services/data_analytics.png',
     accentColor: 'amber',
     link: '/products/aculabs',
   },
   {
-    id: 'ai-automation',
-    name: 'Acutix AI Platform',
-    image: '/images/services/ai_automation.png',
-    accentColor: 'indigo',
-    link: '/services',
-  },
-  {
     id: 'box-care',
-    name: 'BoxCare',
+    name: 'Box Care',
+    summary: 'Packaging procurement and e-commerce platform with interactive 3D box sizing and custom brand printing.',
     image: '/images/products/boxcare.jpg',
     accentColor: 'emerald',
     link: '/products/boxcare',
+  },
+  {
+    id: 'thai-seyali',
+    name: 'Thai Seyali',
+    summary: 'Patient mobile app for ASCAS Fertility Clinic with appointments, IVF/IUI milestones, and medication reminders.',
+    image: '/images/products/thai-seyali.png',
+    fit: 'contain' as const,
+    accentColor: 'rose',
+    link: '/products/thai-seyali',
+  },
+  {
+    id: 'clinic-cms',
+    name: 'Clinic CMS',
+    summary: 'Role-based clinic management portal for onboarding, appointment scheduling, and patient document sharing.',
+    image: '/images/services/healthcare.png',
+    accentColor: 'indigo',
+    link: '/products#clinic-cms',
   },
 ];
 
@@ -92,13 +99,13 @@ export default function FeaturedProducts() {
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-cyan-50 text-[#0E7490] border border-cyan-200">
-            Proprietary B2B Products
+            SaaS &amp; Digital Products
           </span>
-          <h3 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
-            Engineered to Solve Complex Industry Problems
-          </h3>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
+            Industry-Specific Software Built by Acutix
+          </h2>
           <p className="text-slate-600 text-lg">
-            Explore our state-of-the-art enterprise software platforms built with modern architectures for performance, security, and scalability.
+            Explore our production software platforms for fertility clinics, fitness clubs, diagnostic laboratories, and packaging businesses.
           </p>
         </div>
 
@@ -133,10 +140,13 @@ export default function FeaturedProducts() {
                     />
                   </div>
 
-                  {/* Product Name */}
-                  <h4 className="text-xl font-bold text-slate-900 font-sans mb-5">
+                  {/* Product Name & Summary */}
+                  <h3 className="text-xl font-bold text-slate-900 font-sans mb-2">
                     {product.name}
-                  </h4>
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                    {product.summary}
+                  </p>
                 </div>
 
                 {/* Action Button */}

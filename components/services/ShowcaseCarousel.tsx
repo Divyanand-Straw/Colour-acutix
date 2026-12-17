@@ -1,14 +1,16 @@
 'use client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const projects = [
-  { id: 1, title: 'Hospital Management Dashboard', image: '/images/services/healthcare.jpg', category: 'Healthcare' },
-  { id: 2, title: 'Corporate Website Redesign', image: '/images/services/website.jpg', category: 'Web Development' },
-  { id: 3, title: 'E-commerce Mobile App', image: '/images/services/mobile.jpg', category: 'Mobile App' },
-  { id: 4, title: 'Cloud Data Platform', image: '/images/services/cloud.jpg', category: 'Cloud Infrastructure' },
-  { id: 5, title: 'Business Analytics Dashboard', image: '/images/services/analytics.jpg', category: 'Data & AI' },
+  { id: 1, title: 'Hospital Management Dashboard', image: '/images/services/healthcare.png', category: 'Healthcare' },
+  { id: 2, title: 'Corporate Website Redesign', image: '/images/services/website_development.png', category: 'Web Development' },
+  { id: 3, title: 'E-commerce Mobile App', image: '/images/services/mobile_development.png', category: 'Mobile App' },
+  { id: 4, title: 'Cloud Data Platform', image: '/images/services/cloud_solutions.png', category: 'Cloud Infrastructure' },
+  { id: 5, title: 'Business Analytics Dashboard', image: '/images/services/data_analytics.png', category: 'Data & AI' },
 ];
 
 export default function ShowcaseCarousel() {
@@ -52,23 +54,29 @@ export default function ShowcaseCarousel() {
               transition={{ duration: 0.6 }}
               className="absolute inset-0 flex items-center justify-center bg-slate-50"
             >
-              {/* Image Placeholder */}
-              <div className="absolute inset-0 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
-                <span className="text-slate-400 text-3xl font-bold uppercase tracking-widest opacity-30">Image Placeholder</span>
-              </div>
+              <Image
+                src={projects[index].image}
+                alt={projects[index].title}
+                fill
+                sizes="(max-width: 768px) 100vw, 1200px"
+                className="object-cover"
+              />
               
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent z-10"></div>
               
               <div className="absolute bottom-0 left-0 p-8 md:p-12 z-20 w-full flex flex-col md:flex-row md:items-end justify-between">
                 <div>
-                  <span className="inline-block px-3 py-1.5 bg-blue-550/20 text-blue-200 text-[10px] font-bold tracking-widest uppercase rounded-full mb-4 border border-blue-500/30 backdrop-blur-xs">
+                  <span className="inline-block px-3 py-1.5 bg-blue-500/20 text-blue-200 text-[10px] font-bold tracking-widest uppercase rounded-full mb-4 border border-blue-500/30 backdrop-blur-xs">
                     {projects[index].category}
                   </span>
                   <h3 className="text-2xl md:text-4xl font-extrabold text-white mb-2 uppercase tracking-tight">{projects[index].title}</h3>
                 </div>
-                <button className="mt-6 md:mt-0 px-6 py-3 bg-white text-slate-900 hover:bg-slate-100 font-bold rounded-xl transition-all shadow-md w-fit cursor-pointer">
-                  View Case Study
-                </button>
+                <Link
+                  href={`/contact?subject=${encodeURIComponent(projects[index].title)}`}
+                  className="mt-6 md:mt-0 px-6 py-3 bg-white text-slate-900 hover:bg-slate-100 font-bold rounded-xl transition-all shadow-md w-fit cursor-pointer"
+                >
+                  Request Details
+                </Link>
               </div>
             </motion.div>
           </AnimatePresence>

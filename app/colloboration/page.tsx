@@ -1,4 +1,5 @@
-import CollaborationsPage, { metadata as collabMetadata } from '../collaborations/page';
+import { permanentRedirect } from 'next/navigation';
 
-export const metadata = collabMetadata;
-export default CollaborationsPage;
+export default function ColloborationRedirectPage() {
+  permanentRedirect('/collaborations');
+}

@@ -90,7 +90,7 @@ const INQUIRY_TRACKS = [
       {
         id: 'saas-demos',
         label: 'SaaS Product Demos',
-        detail: 'Walkthroughs for FertiCare, GymPad, MotorConsult, BoxCare, and AcuCare.',
+        detail: 'Walkthroughs for FertiCare, GymPad, AcuLabs, MotorConsult, Box Care, Thai Seyali, and Clinic CMS.',
         subjectValue: 'SaaS Product Demo Inquiry',
       },
       {

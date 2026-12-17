@@ -21,7 +21,7 @@ const industries = [
   },
   {
     title: 'Education',
-    desc: 'Providing robust university tools, online training boards, industrial visit platforms, and research collaboration modules for tech academia.',
+    desc: 'Providing digital learning portals, institutional administration tools, and academic collaboration platforms.',
     image: '/seminar_jit.jpg',
     color: 'from-indigo-100/70 via-indigo-50/40 to-white',
     borderColor: 'border-indigo-200/80 hover:border-indigo-300 hover:shadow-indigo-500/10',

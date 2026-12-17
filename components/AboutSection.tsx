@@ -241,10 +241,7 @@ const AboutSection = () => {
             About Us
           </h1>
           <p className="text-lg text-black max-w-6xl mx-auto animate-fadeIn leading-relaxed">
-            At Acutix Soft LLP, we are passionate about driving digital transformation for small businesses. Our expert
-            team is dedicated to provide innovative, affordable, and customer-focused solutions that help businesses
-            thrive in today&apos;s competitive world. Our journey is defined by a commitment to excellence, continuous
-            learning, and the pursuit of impactful technology solutions.
+            At Acutix Soft LLP, we build custom web and mobile software, cloud infrastructure, and domain-specific SaaS platforms for growing businesses. Based in Chennai, our team focuses on practical engineering, clear delivery, and dependable long-term support.
           </p>
         </div>
 
