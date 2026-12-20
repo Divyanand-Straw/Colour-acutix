@@ -79,6 +79,31 @@ function validateLeadPayload(raw: Record<string, unknown>): {
   };
 }
 
+function sanitizeDiagnosticText(
+  text: string,
+  secret: string,
+  scriptUrl: string,
+  payload?: LeadPayload
+): string {
+  let sanitized = text;
+  const sensitive = [
+    secret,
+    scriptUrl,
+    payload?.fullName ?? '',
+    payload?.email ?? '',
+    payload?.phone ?? '',
+    payload?.companyName ?? '',
+    payload?.subject ?? '',
+    payload?.message ?? '',
+  ].filter((v) => v.length > 0);
+
+  for (const value of sensitive) {
+    sanitized = sanitized.split(value).join('[REDACTED]');
+  }
+
+  return sanitized.replace(/https?:\/\/[^\s"'<>]+/gi, '[URL_REDACTED]').slice(0, 500);
+}
+
 function isAppsScriptSuccess(data: unknown): boolean {
   if (!data || typeof data !== 'object') {
     return false;
@@ -170,6 +195,7 @@ export async function POST(request: Request) {
       signal: controller.signal,
     });
 
+    const contentType = upstreamResponse.headers.get('content-type') || 'unknown';
     const responseText = await upstreamResponse.text();
     let parsedData: unknown = null;
     try {
@@ -179,6 +205,12 @@ export async function POST(request: Request) {
     }
 
     if (!upstreamResponse.ok || !isAppsScriptSuccess(parsedData)) {
+      console.error('[api/leads] Apps Script failure', {
+        upstreamStatus: upstreamResponse.status,
+        contentType,
+        isJson: parsedData !== null,
+        responseSnippet: sanitizeDiagnosticText(responseText, formSecret, scriptUrl, payload),
+      });
       return NextResponse.json(
         {
           success: false,
@@ -194,6 +226,12 @@ export async function POST(request: Request) {
     });
   } catch (err) {
     const isTimeout = err instanceof Error && err.name === 'AbortError';
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    console.error('[api/leads] Fetch error', {
+      type: isTimeout ? 'timeout' : 'network_or_fetch_error',
+      name: err instanceof Error ? err.name : 'UnknownError',
+      message: sanitizeDiagnosticText(rawMsg, formSecret, scriptUrl, payload),
+    });
     return NextResponse.json(
       {
         success: false,
