@@ -20,7 +20,6 @@ import {
   Building2,
   GraduationCap,
 } from 'lucide-react';
-import { sendForm } from '../lib/sendForm';
 
 interface ContactFormState {
   fullName: string;
@@ -29,6 +28,7 @@ interface ContactFormState {
   company: string;
   subject: string;
   message: string;
+  website: string;
 }
 
 type FormErrors = Partial<Record<keyof ContactFormState, string>>;
@@ -40,6 +40,7 @@ const initialForm: ContactFormState = {
   company: '',
   subject: '',
   message: '',
+  website: '',
 };
 
 const OFFICE_ADDRESS_LINE =
@@ -224,30 +225,54 @@ const ContactSection = () => {
     setSubmitStatus(null);
     toast.info('Sending your message...', { autoClose: false, toastId: 'submitting' });
 
-    const nameParts = form.fullName.trim().split(/\s+/);
-    const firstName = nameParts[0] || '';
-    const lastName = nameParts.slice(1).join(' ');
-    const companyLine = form.company.trim()
-      ? `Company: ${form.company.trim()}\n\n`
-      : '';
+    const inquiryCategory =
+      activeTrackId === 'academic' ? 'Academic & Talent' : 'Enterprise & SaaS';
 
-    const result = await sendForm({
-      firstName,
-      lastName,
-      fullName: form.fullName.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim(),
-      company: form.company.trim(),
-      helpType: form.subject.trim(),
-      additionalInfo: `${companyLine}${form.message.trim()}`,
-    });
+    let isSuccess = false;
+    let errorMsg = 'Failed to send your message. Please try again.';
+
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          fullName: form.fullName.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          companyName: form.company.trim(),
+          inquiryCategory,
+          subject: form.subject.trim(),
+          message: form.message.trim(),
+          website: form.website,
+        }),
+      });
+
+      const responseData = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        error?: string;
+        message?: string;
+      } | null;
+
+      if (response.ok && responseData?.success === true) {
+        isSuccess = true;
+      } else if (responseData?.error) {
+        errorMsg = responseData.error;
+      } else if (responseData?.message) {
+        errorMsg = responseData.message;
+      }
+    } catch {
+      errorMsg = 'Network error while sending your message. Please try again.';
+    }
 
     toast.dismiss('submitting');
     setSubmitting(false);
 
-    if (result.success) {
+    if (isSuccess) {
       setForm(initialForm);
       setErrors({});
+      setSelectedKeyPoint(null);
       setSubmitStatus({
         type: 'success',
         message:
@@ -255,8 +280,6 @@ const ContactSection = () => {
       });
       toast.success('Thank you! Your message has been sent.');
     } else {
-      const errorMsg =
-        result.error || 'Failed to send your message. Please try again.';
       setSubmitStatus({
         type: 'error',
         message: errorMsg,
@@ -558,6 +581,19 @@ const ContactSection = () => {
               className="lg:col-span-7 flex flex-col rounded-2xl border border-[#A3A3A3] bg-white p-6 sm:p-10"
             >
               <form className="flex-1 flex flex-col justify-between space-y-6" onSubmit={handleSubmit} noValidate>
+                {/* Honeypot field for spam protection */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.website}
+                    onChange={handleChange}
+                  />
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Full Name */}
                   <div>
