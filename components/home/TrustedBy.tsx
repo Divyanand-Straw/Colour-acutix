@@ -4,14 +4,14 @@ import React from 'react';
 
 export default function TrustedBy() {
   const partners = [
-    { name: 'Apex Fitness', logo: 'APEX' },
-    { name: 'MedCare Labs', logo: 'MEDCARE' },
-    { name: 'SRMV Colleges', logo: 'SRMV' },
-    { name: 'Vistas Health', logo: 'VISTAS' },
-    { name: 'SAEC Group', logo: 'SAEC' },
-    { name: 'JIT Institutions', logo: 'JIT' },
+    { name: 'VISTAS – Vels Institute of Science, Technology and Advanced Studies', logo: 'VISTAS' },
+    { name: 'JIT – Jeppiaar Institute of Technology', logo: 'JIT' },
+    { name: 'SRM Valliammai Engineering College', logo: 'SRM VALLIAMMAI' },
+    { name: 'S.A. Engineering College', logo: 'SAEC' },
+    { name: 'AcuLabs', logo: 'ACULABS' },
+    { name: 'Acucare', logo: 'ACUCARE' },
     { name: 'FertiLife IVF', logo: 'FERTILIFE' },
-    { name: 'Innova Solutions', logo: 'INNOVA' }
+    { name: 'Apex Fitness', logo: 'APEX' },
   ];
 
   return (

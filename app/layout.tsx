@@ -19,8 +19,37 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Acutix Soft LLP',
-  description: 'Driving digital transformation for small businesses.',
+  metadataBase: new URL('https://www.acutixsoft.com'),
+  title: {
+    default: 'Acutix Soft LLP | Healthcare Software, Fertility Clinic & SaaS Engineering',
+    template: '%s | Acutix Soft LLP',
+  },
+  description:
+    'Acutix Soft LLP engineers healthcare software platforms (FertiCare IVF & Fertility EMR, Thai Seyali patient app, AcuLabs diagnostics LIS, Acucare), enterprise SaaS (GymPad, Box Care, MotorConsult), custom cloud/AI applications, and SEO solutions in Chennai.',
+  keywords: [
+    'healthcare software development company Chennai',
+    'fertility centre management software',
+    'IVF clinic management software India',
+    'diagnostic laboratory information system AcuLabs',
+    'patient mobile app fertility clinic',
+    'enterprise SaaS engineering company',
+    'digital marketing and SEO solutions healthcare',
+    'Acutix Soft LLP',
+    'FertiCare',
+    'Acucare',
+  ],
+  alternates: {
+    canonical: 'https://www.acutixsoft.com',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://www.acutixsoft.com',
+    siteName: 'Acutix Soft LLP',
+    title: 'Acutix Soft LLP | Healthcare Software & Enterprise SaaS Engineering',
+    description:
+      'Specialized healthcare platforms (FertiCare, Thai Seyali, AcuLabs, Acucare), commercial SaaS products (GymPad, Box Care), and digital transformation services.',
+  },
   verification: {
     google: '7B92EabZ6IiowvMgLcEWulas2Z7nOG5o8AIbYRU_IXA',
   },
@@ -91,58 +120,58 @@ export default function RootLayout({
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "What digital solutions help businesses improve efficiency and growth?",
+                  "name": "What healthcare software products does Acutix Soft LLP offer?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Custom software, web applications, mobile apps, SaaS platforms, and business automation solutions help organizations streamline operations, improve customer experiences, and support long-term growth through technology."
+                    "text": "Acutix offers specialized healthcare SaaS and mobile platforms including FertiCare for fertility and IVF clinic management, Thai Seyali as a connected patient mobile app for ASCAS Fertility Clinic, AcuLabs for diagnostic laboratory operations, and Acucare for modern clinic workflow and patient administration."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Why do businesses invest in custom software solutions?",
+                  "name": "How does FertiCare support fertility clinics and IVF laboratories?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Custom software is built around specific business needs, helping improve productivity, automate workflows, enhance data management, and provide greater flexibility than generic off-the-shelf solutions."
+                    "text": "FertiCare unifies patient registration, IVF, ICSI, IUI, and ovulation induction workflows, inpatient bed tracking, operation theatre coordination, digital embryology and andrology registers, pharmacy billing, and multi-branch reporting in one centralized platform."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How can SaaS platforms support modern business operations?",
+                  "name": "Does Acutix build custom SaaS platforms beyond healthcare?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Cloud-based SaaS platforms simplify business processes, improve accessibility, reduce infrastructure costs, and enable teams to manage operations, customers, and workflows more efficiently from anywhere."
+                    "text": "Yes. Beyond healthcare, Acutix engineers commercial SaaS and enterprise solutions including GymPad for fitness centers and trainer scheduling, Box Care for custom corrugated packaging e-commerce, MotorConsult for motor insurance workflow management, plus bespoke web, mobile, and cloud applications tailored to client operations."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "What makes a successful website, application, or digital product?",
+                  "name": "What software development and digital growth services do you provide?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Successful digital products combine clear business goals, user-focused design, reliable technology, scalability, security, and continuous optimization to deliver long-term value and performance."
+                    "text": "We deliver Custom Software Development, Website & Next.js Portal Engineering, Flutter & React Native Mobile Apps, AWS & Azure Cloud Infrastructure, AI & Workflow Automation, and Digital Marketing & SEO Solutions to help businesses streamline operations and grow online."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "What technologies are commonly used to build scalable software solutions?",
+                  "name": "Can Acutix integrate new software or portals with our existing systems?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Modern software solutions leverage cloud infrastructure, APIs, databases, web technologies, mobile frameworks, and secure architectures to deliver reliable, high-performance digital experiences."
+                    "text": "Yes. Our engineering and FDE teams specialize in API integrations, structured data migrations, and legacy workflow modernization so your new portals, billing tools, or reporting dashboards connect cleanly with your existing operational systems."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Why are maintenance, support, and continuous improvements important?",
+                  "name": "How do you handle application security, privacy, and post-launch support?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Regular updates, security enhancements, performance monitoring, and feature improvements help software remain reliable, secure, and aligned with evolving business and customer requirements."
+                    "text": "We enforce role-based access controls, encrypted data handling, audit trails, and ongoing technical support packages covering monitoring, updates, and continuous improvements after launch."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How do practical training programs and real-world projects benefit students?",
+                  "name": "How does Acutix collaborate with universities and engineering colleges?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Hands-on learning through live projects helps students develop technical skills, understand industry workflows, gain professional experience, and improve career readiness in the technology sector."
+                    "text": "Through formal Memorandums of Understanding (MoUs) with institutions such as VISTAS – Vels Institute of Science, Technology and Advanced Studies, JIT – Jeppiaar Institute of Technology, SRM Valliammai Engineering College, and S.A. Engineering College, we conduct internships, guest lectures, and Tech Meetups & Events."
                   }
                 }
               ]

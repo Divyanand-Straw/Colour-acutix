@@ -111,7 +111,7 @@ const INQUIRY_TRACKS = [
   {
     id: 'academic',
     title: 'Academic & Talent Programs',
-    subtitle: 'Internships, tech meetups, and industrial visits.',
+    subtitle: 'Internships, Tech Meetups & Events, and industrial visits.',
     icon: GraduationCap,
     keyPoints: [
       {
@@ -122,9 +122,9 @@ const INQUIRY_TRACKS = [
       },
       {
         id: 'tech-meetups',
-        label: 'Tech Meetups & Seminars',
+        label: 'Tech Meetups & Events',
         detail: 'Expert-led sessions on modern web, cloud, and emerging technologies.',
-        subjectValue: 'Tech Meetup & Seminar Request',
+        subjectValue: 'Tech Meetups & Events Request',
       },
       {
         id: 'industrial-visits',

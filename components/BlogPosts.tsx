@@ -14,36 +14,45 @@ import {
 const INITIAL_VISIBLE_COUNT = 5;
 const LOAD_MORE_STEP = 4;
 
-const BlogPosts = () => {
+interface BlogPostsProps {
+  posts?: BlogPost[];
+}
+
+const BlogPosts = ({ posts }: BlogPostsProps) => {
+  const activePosts = useMemo(
+    () => (posts && posts.length > 0 ? posts : blogPosts),
+    [posts]
+  );
+
   const [activeCategory, setActiveCategory] = useState<'All' | BlogCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [railTab, setRailTab] = useState<'latest' | 'popular'>('latest');
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
   const featuredPost = useMemo(
-    () => blogPosts.find((p) => p.featured) ?? blogPosts[0],
-    []
+    () => activePosts.find((p) => p.featured) ?? activePosts[0],
+    [activePosts]
   );
 
   const latestPosts = useMemo(
-    () => blogPosts.filter((p) => p.slug !== featuredPost.slug).slice(0, 4),
-    [featuredPost.slug]
+    () => activePosts.filter((p) => p.slug !== featuredPost.slug).slice(0, 4),
+    [activePosts, featuredPost.slug]
   );
 
   const popularPosts = useMemo(
     () =>
-      [...blogPosts]
+      [...activePosts]
         .filter((p) => typeof p.popularRank === 'number')
         .sort((a, b) => (a.popularRank ?? 99) - (b.popularRank ?? 99))
         .slice(0, 4),
-    []
+    [activePosts]
   );
 
   const isFiltering = activeCategory !== 'All' || searchQuery.trim().length > 0;
 
   const filteredPosts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return blogPosts.filter((post) => {
+    return activePosts.filter((post) => {
       if (!isFiltering && post.slug === featuredPost.slug) {
         return false;
       }
@@ -58,7 +67,7 @@ const BlogPosts = () => {
         post.author.toLowerCase().includes(query)
       );
     });
-  }, [activeCategory, featuredPost.slug, isFiltering, searchQuery]);
+  }, [activeCategory, activePosts, featuredPost.slug, isFiltering, searchQuery]);
 
   const visiblePosts = filteredPosts.slice(0, visibleCount);
   const remainingCount = Math.max(0, filteredPosts.length - visiblePosts.length);

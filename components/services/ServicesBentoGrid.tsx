@@ -1,11 +1,11 @@
 'use client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { ArrowRight, Code, HeartPulse, Cpu, Globe, Smartphone, Cloud, Layout, BarChart, Server, X, Settings, LayoutDashboard } from 'lucide-react';
+import { ArrowRight, Code, HeartPulse, Cpu, Globe, Smartphone, Cloud, Layout, BarChart, Server, X, Settings, LayoutDashboard, TrendingUp } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const categories = ['All', 'Development', 'Healthcare', 'Cloud', 'AI', 'Analytics', 'UI/UX'];
+const categories = ['All', 'Development', 'Healthcare', 'Cloud', 'AI', 'Analytics', 'UI/UX', 'Digital Marketing'];
 
 const servicesData = [
   {
@@ -161,6 +161,20 @@ const servicesData = [
     benefits: 'Ensure maximum uptime and reliability.',
     workflow: 'Monitoring ➔ Incident Response ➔ Patch Deployment ➔ Reporting',
     timeline: 'Ongoing'
+  },
+  {
+    id: 'digital-marketing-seo',
+    title: 'Digital Marketing & SEO Solutions',
+    category: 'Digital Marketing',
+    size: 'medium',
+    icon: TrendingUp,
+    image: '/images/services/website_development.png',
+    description: 'Accelerate online visibility, organic clinic and B2B leads, and brand authority with technical SEO, healthcare content strategy, social campaigns, and analytics-driven optimization.',
+    features: ['Technical & On-Page SEO', 'Healthcare & Local Search SEO', 'Content & Social Media Growth', 'Schema & Answer Engine Optimization', 'GA4 & Conversion Tracking'],
+    tech: ['Google Analytics 4', 'Search Console', 'Structured Data', 'Core Web Vitals'],
+    benefits: 'Increase qualified organic traffic and measurable lead conversions.',
+    workflow: 'SEO & Funnel Audit ➔ Keyword & Content Strategy ➔ On-Page Optimization ➔ Performance Analytics',
+    timeline: 'Ongoing / Monthly Retainer'
   }
 ];
 

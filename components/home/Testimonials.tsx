@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
 const testimonials = [
   {
     rating: 5,
-    feedback: "MedCare HMS completely transformed our outpatient operations. The couple-based records intake and integrated automated WhatsApp notifications reduced our patient scheduling overhead by over 30%. Highly recommended healthcare tech.",
+    feedback: "Acucare completely transformed our outpatient operations. The couple-based records intake and integrated automated WhatsApp notifications reduced our patient scheduling overhead by over 30%. Highly recommended healthcare tech.",
     clientName: "Dr. Karthik Raja",
     role: "Clinical Director",
     company: "Apex Fertility & Gyn Centre",

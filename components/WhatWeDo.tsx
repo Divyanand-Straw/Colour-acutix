@@ -22,7 +22,7 @@ const services = [
         <ul className="list-disc ml-6 mt-2 dark:text-white text-gray-700">
           <li>Internships for students</li>
           <li>Guest lectures by industry experts</li>
-          <li>Tech meetups and sessions</li>
+          <li>Tech Meetups &amp; Events</li>
         </ul>
         Bridge the gap between industry and academia.
       </>

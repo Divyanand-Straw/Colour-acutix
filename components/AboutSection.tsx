@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaStar, FaQuoteLeft } from 'react-icons/fa';
+import { FaQuoteLeft } from 'react-icons/fa';
 import {
   Award,
   Lightbulb,
@@ -13,6 +14,7 @@ import {
   ArrowUpRight,
   ArrowDownLeft,
   ArrowDownRight,
+  ArrowRight,
 } from 'lucide-react';
 
 type ValueId = 'excellence' | 'innovation' | 'education' | 'collaboration';
@@ -35,9 +37,9 @@ const coreValues: ValueItem[] = [
     side: 'left',
     positionLabel: 'Top-Left Direction',
     summary:
-      "We are committed to delivering top-tier quality in everything we do. Excellence is not just a goal—it's a standard.",
+      'We engineer clinical, enterprise SaaS, and digital solutions with uncompromising reliability, precision, and accountability.',
     detail:
-      'Every product, interface, and line of code is engineered with precision, reliability, and measurable quality standards.',
+      'From fertility and diagnostic lab platforms to bespoke enterprise software, every release is built for dependable daily operations and measurable quality.',
     icon: Award,
     directionIcon: ArrowUpLeft,
   },
@@ -47,9 +49,9 @@ const coreValues: ValueItem[] = [
     side: 'right',
     positionLabel: 'Top-Right Direction',
     summary:
-      'We believe in pushing boundaries and thinking ahead. Our culture encourages creative problem-solving and smart solutions.',
+      'We build practical next-generation healthcare platforms, intelligent automation, and digital growth systems that solve real operational challenges.',
     detail:
-      'We explore modern architectures, AI workflows, and scalable SaaS patterns to solve complex industry challenges.',
+      'We combine modern cloud architectures, AI workflows, and patient-centric product thinking to modernize legacy processes across clinics and enterprises.',
     icon: Lightbulb,
     directionIcon: ArrowUpRight,
   },
@@ -59,9 +61,9 @@ const coreValues: ValueItem[] = [
     side: 'left',
     positionLabel: 'Bottom-Left Direction',
     summary:
-      'We value learning as a continuous journey. By fostering curiosity and growth, we invest in knowledge and long-term success.',
+      'We invest in continuous technical learning and structured industry–academia mentorship that prepares emerging engineers for production environments.',
     detail:
-      'Through live internships, workshops, and mentorship, we bridge academic foundations with real-world software delivery.',
+      'Through live software internships, campus workshops, and collaborative research projects, students gain real-world engineering experience alongside mentors.',
     icon: GraduationCap,
     directionIcon: ArrowDownLeft,
   },
@@ -71,39 +73,11 @@ const coreValues: ValueItem[] = [
     side: 'right',
     positionLabel: 'Bottom-Right Direction',
     summary:
-      'We grow stronger together. Open communication and teamwork are the foundation of our progress and innovation.',
+      'We partner closely with healthcare leaders, growing businesses, and academic institutions to turn shared goals into lasting digital outcomes.',
     detail:
-      'Transparent partnerships with clients, academic institutions, and teams turn ambitious ideas into lasting impact.',
+      'Open communication, institutional trust, and cross-functional teamwork power every client deployment and university alliance we build.',
     icon: Handshake,
     directionIcon: ArrowDownRight,
-  },
-];
-
-const testimonials = [
-  {
-    name: 'Prathab Singh',
-    text: `I have worked as freelancer with Acutix soft LLP (formerly Digital Touch IT Solutions), and it has been a fantastic experience. It's a great place to work and make meaningful contributions. Their internship support for students is highly commendable. For small businesses, they are the ideal choice for software solutions.`,
-    rating: 5,
-  },
-  {
-    name: 'Rishi Krishna',
-    text: `We had the privilege of collaborating with an expert from Acutix soft LLP (formerly Digital Touch IT Solutions) for an event organized by CIT (HackFusion-24). The panel member carefully assessed all participants' projects and identified the best ones.`,
-    rating: 5,
-  },
-  {
-    name: 'Dinesh Vasudevan',
-    text: `I collaborated with Acutix soft LLP (formerly Digital Touch IT Solutions) to develop websites for my cricket coaching center. Their team delivered an impressive website at a reasonable cost. Definitely a reliable company for your software needs!`,
-    rating: 5,
-  },
-  {
-    name: 'Suriyakumar CR',
-    text: `Skilled software professionals, their expertise and dedication made a significant impact on clients' project. They get into the requirements well and delivering high-quality solutions.`,
-    rating: 5,
-  },
-  {
-    name: 'Nithisha J',
-    text: `I collaborated with experts from Acutix soft LLP (formerly Digital Touch IT Solutions) to conduct a knowledge-sharing session on IoT and Blockchain. They delivered an insightful and highly valuable session.`,
-    rating: 5,
   },
 ];
 
@@ -412,7 +386,7 @@ const AboutSection = () => {
               between industry and academia because we believe the future of innovation lies in collaboration.
             </p>
             <p className="text-black mb-2 leading-relaxed">
-              Through our internship programs, tech meetups, and guest lectures by seasoned experts, we aim to inspire
+              Through our internship programs, tech meetups &amp; events, and guest lectures by seasoned experts, we aim to inspire
               and nurture the next generation of leaders.
             </p>
             <p className="text-black mb-2 leading-relaxed">
@@ -420,37 +394,20 @@ const AboutSection = () => {
               becomes the bridge to endless possibilities. Thank you for being part of this journey — we are here to
               help you every step of the way.
             </p>
-            <p className="text-black font-bold mt-2">
-              Regards,
-              <br />
-              Director, Acutix Soft LLP
-            </p>
-          </div>
-        </div>
-
-        {/* Testimonials */}
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-black mb-6 text-center">Testimonials</h2>
-          <div className="grid gap-8 md:grid-cols-2">
-            {testimonials.map((t, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-xl border border-neutral-200 shadow-sm p-6 flex flex-col gap-4"
+            <div className="mt-4 pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-black font-bold">
+                Regards,
+                <br />
+                Director, Acutix Soft LLP
+              </p>
+              <Link
+                href="/#testimonials"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#06132B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A1D42] transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <span className="bg-black text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg">
-                    {t.name[0]}
-                  </span>
-                  <span className="font-semibold text-black">{t.name}</span>
-                </div>
-                <p className="text-black italic leading-relaxed">{t.text}</p>
-                <div className="flex gap-1">
-                  {[...Array(t.rating)].map((_, idx) => (
-                    <FaStar key={idx} className="text-[#F59E0B]" />
-                  ))}
-                </div>
-              </div>
-            ))}
+                <span>Read Client Testimonials</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

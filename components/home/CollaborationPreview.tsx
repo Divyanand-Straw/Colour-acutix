@@ -7,10 +7,10 @@ import { GraduationCap, ArrowRight } from 'lucide-react';
 
 export default function CollaborationPreview() {
   const universityLogos = [
-    { src: '/logo_jit.png', name: 'JIT' },
-    { src: '/logo_saec.png', name: 'SAEC' },
-    { src: '/logo_srmv.png', name: 'SRMV' },
-    { src: '/logo_vistas.png', name: 'VISTAS' }
+    { src: '/logo_vistas.png', name: 'VISTAS – Vels Institute of Science, Technology and Advanced Studies' },
+    { src: '/logo_jit.jpg', name: 'JIT – Jeppiaar Institute of Technology' },
+    { src: '/logo_srmv.png', name: 'SRM Valliammai Engineering College' },
+    { src: '/logo_saec.png', name: 'S.A. Engineering College' },
   ];
 
   return (

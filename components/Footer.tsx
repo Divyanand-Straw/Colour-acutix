@@ -119,7 +119,7 @@ const Footer = () => {
               {[
                 { href: '/services', icon: <FaCode className="w-3.5 h-3.5" />, text: 'Software Development' },
                 { href: '/services', icon: <FaMobileAlt className="w-3.5 h-3.5" />, text: 'Application Development' },
-                { href: '/blogs', icon: <FaUsers className="w-3.5 h-3.5" />, text: 'Tech Meetups' },
+                { href: '/blogs', icon: <FaUsers className="w-3.5 h-3.5" />, text: 'Tech Meetups & Events' },
                 { href: '/careers', icon: <FaUniversity className="w-3.5 h-3.5" />, text: 'Industrial Visits' },
                 { href: '/careers', icon: <FaUserGraduate className="w-3.5 h-3.5" />, text: 'Internship Training' }
               ].map((item, index) => (

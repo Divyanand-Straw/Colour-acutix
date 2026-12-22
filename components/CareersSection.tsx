@@ -16,18 +16,22 @@ import {
   Clock,
   CloudCog,
   Code2,
+  Cpu,
+  FlaskConical,
   GraduationCap,
   HeartPulse,
   Loader2,
   MapPin,
+  Megaphone,
   Palette,
   Rocket,
   Search,
+  Share2,
   X,
 } from 'lucide-react';
 import { sendForm } from '../lib/sendForm';
 
-type JobCategory = 'Engineering' | 'Design' | 'Cloud & DevOps' | 'Internship';
+type JobCategory = 'Engineering' | 'Marketing & Growth' | 'Healthcare & Biomedical' | 'Design' | 'Cloud & DevOps' | 'Internship';
 type JobTypeFilter = 'All' | 'Full Time' | 'Onsite' | 'Internship';
 
 interface JobOpening {
@@ -119,6 +123,102 @@ const JOB_OPENINGS: JobOpening[] = [
     icon: CloudCog,
   },
   {
+    id: 'digital-marketing-expert',
+    title: 'Digital Marketing Expert',
+    category: 'Marketing & Growth',
+    experience: '2+ years',
+    rawExperienceLabel: '2+ years experience, Full time work',
+    employmentType: 'Full Time',
+    workMode: 'Onsite · Chennai',
+    location: 'Chennai (Onsite)',
+    summary: 'Drive SEO, paid search, and B2B/healthcare SaaS demand generation across Acutix platforms',
+    responsibilities: [
+      'Plan and execute technical SEO, on-page optimization, and organic acquisition strategies for Acutix products including FertiCare, Acucare, AcuLabs, and GymPad.',
+      'Manage performance marketing campaigns, conversion funnels, landing page experiments, and Google Analytics 4 reporting.',
+      'Partner with engineering and content teams to optimize search intent, healthcare keywords, and structured data across web properties.',
+      'Track qualified B2B and clinic lead velocity, cost per acquisition, and campaign ROI with clear weekly reporting.',
+    ],
+    qualifications: [
+      '2+ years of hands-on experience in SEO, Google Search Console, Google Analytics 4, and B2B/SaaS digital marketing.',
+      'Strong grasp of search intent mapping, healthcare and SaaS keyword research, and conversion optimization.',
+      'Ability to collaborate directly with product, sales, and engineering teams in Chennai.',
+      'Analytical mindset with proven experience improving organic rankings and qualified inbound leads.',
+    ],
+    icon: Megaphone,
+  },
+  {
+    id: 'social-media-manager',
+    title: 'Social Media Manager',
+    category: 'Marketing & Growth',
+    experience: '2+ years',
+    rawExperienceLabel: '2+ years experience, Full time work',
+    employmentType: 'Full Time',
+    workMode: 'Onsite · Chennai',
+    location: 'Chennai (Onsite)',
+    summary: 'Lead social storytelling, product launches, and academic event visibility across channels',
+    responsibilities: [
+      'Own Acutix Soft LLP content calendars and community engagement across LinkedIn, Instagram, YouTube, and X.',
+      'Produce product launch campaigns, customer spotlights, and event coverage for campus MoUs and Tech Meetups & Events.',
+      'Collaborate with designers and product leads to craft concise visual posts, reels, and case-study summaries.',
+      'Monitor audience engagement metrics, referral traffic, and follower growth to refine messaging.',
+    ],
+    qualifications: [
+      '2+ years managing B2B technology, healthcare SaaS, or startup brand channels.',
+      'Strong editorial writing, visual campaign planning, and short-form video storytelling instincts.',
+      'Experience covering live events, seminars, and academic partnerships on digital channels.',
+      'Organized execution skills with attention to consistent brand voice and design clarity.',
+    ],
+    icon: Share2,
+  },
+  {
+    id: 'fde-engineer',
+    title: 'FDE Engineer',
+    category: 'Engineering',
+    experience: '2+ years',
+    rawExperienceLabel: '2+ years experience, Full time work',
+    employmentType: 'Full Time',
+    workMode: 'Onsite · Chennai',
+    location: 'Chennai (Onsite)',
+    summary: 'Deploy, integrate, and configure Acutix SaaS platforms directly alongside enterprise and clinic teams',
+    responsibilities: [
+      'Act as Forward Deployed Engineer bridging core product engineering and live client deployments across hospitals, laboratories, and manufacturing sites.',
+      'Configure onboarding workflows, data migrations, custom API integrations, and role-based permissions for FertiCare, AcuLabs, Acucare, and Box Care.',
+      'Diagnose production edge cases on-site or remotely, ship rapid fixes, and translate real operator feedback into product improvements.',
+      'Deliver technical training and handover documentation to client IT and clinical administrators.',
+    ],
+    qualifications: [
+      '2+ years in full-stack software engineering, solutions engineering, or technical implementation roles.',
+      'Solid working knowledge of Next.js/React, Node.js or Python, SQL databases, and REST APIs.',
+      'Strong problem-solving ownership in fast-moving client environments and excellent stakeholder communication.',
+      'Willingness to engage closely with healthcare, laboratory, and enterprise users during rollouts.',
+    ],
+    icon: Cpu,
+  },
+  {
+    id: 'biomedical-analyst',
+    title: 'Biomedical Analyst',
+    category: 'Healthcare & Biomedical',
+    experience: '1–3 years',
+    rawExperienceLabel: '1–3 years experience, Full time work',
+    employmentType: 'Full Time',
+    workMode: 'Onsite · Chennai',
+    location: 'Chennai (Onsite)',
+    summary: 'Bridge clinical IVF/diagnostic workflows with healthcare software architecture for FertiCare, AcuLabs, and Acucare',
+    responsibilities: [
+      'Analyze clinical workflows, fertility treatment protocols (IVF/ICSI/IUI), pathology testing pipelines, and laboratory SOPs.',
+      'Translate diagnostic, embryology, and clinic compliance needs into structured software requirements for FertiCare, Thai Seyali, AcuLabs, and Acucare.',
+      'Validate lab report templates, reference ranges, NABH/EMR documentation standards, and clinical usability with healthcare teams.',
+      'Collaborate with engineering and QA teams to ensure accuracy, safety, and clarity across every healthcare module.',
+    ],
+    qualifications: [
+      'Bachelor’s or Master’s degree in Biomedical Engineering, Biotechnology, Clinical Research, or Allied Health Sciences.',
+      'Understanding of diagnostic laboratories, EMR/LIS workflows, or fertility clinic operations.',
+      'Strong analytical documentation skills and ability to bridge medical terminology with software product teams.',
+      'Commitment to healthcare data privacy, reporting accuracy, and patient-centric digital design.',
+    ],
+    icon: FlaskConical,
+  },
+  {
     id: 'student-internship-program',
     title: 'Student Internship Program',
     category: 'Internship',
@@ -148,6 +248,8 @@ const JOB_OPENINGS: JobOpening[] = [
 const JOB_CATEGORIES: ('All' | JobCategory)[] = [
   'All',
   'Engineering',
+  'Marketing & Growth',
+  'Healthcare & Biomedical',
   'Design',
   'Cloud & DevOps',
   'Internship',
@@ -186,42 +288,42 @@ const GALLERY_IMAGES = [
   {
     src: '/gallery_01.jpg',
     alt: 'Acutix team meetup and workplace culture moment 1',
-    caption: 'Tech Meetups & Company Life — 01',
+    caption: 'Tech Meetups & Events — 01',
   },
   {
     src: '/gallery_02.jpg',
     alt: 'Acutix team meetup and workplace culture moment 2',
-    caption: 'Tech Meetups & Company Life — 02',
+    caption: 'Tech Meetups & Events — 02',
   },
   {
     src: '/images/gallery/gallery_07.jpg',
     alt: 'Acutix team meetup and workplace culture moment 3',
-    caption: 'Tech Meetups & Company Life — 03',
+    caption: 'Tech Meetups & Events — 03',
   },
   {
     src: '/gallery_04.jpg',
     alt: 'Acutix team meetup and workplace culture moment 4',
-    caption: 'Tech Meetups & Company Life — 04',
+    caption: 'Tech Meetups & Events — 04',
   },
   {
     src: '/images/gallery/gallery_05.jpg',
     alt: 'Acutix team meetup and workplace culture moment 5',
-    caption: 'Tech Meetups & Company Life — 05',
+    caption: 'Tech Meetups & Events — 05',
   },
   {
     src: '/images/gallery/gallery_06.jpg',
     alt: 'Acutix team meetup and workplace culture moment 6',
-    caption: 'Tech Meetups & Company Life — 06',
+    caption: 'Tech Meetups & Events — 06',
   },
   {
     src: '/images/gallery/gallery_03.jpg',
     alt: 'Acutix team meetup and workplace culture moment 7',
-    caption: 'Tech Meetups & Company Life — 07',
+    caption: 'Tech Meetups & Events — 07',
   },
   {
     src: '/images/gallery/gallery_08.jpg',
     alt: 'Acutix team meetup and workplace culture moment 8',
-    caption: 'Tech Meetups & Company Life — 08',
+    caption: 'Tech Meetups & Events — 08',
   },
 ];
 
@@ -744,12 +846,12 @@ const CareersSection = () => {
                 LIFE AT ACUTIX
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111]">
-                Tech Meetups &amp; Company Life
+                Tech Meetups &amp; Events
               </h2>
             </div>
             <div className="lg:col-span-6">
               <p className="text-base text-[#555555] leading-relaxed">
-                At Acutix Soft LLP, we believe that great tech is built by happy, connected teams. From engaging tech meetups to lively team activities, our culture thrives on collaboration, creativity, and continuous learning. Here&apos;s a glimpse into life at Acutix!
+                At Acutix Soft LLP, we believe that great tech is built by happy, connected teams. From engaging tech meetups and events to lively team activities, our culture thrives on collaboration, creativity, and continuous learning. Here&apos;s a glimpse into life at Acutix!
               </p>
             </div>
           </div>

@@ -55,49 +55,15 @@ interface ImpactPillar {
 
 const ACADEMIC_PARTNERS: AcademicPartner[] = [
   {
-    id: 'srm',
-    index: '01',
-    name: 'SRM Institute of Science and Technology',
-    shortName: 'SRM IST',
-    logo: '/logo_srmv.png',
-    location: 'Chennai, Tamil Nadu',
-    partnershipType: 'Memorandum of Understanding',
-    summary:
-      'Strategic industry–academia alliance focused on bridging academic engineering fundamentals with real-world software engineering workflows, technical mentorship, and collaborative student initiatives.',
-    focusAreas: [
-      'Industry–Academia Interaction',
-      'Technical Workshops',
-      'Student Mentorship',
-    ],
-    featuredPhotoId: 'mou-srm',
-  },
-  {
-    id: 'saec',
-    index: '02',
-    name: 'S.A. Engineering College',
-    shortName: 'S.A. Engineering College',
-    logo: '/logo_saec.png',
-    location: 'Chennai, Tamil Nadu',
-    partnershipType: 'MoU & Student Engagement',
-    summary:
-      'Formal institutional partnership supporting applied technical learning, student recognition programs, internship pathways, and faculty-guided industry engagement.',
-    focusAreas: [
-      'Internship Opportunities',
-      'Student Mentorship',
-      'Knowledge Exchange',
-    ],
-    featuredPhotoId: 'mou-saec',
-  },
-  {
     id: 'vels',
-    index: '03',
-    name: 'Vels University',
-    shortName: 'Vels University (VISTAS)',
+    index: '01',
+    name: 'VISTAS – Vels Institute of Science, Technology and Advanced Studies',
+    shortName: 'VISTAS',
     logo: '/logo_vistas.png',
     location: 'Chennai, Tamil Nadu',
     partnershipType: 'Academic MoU & Guest Sessions',
     summary:
-      'Collaborative partnership connecting university faculty and students with Acutix practitioners through formal MoU initiatives, expert guest lectures, and knowledge exchange.',
+      'Premier collaborative partnership with VISTAS – Vels Institute of Science, Technology and Advanced Studies connecting university faculty and students with Acutix practitioners through formal MoU initiatives, expert guest lectures, and knowledge exchange.',
     focusAreas: [
       'Technical Workshops',
       'Knowledge Exchange',
@@ -107,14 +73,14 @@ const ACADEMIC_PARTNERS: AcademicPartner[] = [
   },
   {
     id: 'jeppiaar',
-    index: '04',
-    name: 'Jeppiaar University',
-    shortName: 'Jeppiaar University',
-    logo: '/logo_jit.png',
-    location: 'Chennai, Tamil Nadu',
+    index: '02',
+    name: 'JIT – Jeppiaar Institute of Technology',
+    shortName: 'JIT',
+    logo: '/logo_jit.jpg',
+    location: 'Sriperumbudur, Tamil Nadu',
     partnershipType: 'MoU, Mentoring & Project Reviews',
     summary:
-      'Active campus collaboration spanning formal MoU signing, interactive project mentoring roundtables, technical evaluations, and student capability development.',
+      'Active campus collaboration with JIT – Jeppiaar Institute of Technology spanning formal MoU signing, interactive project mentoring roundtables, technical evaluations, and student capability development.',
     focusAreas: [
       'Student Mentorship',
       'Innovation & Joint Initiatives',
@@ -122,19 +88,75 @@ const ACADEMIC_PARTNERS: AcademicPartner[] = [
     ],
     featuredPhotoId: 'mou-jeppiaar',
   },
+  {
+    id: 'srm',
+    index: '03',
+    name: 'SRM Valliammai Engineering College',
+    shortName: 'SRM Valliammai',
+    logo: '/logo_srmv.png',
+    location: 'Chennai, Tamil Nadu',
+    partnershipType: 'Memorandum of Understanding',
+    summary:
+      'Strategic industry–academia alliance with SRM Valliammai Engineering College focused on bridging academic engineering fundamentals with real-world software engineering workflows, technical mentorship, and collaborative student initiatives.',
+    focusAreas: [
+      'Industry–Academia Interaction',
+      'Technical Workshops',
+      'Student Mentorship',
+    ],
+    featuredPhotoId: 'mou-srm',
+  },
+  {
+    id: 'saec',
+    index: '04',
+    name: 'S.A. Engineering College',
+    shortName: 'S.A. Engineering College',
+    logo: '/logo_saec.png',
+    location: 'Chennai, Tamil Nadu',
+    partnershipType: 'MoU & Student Engagement',
+    summary:
+      'Formal institutional partnership with S.A. Engineering College supporting applied technical learning, student recognition programs, internship pathways, and faculty-guided industry engagement.',
+    focusAreas: [
+      'Internship Opportunities',
+      'Student Mentorship',
+      'Knowledge Exchange',
+    ],
+    featuredPhotoId: 'mou-saec',
+  },
 ];
 
 const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
+    id: 'mou-vels',
+    src: '/images/collaborations/mou-vels.jpg',
+    title: 'Formal MoU Signing with VISTAS',
+    institution: 'VISTAS – Vels Institute of Science, Technology and Advanced Studies',
+    partnerId: 'vels',
+    category: 'MoU Signings',
+    caption:
+      'Official MoU exchange at VISTAS – Vels Institute of Science, Technology and Advanced Studies establishing an ongoing framework for industry–academia knowledge exchange.',
+    alt: 'Acutix signs MoU with VISTAS – Vels Institute of Science, Technology and Advanced Studies officials',
+  },
+  {
+    id: 'mou-jeppiaar',
+    src: '/images/collaborations/mou-jeppiaar.jpg',
+    title: 'Formal MoU Signing with JIT – Jeppiaar Institute of Technology',
+    institution: 'JIT – Jeppiaar Institute of Technology',
+    partnerId: 'jeppiaar',
+    category: 'MoU Signings',
+    caption:
+      'On-stage MoU exchange ceremony at JIT – Jeppiaar Institute of Technology bringing Acutix engineering mentors and academic leadership together on a shared roadmap.',
+    alt: 'Acutix signs MoU with JIT – Jeppiaar Institute of Technology leadership on auditorium stage',
+  },
+  {
     id: 'mou-srm',
     src: '/images/collaborations/mou-srm.jpg',
-    title: 'Formal MoU Signing with SRM',
-    institution: 'SRM Institute of Science and Technology',
+    title: 'Formal MoU Signing with SRM Valliammai Engineering College',
+    institution: 'SRM Valliammai Engineering College',
     partnerId: 'srm',
     category: 'MoU Signings',
     caption:
-      'Exchange of the signed Memorandum of Understanding between Acutix and institutional leadership during the campus academic event.',
-    alt: 'Acutix signs MoU with SRM Valliammai College leadership',
+      'Exchange of the signed Memorandum of Understanding between Acutix and SRM Valliammai Engineering College leadership during the campus academic event.',
+    alt: 'Acutix signs MoU with SRM Valliammai Engineering College leadership',
   },
   {
     id: 'mou-saec',
@@ -148,48 +170,26 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     alt: 'Acutix signs MoU with S.A. Engineering College faculty',
   },
   {
-    id: 'mou-vels',
-    src: '/images/collaborations/mou-vels.jpg',
-    title: 'Formal MoU Signing with Vels University',
-    institution: 'Vels University',
-    partnerId: 'vels',
-    category: 'MoU Signings',
-    caption:
-      'Official MoU exchange at Vels University establishing an ongoing framework for industry–academia knowledge exchange.',
-    alt: 'Acutix signs MoU with Vels University officials',
-  },
-  {
-    id: 'mou-jeppiaar',
-    src: '/images/collaborations/mou-jeppiaar.jpg',
-    title: 'Formal MoU Signing with Jeppiaar',
-    institution: 'Jeppiaar University',
-    partnerId: 'jeppiaar',
-    category: 'MoU Signings',
-    caption:
-      'On-stage MoU exchange ceremony bringing Acutix engineering mentors and academic leadership together on a shared roadmap.',
-    alt: 'Acutix signs MoU with Jeppiaar leadership on auditorium stage',
-  },
-  {
     id: 'jeppiaar-roundtable',
     src: '/images/collaborations/jeppiaar-roundtable.jpg',
     title: 'Student Project Mentoring Roundtable',
-    institution: 'Jeppiaar University',
+    institution: 'JIT – Jeppiaar Institute of Technology',
     partnerId: 'jeppiaar',
     category: 'Campus Engagement',
     caption:
-      'Interactive roundtable session with students and faculty reviewing live technical demonstrations and engineering approaches.',
-    alt: 'Interactive mentoring roundtable with students and faculty at Jeppiaar',
+      'Interactive roundtable session with students and faculty at JIT – Jeppiaar Institute of Technology reviewing live technical demonstrations and engineering approaches.',
+    alt: 'Interactive mentoring roundtable with students and faculty at JIT – Jeppiaar Institute of Technology',
   },
   {
     id: 'vels-lecture',
     src: '/images/collaborations/vels-lecture.jpg',
     title: 'Guest Lecture & Faculty Felicitation',
-    institution: 'Vels University',
+    institution: 'VISTAS – Vels Institute of Science, Technology and Advanced Studies',
     partnerId: 'vels',
     category: 'Campus Engagement',
     caption:
-      'Vels University faculty presenting an appreciation memento following an industry guest lecture on digital systems and AI.',
-    alt: 'Guest lecture appreciation ceremony with Vels University faculty',
+      'VISTAS – Vels Institute of Science, Technology and Advanced Studies faculty presenting an appreciation memento following an industry guest lecture on digital systems and AI.',
+    alt: 'Guest lecture appreciation ceremony with VISTAS – Vels Institute of Science, Technology and Advanced Studies faculty',
   },
   {
     id: 'saec-students',
@@ -206,23 +206,23 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     id: 'jeppiaar-group',
     src: '/images/collaborations/jeppiaar-group.jpg',
     title: 'Institutional Cohort & Leadership Photo',
-    institution: 'Jeppiaar University',
+    institution: 'JIT – Jeppiaar Institute of Technology',
     partnerId: 'jeppiaar',
     category: 'Campus Engagement',
     caption:
-      'Students, academic coordinators, and Acutix representatives celebrating completed partnership milestones together.',
-    alt: 'Group photograph of students, faculty, and Acutix team at Jeppiaar',
+      'Students, academic coordinators, and Acutix representatives celebrating completed partnership milestones at JIT – Jeppiaar Institute of Technology.',
+    alt: 'Group photograph of students, faculty, and Acutix team at JIT – Jeppiaar Institute of Technology',
   },
   {
     id: 'jeppiaar-memento',
     src: '/images/collaborations/jeppiaar-memento.jpg',
     title: 'Academic Event Recognition',
-    institution: 'Jeppiaar University',
+    institution: 'JIT – Jeppiaar Institute of Technology',
     partnerId: 'jeppiaar',
     category: 'Campus Engagement',
     caption:
-      'Traditional felicitation and memento presentation honoring collaborative industry participation on campus.',
-    alt: 'On-stage felicitation ceremony at Jeppiaar',
+      'Traditional felicitation and memento presentation honoring collaborative industry participation at JIT – Jeppiaar Institute of Technology.',
+    alt: 'On-stage felicitation ceremony at JIT – Jeppiaar Institute of Technology',
   },
   {
     id: 'saec-ceremony',
@@ -239,12 +239,12 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     id: 'jeppiaar-felicitation',
     src: '/images/collaborations/jeppiaar-felicitation.jpg',
     title: 'Leadership Exchange on Stage',
-    institution: 'Jeppiaar University',
+    institution: 'JIT – Jeppiaar Institute of Technology',
     partnerId: 'jeppiaar',
     category: 'Campus Engagement',
     caption:
-      'Academic administrators and Acutix leadership recognizing mutual commitment to student technical readiness.',
-    alt: 'Campus leadership honoring Acutix representative on stage at Jeppiaar',
+      'Academic administrators and Acutix leadership recognizing mutual commitment to student technical readiness at JIT – Jeppiaar Institute of Technology.',
+    alt: 'Campus leadership honoring Acutix representative on stage at JIT – Jeppiaar Institute of Technology',
   },
 ];
 
@@ -337,7 +337,7 @@ function RevealBlock({
 }
 
 export default function CollaborationsSection() {
-  const [selectedPartnerId, setSelectedPartnerId] = useState<string>('srm');
+  const [selectedPartnerId, setSelectedPartnerId] = useState<string>('vels');
   const [galleryCategory, setGalleryCategory] = useState<GalleryCategory>('All');
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
@@ -1162,7 +1162,7 @@ export default function CollaborationsSection() {
                     onChange={(e) =>
                       setMouForm((prev) => ({ ...prev, institution: e.target.value }))
                     }
-                    placeholder="e.g. SRM Institute of Science and Technology"
+                    placeholder="e.g. VISTAS – Vels Institute of Science, Technology and Advanced Studies"
                     className="w-full border border-[#D4D4D4] bg-white px-3.5 py-2.5 text-sm text-[#111111] outline-none focus:border-[#111111]"
                   />
                 </div>

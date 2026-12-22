@@ -1,4 +1,5 @@
 export type BlogCategory =
+  | 'Healthcare Technology'
   | 'Artificial Intelligence'
   | 'Engineering'
   | 'Design & Tools'
@@ -27,6 +28,7 @@ export interface BlogPost {
 
 export const BLOG_CATEGORIES: ('All' | BlogCategory)[] = [
   'All',
+  'Healthcare Technology',
   'Artificial Intelligence',
   'Engineering',
   'Design & Tools',

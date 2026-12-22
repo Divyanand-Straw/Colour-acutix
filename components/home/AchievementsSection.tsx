@@ -6,10 +6,10 @@ import Link from 'next/link';
 import { ArrowRight, Award, GraduationCap, ShieldCheck } from 'lucide-react';
 
 const universities = [
-  { name: 'SRM Institute of Science and Technology', short: 'SRM IST', logo: '/logo_srmv.png' },
+  { name: 'VISTAS – Vels Institute of Science, Technology and Advanced Studies', short: 'VISTAS', logo: '/logo_vistas.png' },
+  { name: 'JIT – Jeppiaar Institute of Technology', short: 'JIT', logo: '/logo_jit.jpg' },
+  { name: 'SRM Valliammai Engineering College', short: 'SRM Valliammai', logo: '/logo_srmv.png' },
   { name: 'S.A. Engineering College', short: 'SAEC', logo: '/logo_saec.png' },
-  { name: 'Vels University (VISTAS)', short: 'VISTAS', logo: '/logo_vistas.png' },
-  { name: 'Jeppiaar University', short: 'Jeppiaar University', logo: '/logo_jit.png' },
 ];
 
 const milestones = [

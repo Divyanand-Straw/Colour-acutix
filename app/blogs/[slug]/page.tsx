@@ -3,11 +3,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
-import { blogPosts, getBlogBySlug } from '@/lib/blogPosts';
+import { blogPosts } from '@/lib/blogPosts';
+import { getAllBlogPosts, getBlogPostBySlug } from '@/lib/blogger';
 import {
   CopyArticleLinkButton,
   ReadingProgressBar,
 } from '@/components/BlogArticleClient';
+
+export const revalidate = 300;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -21,25 +24,35 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogBySlug(slug);
+  const post = await getBlogPostBySlug(slug);
   if (!post) {
     return { title: 'Article Not Found | Acutix Journal' };
   }
   return {
     title: `${post.title} | Acutix Journal`,
     description: post.summary.slice(0, 155),
+    alternates: {
+      canonical: `https://www.acutixsoft.com/blogs/${post.slug}`,
+    },
+    openGraph: {
+      title: `${post.title} | Acutix Journal`,
+      description: post.summary.slice(0, 155),
+      url: `https://www.acutixsoft.com/blogs/${post.slug}`,
+      images: [{ url: post.image }],
+    },
   };
 }
 
 export default async function BlogArticlePage({ params }: PageProps) {
   const { slug } = await params;
-  const post = getBlogBySlug(slug);
+  const allPosts = await getAllBlogPosts();
+  const post = allPosts.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();
   }
 
-  const relatedPosts = blogPosts
+  const relatedPosts = allPosts
     .filter((p) => p.slug !== post.slug)
     .sort((a, b) => {
       const aMatch = a.category === post.category ? 0 : 1;

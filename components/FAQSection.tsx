@@ -5,32 +5,32 @@ import React from 'react';
 export default function FAQSection() {
   const faqs = [
     {
-      question: "What digital solutions help businesses improve efficiency and growth?",
-      answer: "Custom software, web applications, mobile apps, SaaS platforms, and business automation solutions help organizations streamline operations, improve customer experiences, and support long-term growth through technology."
+      question: "What healthcare software products does Acutix Soft LLP offer?",
+      answer: "Acutix offers specialized healthcare SaaS and mobile platforms including FertiCare for fertility and IVF clinic management, Thai Seyali as a connected patient mobile app for ASCAS Fertility Clinic, AcuLabs for diagnostic laboratory operations, and Acucare for modern clinic workflow and patient administration."
     },
     {
-      question: "Why do businesses invest in custom software solutions?",
-      answer: "Custom software is built around specific business needs, helping improve productivity, automate workflows, enhance data management, and provide greater flexibility than generic off-the-shelf solutions."
+      question: "How does FertiCare support fertility clinics and IVF laboratories?",
+      answer: "FertiCare unifies patient registration, IVF, ICSI, IUI, and ovulation induction workflows, inpatient bed tracking, operation theatre coordination, digital embryology and andrology registers, pharmacy billing, and multi-branch reporting in one centralized platform."
     },
     {
-      question: "How can SaaS platforms support modern business operations?",
-      answer: "Cloud-based SaaS platforms simplify business processes, improve accessibility, reduce infrastructure costs, and enable teams to manage operations, customers, and workflows more efficiently from anywhere."
+      question: "Does Acutix build custom SaaS platforms beyond healthcare?",
+      answer: "Yes. Beyond healthcare, Acutix engineers commercial SaaS and enterprise solutions including GymPad for fitness centers and trainer scheduling, Box Care for custom corrugated packaging e-commerce, MotorConsult for motor insurance workflow management, plus bespoke web, mobile, and cloud applications tailored to client operations."
     },
     {
-      question: "What makes a successful website, application, or digital product?",
-      answer: "Successful digital products combine clear business goals, user-focused design, reliable technology, scalability, security, and continuous optimization to deliver long-term value and performance."
+      question: "What software development and digital growth services do you provide?",
+      answer: "We deliver Custom Software Development, Website & Next.js Portal Engineering, Flutter & React Native Mobile Apps, AWS & Azure Cloud Infrastructure, AI & Workflow Automation, and Digital Marketing & SEO Solutions to help businesses streamline operations and grow online."
     },
     {
-      question: "What technologies are commonly used to build scalable software solutions?",
-      answer: "Modern software solutions leverage cloud infrastructure, APIs, databases, web technologies, mobile frameworks, and secure architectures to deliver reliable, high-performance digital experiences."
+      question: "Can Acutix integrate new software or portals with our existing systems?",
+      answer: "Yes. Our engineering and FDE teams specialize in API integrations, structured data migrations, and legacy workflow modernization so your new portals, billing tools, or reporting dashboards connect cleanly with your existing operational systems."
     },
     {
-      question: "Why are maintenance, support, and continuous improvements important?",
-      answer: "Regular updates, security enhancements, performance monitoring, and feature improvements help software remain reliable, secure, and aligned with evolving business and customer requirements."
+      question: "How do you handle application security, privacy, and post-launch support?",
+      answer: "We enforce role-based access controls, encrypted data handling, audit trails, and ongoing technical support packages covering monitoring, updates, and continuous improvements after launch."
     },
     {
-      question: "How do practical training programs and real-world projects benefit students?",
-      answer: "Hands-on learning through live projects helps students develop technical skills, understand industry workflows, gain professional experience, and improve career readiness in the technology sector."
+      question: "How does Acutix collaborate with universities and engineering colleges?",
+      answer: "Through formal Memorandums of Understanding (MoUs) with institutions such as VISTAS – Vels Institute of Science, Technology and Advanced Studies, JIT – Jeppiaar Institute of Technology, SRM Valliammai Engineering College, and S.A. Engineering College, we conduct internships, guest lectures, and Tech Meetups & Events."
     }
   ];
 
