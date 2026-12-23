@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 const industries = [
   { name: 'Healthcare', image: '/images/industries/healthcare.jpg', color: 'group-hover:text-blue-600' },
-  { name: 'Education', image: '/seminar_jit.jpg', color: 'group-hover:text-amber-600' },
+  { name: 'Education', image: '/images/industries/education.jpg', color: 'group-hover:text-amber-600' },
   { name: 'Finance', image: '/images/industries/finance.jpg', color: 'group-hover:text-emerald-600' },
   { name: 'Retail', image: '/images/industries/retail.jpg', color: 'group-hover:text-rose-600' },
   { name: 'Manufacturing', image: '/images/industries/manufacturing.jpg', color: 'group-hover:text-orange-600' },

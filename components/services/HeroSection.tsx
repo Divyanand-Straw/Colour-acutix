@@ -20,8 +20,7 @@ const options = [
   { label: 'Improve Security', id: 'security' },
   { label: 'Business Dashboard', id: 'analytics' },
   { label: 'API Integration', id: 'api' },
-  { label: 'SaaS Platform', id: 'saas' },
-  { label: 'Digital Marketing & SEO', id: 'digital-marketing-seo' }
+  { label: 'SaaS Platform', id: 'saas' }
 ];
 
 export default function HeroSection() {

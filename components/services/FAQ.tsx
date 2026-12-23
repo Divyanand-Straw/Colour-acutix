@@ -15,8 +15,8 @@ import {
 
 const faqs = [
   {
-    q: 'How long does custom software or SaaS development take?',
-    a: 'Timelines depend on system scope and integrations. High-performance business websites and SEO portals typically launch in 4–6 weeks, while specialized healthcare platforms like FertiCare or AcuLabs implementations and custom SaaS systems take 8–16 weeks with clear sprint milestones.',
+    q: 'How long does development take?',
+    a: 'Development timelines vary based on the complexity and scope of the project. A standard website might take 4-8 weeks, whereas a complex custom enterprise software solution could take 3-6 months. We provide detailed estimates during the planning phase.',
     tag: 'Timeline',
     icon: Clock,
     tint: {
@@ -29,8 +29,8 @@ const faqs = [
     },
   },
   {
-    q: 'Can you integrate with existing clinic EMRs, labs, or business tools?',
-    a: 'Yes. Whether connecting patient mobile apps like Thai Seyali, billing gateways, diagnostic instruments in AcuLabs, or third-party ERPs and CRMs, we engineer clean REST APIs and structured data migrations without disrupting ongoing operations.',
+    q: 'Can existing software be integrated?',
+    a: 'Absolutely. We specialize in legacy system modernization and API integrations. We can connect your new platform seamlessly with your existing CRMs, ERPs, and third-party tools.',
     tag: 'Integration',
     icon: Layers,
     tint: {
@@ -43,9 +43,9 @@ const faqs = [
     },
   },
   {
-    q: 'Do you also provide Digital Marketing & SEO Solutions for software and clinics?',
-    a: 'Yes. Alongside engineering, our Digital Marketing & SEO Solutions help clinics, healthcare startups, and B2B brands rank for high-intent local and national search terms through technical SEO, schema markup, content strategy, and GA4 conversion tracking.',
-    tag: 'Digital Growth',
+    q: 'Do you provide source code?',
+    a: 'Yes. Once the project is completed and fully paid for, all intellectual property rights and the complete source code are transferred to you.',
+    tag: 'Ownership',
     icon: Code2,
     tint: {
       closed: 'bg-white/95 border-amber-200/80 hover:border-amber-300 hover:bg-amber-50/40',
@@ -57,8 +57,8 @@ const faqs = [
     },
   },
   {
-    q: 'How do you handle rollout, onboarding, and post-launch maintenance?',
-    a: 'Our FDE and cloud support teams handle staff onboarding, role configuration, uptime monitoring, security updates, and SLA-backed technical maintenance so platforms like FertiCare, GymPad, Acucare, and Box Care stay fast and dependable.',
+    q: 'Do you offer maintenance?',
+    a: 'We offer comprehensive post-launch support and maintenance packages to ensure your software remains secure, up-to-date, and optimized for performance.',
     tag: 'Support',
     icon: LifeBuoy,
     tint: {
@@ -71,8 +71,8 @@ const faqs = [
     },
   },
   {
-    q: 'How secure are Acutix healthcare and enterprise applications?',
-    a: 'Every application is engineered with encrypted transport, role-based access permissions, audit logging, and controlled API boundaries designed for sensitive fertility records, laboratory reports, financial workflows, and multi-branch teams.',
+    q: 'How secure are your applications?',
+    a: 'Security is a top priority. We follow industry best practices, conduct penetration testing, and implement robust encryption to ensure your data is always protected against vulnerabilities.',
     tag: 'Security',
     icon: ShieldCheck,
     tint: {
