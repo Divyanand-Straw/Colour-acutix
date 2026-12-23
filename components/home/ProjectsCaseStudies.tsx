@@ -24,7 +24,7 @@ const caseStudies: CaseStudy[] = [
     id: 'ferticare-case',
     category: 'Healthcare & Fertility SaaS',
     title: 'FertiCare — Connected Fertility Centre Operations',
-    image: '/images/products/ferticare.png',
+    image: '/images/products/ferticare.jpg',
     fit: 'contain',
     challenge:
       'Fertility centres coordinate multi-department records across patient intake, IVF/ICSI/IUI treatments, embryology labs, inpatient wards, and billing.',

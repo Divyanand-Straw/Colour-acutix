@@ -4,7 +4,8 @@ export type ProductSlug =
   | 'aculabs'
   | 'motorconsult'
   | 'boxcare'
-  | 'thai-seyali';
+  | 'thai-seyali'
+  | 'acucare';
 
 export interface ProductValueProp {
   number?: string;
@@ -41,7 +42,7 @@ export interface ProductLandingData {
   seoTitle: string;
   seoDescription: string;
   canonicalPath: string;
-  themeColor: 'rose' | 'blue' | 'cyan' | 'amber' | 'purple';
+  themeColor: 'rose' | 'blue' | 'cyan' | 'amber' | 'purple' | 'emerald';
   deviceVariant: 'laptop' | 'tablet';
   image: string;
   imageFit?: 'cover' | 'contain';
@@ -128,7 +129,7 @@ export const PRODUCTS_LANDING_DATA: Record<ProductSlug, ProductLandingData> = {
     canonicalPath: '/products/ferticare',
     themeColor: 'rose',
     deviceVariant: 'laptop',
-    image: '/images/products/ferticare.png',
+    image: '/images/products/ferticare.jpg',
     imageFit: 'contain',
     wideScreen: true,
     hero: {
@@ -1318,7 +1319,7 @@ export const PRODUCTS_LANDING_DATA: Record<ProductSlug, ProductLandingData> = {
     canonicalPath: '/products/thai-seyali',
     themeColor: 'rose',
     deviceVariant: 'tablet',
-    image: '/images/products/thai-seyali.png',
+    image: '/images/products/thai-seyali.jpg',
     statusBadge: 'Patient Mobile App',
     applicationCategory: 'HealthApplication',
     operatingSystem: 'Android, iOS',
@@ -1588,6 +1589,276 @@ export const PRODUCTS_LANDING_DATA: Record<ProductSlug, ProductLandingData> = {
       secondaryCta: {
         label: 'Contact ASCAS Fertility Clinic',
         href: '/contact?subject=Thai%20Seyali%20ASCAS%20Fertility%20Clinic',
+      },
+    },
+  },
+  acucare: {
+    slug: 'acucare',
+    name: 'Acucare',
+    seoTitle: 'Acucare – Digital Clinic Management Software | Acutix',
+    seoDescription:
+      'Acucare is a role-based clinic management platform connecting patient onboarding, appointment scheduling, verified document sharing, billing records, and clinic administration.',
+    canonicalPath: '/products/acucare',
+    themeColor: 'emerald',
+    deviceVariant: 'laptop',
+    image: '/01.jpg',
+    imageFit: 'cover',
+    applicationCategory: 'MedicalApplication',
+    operatingSystem: 'Web',
+    hero: {
+      eyebrow: 'CLINIC MANAGEMENT & PATIENT ADMINISTRATION PLATFORM',
+      headline:
+        'Acucare – Role-Based Clinic Management for Streamlined Outpatient Operations.',
+      descriptions: [
+        'Acucare is an integrated clinic management platform designed to unify patient onboarding, appointment scheduling, consultation documentation, billing administration, and verified document access in one connected environment.',
+        'Built for modern outpatient clinics and multi-specialty practices, Acucare replaces scattered files and manual coordination with clear role-based workflows.',
+      ],
+      primaryCta: {
+        label: 'Book a Demo',
+        href: '/contact?subject=Acucare%20Demo%20Request',
+      },
+      secondaryCta: {
+        label: 'Explore Modules',
+        href: '#modules',
+      },
+    },
+    valueProposition: {
+      heading: 'Everything Your Clinic Needs. Organised in One Platform.',
+      items: [
+        {
+          number: '01',
+          title: 'Unified Patient Onboarding',
+          description:
+            'Centralise digital patient registration, demographic profiles, visit history, and self-service intake within structured records.',
+        },
+        {
+          number: '02',
+          title: 'Structured Appointment Coordination',
+          description:
+            'Manage doctor consultation schedules, daily patient queues, and follow-up visits cleanly across reception and clinical teams.',
+        },
+        {
+          number: '03',
+          title: 'Role-Based Clinic Governance',
+          description:
+            'Maintain strict access boundaries between reception staff, doctors, administrators, and patient portals with organised audit visibility.',
+        },
+      ],
+    },
+    overview: {
+      heading: 'One Connected Workspace for Everyday Clinic Operations',
+      paragraphs: [
+        'Running an outpatient clinic requires smooth coordination between front-office desks, consulting doctors, administrative staff, and patients returning for follow-up care.',
+        'Acucare brings registration, appointment queues, consultation records, verified document sharing, and billing administration together inside a single cohesive platform—helping teams spend less time searching for records and more time supporting patients.',
+      ],
+      supportingStatement:
+        'Structured patient intake. Connected consultation records. Better clinic control.',
+      highlights: [
+        'Client & Patient Self-Service Portal',
+        'Structured Appointment & Queue Control',
+        'Verified Prescription & Record Sharing',
+        'Consultation & Procedure Billing Logs',
+        'Dedicated Doctor & Staff Workspaces',
+        'Role-Based Permissions & Data Security',
+      ],
+    },
+    modules: {
+      heading: 'Powerful Modules Built for Outpatient Clinics',
+      items: [
+        {
+          number: '01',
+          title: 'Patient Registration & Profiles',
+          description:
+            'Digital patient onboarding with unique identifiers, demographics, caregiver details, and complete visit history in one profile.',
+          bullets: [
+            'Unique patient ID generation',
+            'Self-service & front-desk onboarding',
+            'Searchable patient directory',
+          ],
+        },
+        {
+          number: '02',
+          title: 'Appointment & Queue Scheduling',
+          description:
+            'Organise daily doctor calendars, consultation slots, walk-in queues, and follow-up bookings without double-booking conflicts.',
+          bullets: [
+            'Doctor-wise slot management',
+            'Scheduled & walk-in tracking',
+            'Follow-up visit visibility',
+          ],
+        },
+        {
+          number: '03',
+          title: 'Consultation & Clinical Records',
+          description:
+            'Capture structured visit notes, presenting complaints, clinical observations, and historical consultation timelines accurately.',
+          bullets: [
+            'Chronological visit summaries',
+            'Doctor-ready consultation views',
+            'Clean historical comparison',
+          ],
+        },
+        {
+          number: '04',
+          title: 'Verified Document & Report Sharing',
+          description:
+            'Store and share consultation summaries, diagnostic reports, and authorised clinical documents cleanly with patients and staff.',
+          bullets: [
+            'Centralised document repository',
+            'Controlled patient access',
+            'Fast visit-linked retrieval',
+          ],
+        },
+        {
+          number: '05',
+          title: 'Billing & Payment Administration',
+          description:
+            'Generate consultation invoices, track service charges, manage fee concessions, and monitor payment status directly alongside visits.',
+          bullets: [
+            'Consultation & service billing',
+            'Digital receipts & invoices',
+            'Daily collection summaries',
+          ],
+        },
+        {
+          number: '06',
+          title: 'Staff & Role Access Management',
+          description:
+            'Define granular permissions for doctors, receptionists, billing teams, and practice administrators inside one unified portal.',
+          bullets: [
+            'Role-based workspace views',
+            'Controlled record visibility',
+            'Staff activity accountability',
+          ],
+        },
+        {
+          number: '07',
+          title: 'Follow-Up & Visit Tracking',
+          description:
+            'Monitor upcoming patient revisits, missed appointments, and ongoing care schedules to keep clinic continuity high.',
+          bullets: [
+            'Upcoming revisit lists',
+            'Attendance status tracking',
+            'Organised care coordination',
+          ],
+        },
+        {
+          number: '08',
+          title: 'Clinic Dashboards & Summaries',
+          description:
+            'Give clinic owners and managers real-time operational clarity into daily footfall, consultation load, and billing summaries.',
+          bullets: [
+            'Daily appointment overview',
+            'Doctor-wise consultation logs',
+            'Downloadable operational reports',
+          ],
+        },
+      ],
+    },
+    roles: {
+      heading: 'Built Around Every Role in Your Clinic',
+      items: [
+        {
+          role: 'Clinic Administrators & Owners',
+          description:
+            'Oversee staff access permissions, daily appointment volumes, billing summaries, and overall clinic efficiency from a centralised dashboard.',
+        },
+        {
+          role: 'Doctors & Consultants',
+          description:
+            'Review scheduled patient queues, access complete consultation histories, record clinical visit notes, and authorise patient-facing documents.',
+        },
+        {
+          role: 'Front-Office & Reception Teams',
+          description:
+            'Handle patient onboarding, book consultations, manage clinic check-ins, and issue consultation bills and receipts quickly.',
+        },
+        {
+          role: 'Patients & Caregivers',
+          description:
+            'Benefit from streamlined clinic registration, organised visit schedules, and authorised access to verified visit documents.',
+        },
+      ],
+    },
+    specialSection: {
+      kind: 'workflow',
+      heading: 'Follow Every Patient Visit Through a Connected Workflow',
+      intro:
+        'Acucare connects every stage of an outpatient visit so administrative and clinical teams always stay synchronised.',
+      steps: [
+        {
+          step: '01',
+          title: 'Patient Onboarding',
+          description:
+            'New or returning patients are registered cleanly via front-desk intake or self-service onboarding with a unique record ID.',
+        },
+        {
+          step: '02',
+          title: 'Appointment & Check-In',
+          description:
+            'Front-office staff assign available consultation slots, track arrival status, and route patients to the consulting doctor.',
+        },
+        {
+          step: '03',
+          title: 'Doctor Consultation & Records',
+          description:
+            'Clinicians review past visit summaries and log current clinical observations and treatment instructions inside one structured screen.',
+        },
+        {
+          step: '04',
+          title: 'Verified Document Access',
+          description:
+            'Authorised summaries and clinical documents are linked cleanly to the patient profile for quick reference and sharing.',
+        },
+        {
+          step: '05',
+          title: 'Billing & Follow-Up Scheduling',
+          description:
+            'Consultation invoices and receipts are completed transparently while upcoming follow-up dates are logged cleanly.',
+        },
+      ],
+    },
+    faqs: {
+      heading: 'Frequently Asked Questions About Acucare',
+      items: [
+        {
+          question: 'What is Acucare clinic management software?',
+          answer:
+            'Acucare is a role-based digital clinic management platform designed to unify patient registration, appointment scheduling, consultation documentation, verified document sharing, and clinic billing in one workspace.',
+        },
+        {
+          question: 'How does Acucare protect patient and clinic records?',
+          answer:
+            'Acucare enforces role-based access control so doctors, front-office coordinators, administrators, and patients only view the records and workflows relevant to their permissions.',
+        },
+        {
+          question: 'Can Acucare handle both appointments and clinic billing?',
+          answer:
+            'Yes. Acucare connects consultation scheduling and visit tracking directly with consultation invoices, service charges, and payment summaries.',
+        },
+        {
+          question: 'Who is Acucare built for?',
+          answer:
+            'Acucare is designed for outpatient clinics, specialty practices, doctors, front-desk teams, and clinic administrators seeking to replace manual logs with organised digital workflows.',
+        },
+        {
+          question: 'How is Acucare different from FertiCare and AcuLabs?',
+          answer:
+            'FertiCare focuses specifically on specialised fertility centres and IVF embryology labs, and AcuLabs serves diagnostic pathology laboratories, whereas Acucare is tailored for streamlined outpatient clinic and patient administration workflows.',
+        },
+      ],
+    },
+    finalCta: {
+      headline: 'Bring Clarity and Speed to Everyday Clinic Operations.',
+      description:
+        'Unify patient onboarding, doctor schedules, verified records, and clinic billing with Acucare by Acutix Soft LLP.',
+      primaryCta: {
+        label: 'Schedule a Demo',
+        href: '/contact?subject=Acucare%20Demo%20Request',
+      },
+      secondaryCta: {
+        label: 'Contact Our Team',
+        href: '/contact?subject=Acucare%20Enquiry',
       },
     },
   },

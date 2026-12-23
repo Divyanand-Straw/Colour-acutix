@@ -15,6 +15,16 @@ import {
   ArrowDownLeft,
   ArrowDownRight,
   ArrowRight,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  Globe,
+  Layers,
+  Mail,
+  MapPin,
+  Phone,
+  TrendingUp,
+  Wrench,
 } from 'lucide-react';
 
 type ValueId = 'excellence' | 'innovation' | 'education' | 'collaboration';
@@ -78,6 +88,65 @@ const coreValues: ValueItem[] = [
       'Open communication, institutional trust, and cross-functional teamwork power every client deployment and university alliance we build.',
     icon: Handshake,
     directionIcon: ArrowDownRight,
+  },
+];
+
+interface BusinessProblemItem {
+  number: string;
+  problem: string;
+  solution: string;
+  offerings: string;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+}
+
+const businessProblems: BusinessProblemItem[] = [
+  {
+    number: '01',
+    problem: 'Manual Workflows & Process Inefficiencies',
+    solution:
+      'Replace repetitive spreadsheets, paper registers, and disconnected coordination with streamlined software tailored around real daily operations.',
+    offerings: 'Custom Software & Automation',
+    icon: Wrench,
+  },
+  {
+    number: '02',
+    problem: 'Gaps in Digital Transformation',
+    solution:
+      'Modernize outdated tools and manual touchpoints with responsive web portals, mobile apps, and cloud-hosted workflows that teams can access securely.',
+    offerings: 'Web Portals, Mobile & Cloud',
+    icon: Globe,
+  },
+  {
+    number: '03',
+    problem: 'Disconnected Business & Clinical Operations',
+    solution:
+      'Unify front-desk scheduling, department records, billing, and reporting across specialised platforms built for fertility centres, labs, clinics, fitness studios, and packaging operations.',
+    offerings: 'FertiCare, AcuLabs, Acucare & GymPad',
+    icon: Layers,
+  },
+  {
+    number: '04',
+    problem: 'Difficulty Building & Maintaining Software',
+    solution:
+      'Partner with a dedicated engineering team covering system architecture, API integrations, quality assurance, and ongoing technical support under one roof.',
+    offerings: 'End-to-End Engineering & Support',
+    icon: Building2,
+  },
+  {
+    number: '05',
+    problem: 'Scaling Custom Enterprise Platforms',
+    solution:
+      'Architect modular SaaS backends and multi-branch access controls capable of supporting growing teams, customer records, and multi-location operations.',
+    offerings: 'Scalable SaaS Architecture',
+    icon: CheckCircle2,
+  },
+  {
+    number: '06',
+    problem: 'Low Online Visibility & Lead Acquisition',
+    solution:
+      'Help healthcare clinics and B2B businesses improve search rankings, strengthen technical SEO, and generate consistent customer and patient inquiries.',
+    offerings: 'Digital Marketing & SEO Solutions',
+    icon: TrendingUp,
   },
 ];
 
@@ -343,6 +412,209 @@ const AboutSection = () => {
                 {renderValueCard(innovationItem)}
                 {renderValueCard(collaborationItem)}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Company Establishment & Incubation Association */}
+        <section className="mb-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="bg-white rounded-2xl shadow-sm p-8 border border-neutral-200 border-l-8 border-l-black flex flex-col justify-between gap-4">
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-100 border border-neutral-200 text-black shrink-0">
+                  <Calendar className="w-5 h-5" strokeWidth={1.75} />
+                </div>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 block">
+                    Company Establishment
+                  </span>
+                  <h2 className="text-xl font-bold text-black">
+                    Background &amp; Incorporation
+                  </h2>
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-xs font-semibold text-black">
+                <span>Year Established: [Pending Incorporation Year Confirmation]</span>
+              </div>
+
+              <p className="text-sm text-neutral-700 leading-relaxed">
+                Operating as <strong>Acutix Soft LLP</strong> (formerly Digital Touch IT Solutions), our team builds custom enterprise software, healthcare SaaS platforms, web applications, and digital growth systems tailored to practical operational needs.
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-neutral-200 text-xs text-neutral-600 flex items-center justify-between gap-2">
+              <span>Registered LLP · Chennai, Tamil Nadu</span>
+              <Link
+                href="/products"
+                className="font-semibold text-black hover:underline underline-offset-4"
+              >
+                Explore Products →
+              </Link>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-sm p-8 border border-neutral-200 border-l-8 border-l-black flex flex-col justify-between gap-4">
+            <div className="space-y-3">
+              <div className="flex items-center gap-3.5">
+                <div className="relative h-12 w-12 rounded-xl overflow-hidden border border-neutral-200 bg-white shrink-0">
+                  <Image
+                    src="/logo_jit.jpg"
+                    alt="Jeppiaar Institute of Technology"
+                    fill
+                    sizes="48px"
+                    className="object-contain p-1"
+                  />
+                </div>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 block">
+                    Incubation Association
+                  </span>
+                  <h2 className="text-xl font-bold text-black">
+                    Institutional Incubation
+                  </h2>
+                </div>
+              </div>
+
+              <p className="text-sm sm:text-base font-semibold text-black leading-relaxed">
+                Acutix Soft LLP is incubated at Jeppiaar Institute of Technology.
+              </p>
+
+              <p className="text-sm text-neutral-700 leading-relaxed">
+                Through this incubation association and formal industry–academia partnerships, we unite commercial software execution with live engineering mentorship, technical workshops, and student project development.
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-neutral-200 text-xs text-neutral-600 flex items-center justify-between gap-2">
+              <span>Industry–Academia Bridge</span>
+              <Link
+                href="/collaborations"
+                className="font-semibold text-black hover:underline underline-offset-4"
+              >
+                View Academic Alliances →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Real-World Business Problems Acutix Solves */}
+        <section className="mb-12 bg-white rounded-2xl shadow-sm border border-neutral-200 p-6 sm:p-10">
+          <div className="max-w-3xl mb-8 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-neutral-500 block">
+              Practical Problem Solving
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-black tracking-tight">
+              Real-World Business Problems Acutix Solves
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
+              We partner with healthcare organizations and growing businesses to eliminate operational bottlenecks through custom software development, specialised SaaS products, automation, and digital marketing solutions.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {businessProblems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.number}
+                  className="rounded-xl border border-neutral-200 bg-neutral-50/50 p-6 flex flex-col justify-between gap-4 hover:border-black transition-colors duration-200"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-black text-white">
+                        <Icon className="w-4 h-4" strokeWidth={1.75} />
+                      </div>
+                      <span className="font-mono text-xs font-bold text-neutral-400">
+                        {item.number}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-black leading-snug">
+                      {item.problem}
+                    </h3>
+                    <p className="text-sm text-neutral-700 leading-relaxed">
+                      {item.solution}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-neutral-200 text-xs font-semibold text-black">
+                    {item.offerings}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Chennai Presence & Service Coverage */}
+        <section className="mb-12 bg-white rounded-2xl shadow-sm border border-neutral-200 p-6 sm:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-neutral-500 block">
+                Location &amp; Service Coverage
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-black tracking-tight">
+                Based in Chennai, Serving Businesses Across India
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
+                Acutix Soft LLP operates from <strong>Chennai, Tamil Nadu</strong>, delivering custom software engineering, specialised healthcare SaaS platforms, cloud infrastructure, and SEO solutions to clinics, laboratories, startups, and enterprises across Chennai and across India.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div className="rounded-xl border border-neutral-200 p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black">
+                    <MapPin className="w-4 h-4 shrink-0" />
+                    <span>Chennai Office</span>
+                  </div>
+                  <p className="text-sm text-neutral-700 leading-relaxed">
+                    No: 4/110, 4th Cross, Kalathumettu Street, Kottivakkam, Chennai 600041, Tamil Nadu
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-neutral-200 p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black">
+                    <Globe className="w-4 h-4 shrink-0" />
+                    <span>Markets &amp; Reach</span>
+                  </div>
+                  <p className="text-sm text-neutral-700 leading-relaxed">
+                    Serving clients in Chennai, across Tamil Nadu, and remotely across India with dedicated technical support.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-7 space-y-5">
+              <div>
+                <h3 className="text-lg font-bold text-black mb-1">
+                  Connect for Business Enquiries
+                </h3>
+                <p className="text-sm text-neutral-700 leading-relaxed">
+                  Reach our Chennai engineering team to discuss product demos, custom builds, or digital growth services.
+                </p>
+              </div>
+
+              <div className="space-y-3 text-sm text-black">
+                <a
+                  href="mailto:contact@acutixsoft.com"
+                  className="flex items-center gap-3 font-medium hover:underline underline-offset-4"
+                >
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>contact@acutixsoft.com</span>
+                </a>
+                <a
+                  href="tel:+916369936706"
+                  className="flex items-center gap-3 font-medium hover:underline underline-offset-4"
+                >
+                  <Phone className="w-4 h-4 shrink-0" />
+                  <span>+91 6369936706</span>
+                </a>
+              </div>
+
+              <Link
+                href="/contact"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#06132B] px-5 py-3 text-sm font-semibold text-white hover:bg-black transition-colors"
+              >
+                <span>Start a Conversation</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </section>

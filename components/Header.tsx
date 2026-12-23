@@ -37,7 +37,7 @@ const Header = () => {
   return (
     <header className="fixed top-4 left-0 w-full z-50 px-4 pointer-events-none">
       <div ref={headerRef} className="mx-auto w-full max-w-md sm:max-w-xl lg:w-fit lg:max-w-5xl pointer-events-auto">
-        <div className="flex items-center justify-between lg:justify-center lg:gap-6 h-14 sm:h-16 px-4 sm:px-6 rounded-full bg-[#06132B]/95 backdrop-blur-md border border-blue-300/15 shadow-xl shadow-[#06132B]/30 transition-all duration-300">
+        <div className="flex items-center justify-between lg:justify-center lg:gap-6 h-14 sm:h-16 px-4 sm:px-6 rounded-full bg-[#020917]/98 backdrop-blur-md border border-blue-300/10 shadow-xl shadow-[#020917]/45 transition-all duration-300">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
@@ -87,7 +87,7 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 rounded-3xl bg-[#06132B]/95 backdrop-blur-lg border border-blue-300/15 shadow-2xl shadow-[#06132B]/35 p-3">
+          <div className="lg:hidden mt-3 rounded-3xl bg-[#020917]/98 backdrop-blur-lg border border-blue-300/10 shadow-2xl shadow-[#020917]/45 p-3">
             <div className="space-y-1">
               {NAV_LINKS.map((item) => {
                 const isActive = pathname === item.href;

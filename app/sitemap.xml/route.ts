@@ -9,6 +9,7 @@ const staticRoutes = [
   { path: '/products/ferticare', priority: '0.9' },
   { path: '/products/thai-seyali', priority: '0.9' },
   { path: '/products/aculabs', priority: '0.9' },
+  { path: '/products/acucare', priority: '0.9' },
   { path: '/products/gympad', priority: '0.8' },
   { path: '/products/boxcare', priority: '0.8' },
   { path: '/products/motorconsult', priority: '0.8' },

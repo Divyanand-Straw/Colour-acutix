@@ -24,7 +24,7 @@ const products = [
     tagline: 'Fertility Centre Management Platform',
     shortDesc:
       'An integrated fertility centre management platform connecting patient administration, IVF/ICSI/IUI treatment workflows, embryology laboratories, operation theatres, and multi-branch financials.',
-    image: '/images/products/ferticare.png',
+    image: '/images/products/ferticare.jpg',
     fit: 'contain' as const,
     wideScreen: true,
     themeColor: 'rose',
@@ -94,7 +94,7 @@ const products = [
     statusBadge: 'Patient Mobile App',
     shortDesc:
       'A patient-focused digital healthcare mobile app for ASCAS Fertility Clinic, connecting patients with appointments, IVF/IUI milestones, prescriptions, medication reminders, and medical reports.',
-    image: '/images/products/thai-seyali.png',
+    image: '/images/products/thai-seyali.jpg',
     themeColor: 'rose',
     href: '/products/thai-seyali',
     ctaLabel: 'Learn More',
@@ -110,7 +110,7 @@ const products = [
       'A role-based digital clinic management platform designed to centralise patient onboarding, appointment scheduling, document sharing, and administrative oversight.',
     image: '/01.jpg',
     themeColor: 'emerald',
-    href: '/contact?subject=Acucare%20Enquiry',
+    href: '/products/acucare',
     ctaLabel: 'Learn More',
     highlights: ['Client Self-Service', 'Staff Records Portal', 'Verified Doc Access', 'Role-Based Security'],
   },

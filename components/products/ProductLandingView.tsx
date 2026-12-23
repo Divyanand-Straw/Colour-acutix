@@ -68,6 +68,14 @@ const THEME_ACCENTS: Record<
     stepBadge: 'bg-purple-700 text-white',
     accentText: 'text-purple-700',
   },
+  emerald: {
+    eyebrow: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    cardTint: 'from-emerald-50/80 to-white border-emerald-200/80 hover:border-emerald-300',
+    numberBadge: 'bg-emerald-600 text-white',
+    roleCard: 'bg-emerald-50/45 border-emerald-200/80',
+    stepBadge: 'bg-emerald-600 text-white',
+    accentText: 'text-emerald-700',
+  },
 };
 
 export default function ProductLandingView({ product }: { product: ProductLandingData }) {

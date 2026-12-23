@@ -25,18 +25,20 @@ export default function HeroSection() {
 
           {/* Left Side: Headline, description, CTA, trust badges */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-8">
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-neutral-950 leading-[1.18] font-sans">
-              Engineering Innovation.
-              <br />
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-bold tracking-tight text-neutral-950 leading-[1.18] font-sans">
+              Custom Software Development{' '}
               <span className="font-extrabold text-[#0E7490]">
-                Digital Excellence.
-              </span>
-              <br />
-              Future-Ready Solutions.
+                &amp; SaaS Solutions
+              </span>{' '}
+              for Growing Businesses
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl font-medium">
-              Acutix designs and builds software that businesses run on — from concept to scale, not just software that works.
+            <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-2xl font-medium">
+              We engineer specialized healthcare systems, scalable cloud SaaS platforms,
+              <br className="hidden xl:inline" />{' '}
+              and custom web and mobile applications that simplify daily operations,
+              <br className="hidden xl:inline" />{' '}
+              strengthen team coordination, and support sustainable business growth.
             </p>
 
             {/* Buttons */}

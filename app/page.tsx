@@ -8,7 +8,6 @@ import FeaturedProducts from '@/components/home/FeaturedProducts';
 import IndustriesWeServe from '@/components/home/IndustriesWeServe';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import DevelopmentProcess from '@/components/home/DevelopmentProcess';
-import ProjectsCaseStudies from '@/components/home/ProjectsCaseStudies';
 import VerifiedTestimonials from '@/components/home/VerifiedTestimonials';
 import AchievementsSection from '@/components/home/AchievementsSection';
 import HomeFAQ from '@/components/home/HomeFAQ';
@@ -38,19 +37,16 @@ export default function Home() {
       {/* 07. Our Development Process */}
       <DevelopmentProcess />
 
-      {/* 08. Projects / Case Studies */}
-      <ProjectsCaseStudies />
-
-      {/* 09. Client Testimonials */}
+      {/* 08. Client Testimonials */}
       <VerifiedTestimonials />
 
-      {/* 10. Achievements and Institutional Milestones */}
+      {/* 09. Achievements and Institutional Milestones */}
       <AchievementsSection />
 
-      {/* 11. FAQs */}
+      {/* 10. FAQs */}
       <HomeFAQ />
 
-      {/* 12. Contact Us / Request a Demo */}
+      {/* 11. Contact Us / Request a Demo */}
       <FinalCTA />
     </div>
   );
