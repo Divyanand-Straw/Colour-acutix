@@ -32,7 +32,7 @@ interface AcademicPartner {
   partnershipType: string;
   summary: string;
   focusAreas: string[];
-  featuredPhotoId: string;
+  featuredPhotoId?: string;
 }
 
 interface GalleryPhoto {
@@ -120,7 +120,6 @@ const ACADEMIC_PARTNERS: AcademicPartner[] = [
       'Student Mentorship',
       'Knowledge Exchange',
     ],
-    featuredPhotoId: 'mou-saec',
   },
 ];
 
@@ -159,17 +158,6 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     alt: 'Acutix signs MoU with SRM Valliammai Engineering College leadership',
   },
   {
-    id: 'mou-saec',
-    src: '/images/collaborations/mou-saec.jpg',
-    title: 'Formal MoU Signing with S.A. Engineering College',
-    institution: 'S.A. Engineering College',
-    partnerId: 'saec',
-    category: 'MoU Signings',
-    caption:
-      'Acutix and S.A. Engineering College faculty formalizing collaboration for internships, mentoring, and joint academic programs.',
-    alt: 'Acutix signs MoU with S.A. Engineering College faculty',
-  },
-  {
     id: 'jeppiaar-roundtable',
     src: '/images/collaborations/jeppiaar-roundtable.jpg',
     title: 'Student Project Mentoring Roundtable',
@@ -190,61 +178,6 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     caption:
       'VISTAS – Vels Institute of Science, Technology and Advanced Studies faculty presenting an appreciation memento following an industry guest lecture on digital systems and AI.',
     alt: 'Guest lecture appreciation ceremony with VISTAS – Vels Institute of Science, Technology and Advanced Studies faculty',
-  },
-  {
-    id: 'saec-students',
-    src: '/images/collaborations/saec-students.jpg',
-    title: 'Student Certification & Cohort Recognition',
-    institution: 'S.A. Engineering College',
-    partnerId: 'saec',
-    category: 'Campus Engagement',
-    caption:
-      'Participating students recognized on stage alongside S.A. Engineering College faculty and Acutix mentors.',
-    alt: 'Students and faculty holding certificates on stage at S.A. Engineering College',
-  },
-  {
-    id: 'jeppiaar-group',
-    src: '/images/collaborations/jeppiaar-group.jpg',
-    title: 'Institutional Cohort & Leadership Photo',
-    institution: 'JIT – Jeppiaar Institute of Technology',
-    partnerId: 'jeppiaar',
-    category: 'Campus Engagement',
-    caption:
-      'Students, academic coordinators, and Acutix representatives celebrating completed partnership milestones at JIT – Jeppiaar Institute of Technology.',
-    alt: 'Group photograph of students, faculty, and Acutix team at JIT – Jeppiaar Institute of Technology',
-  },
-  {
-    id: 'jeppiaar-memento',
-    src: '/images/collaborations/jeppiaar-memento.jpg',
-    title: 'Academic Event Recognition',
-    institution: 'JIT – Jeppiaar Institute of Technology',
-    partnerId: 'jeppiaar',
-    category: 'Campus Engagement',
-    caption:
-      'Traditional felicitation and memento presentation honoring collaborative industry participation at JIT – Jeppiaar Institute of Technology.',
-    alt: 'On-stage felicitation ceremony at JIT – Jeppiaar Institute of Technology',
-  },
-  {
-    id: 'saec-ceremony',
-    src: '/images/collaborations/saec-ceremony.jpg',
-    title: 'Partnership Felicitation at S.A. Engineering College',
-    institution: 'S.A. Engineering College',
-    partnerId: 'saec',
-    category: 'Campus Engagement',
-    caption:
-      'Formal campus ceremony strengthening ties between faculty leadership and Acutix industry mentors.',
-    alt: 'On-stage felicitation with S.A. Engineering College leadership',
-  },
-  {
-    id: 'jeppiaar-felicitation',
-    src: '/images/collaborations/jeppiaar-felicitation.jpg',
-    title: 'Leadership Exchange on Stage',
-    institution: 'JIT – Jeppiaar Institute of Technology',
-    partnerId: 'jeppiaar',
-    category: 'Campus Engagement',
-    caption:
-      'Academic administrators and Acutix leadership recognizing mutual commitment to student technical readiness at JIT – Jeppiaar Institute of Technology.',
-    alt: 'Campus leadership honoring Acutix representative on stage at JIT – Jeppiaar Institute of Technology',
   },
 ];
 
@@ -639,18 +572,20 @@ export default function CollaborationsSection() {
                             ))}
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedPartnerId(partner.id);
-                              jumpToPartnerPhoto(partner.featuredPhotoId);
-                            }}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111111] hover:text-[#0E7490] transition-colors"
-                          >
-                            View MoU Photo
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </button>
+                          {partner.featuredPhotoId && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedPartnerId(partner.id);
+                                jumpToPartnerPhoto(partner.featuredPhotoId!);
+                              }}
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111111] hover:text-[#0E7490] transition-colors"
+                            >
+                              View MoU Photo
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </button>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -711,14 +646,16 @@ export default function CollaborationsSection() {
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => jumpToPartnerPhoto(selectedPartner.featuredPhotoId)}
-                    className="inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0E7490]"
-                  >
-                    See Partner Gallery
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  {selectedPartner.featuredPhotoId && (
+                    <button
+                      type="button"
+                      onClick={() => jumpToPartnerPhoto(selectedPartner.featuredPhotoId!)}
+                      className="inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0E7490]"
+                    >
+                      See Partner Gallery
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => {
@@ -874,7 +811,7 @@ export default function CollaborationsSection() {
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#666666]">
                   Browse Archive ({filteredPhotos.length} Photographs)
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 lg:hidden">
                   <button
                     type="button"
                     onClick={() => scrollCarouselBy('left')}
@@ -896,7 +833,13 @@ export default function CollaborationsSection() {
 
               <div
                 ref={carouselRef}
-                className="flex gap-4 overflow-x-auto pb-3 scroll-smooth"
+                className={`flex gap-4 overflow-x-auto pb-3 scroll-smooth lg:grid lg:overflow-visible lg:pb-0 ${
+                  filteredPhotos.length === 2
+                    ? 'lg:grid-cols-2'
+                    : filteredPhotos.length === 3
+                    ? 'lg:grid-cols-3'
+                    : 'lg:grid-cols-5'
+                }`}
               >
                 {filteredPhotos.map((photo, idx) => {
                   const isActive = idx === safeActiveIndex;
@@ -908,7 +851,7 @@ export default function CollaborationsSection() {
                       }}
                       type="button"
                       onClick={() => setActivePhotoIndex(idx)}
-                      className={`group shrink-0 w-44 sm:w-52 text-left transition-all ${
+                      className={`group shrink-0 w-44 sm:w-52 lg:w-full text-left transition-all ${
                         isActive ? 'opacity-100' : 'opacity-65 hover:opacity-100'
                       }`}
                     >

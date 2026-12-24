@@ -291,39 +291,19 @@ const GALLERY_IMAGES = [
     caption: 'Tech Meetups & Events — 01',
   },
   {
-    src: '/gallery_02.jpg',
+    src: '/images/gallery/gallery_07.jpg',
     alt: 'Acutix team meetup and workplace culture moment 2',
     caption: 'Tech Meetups & Events — 02',
   },
   {
-    src: '/images/gallery/gallery_07.jpg',
+    src: '/gallery_04.jpg',
     alt: 'Acutix team meetup and workplace culture moment 3',
     caption: 'Tech Meetups & Events — 03',
   },
   {
-    src: '/gallery_04.jpg',
+    src: '/images/gallery/gallery_08.jpg',
     alt: 'Acutix team meetup and workplace culture moment 4',
     caption: 'Tech Meetups & Events — 04',
-  },
-  {
-    src: '/images/gallery/gallery_05.jpg',
-    alt: 'Acutix team meetup and workplace culture moment 5',
-    caption: 'Tech Meetups & Events — 05',
-  },
-  {
-    src: '/images/gallery/gallery_06.jpg',
-    alt: 'Acutix team meetup and workplace culture moment 6',
-    caption: 'Tech Meetups & Events — 06',
-  },
-  {
-    src: '/images/gallery/gallery_03.jpg',
-    alt: 'Acutix team meetup and workplace culture moment 7',
-    caption: 'Tech Meetups & Events — 07',
-  },
-  {
-    src: '/images/gallery/gallery_08.jpg',
-    alt: 'Acutix team meetup and workplace culture moment 8',
-    caption: 'Tech Meetups & Events — 08',
   },
 ];
 
@@ -859,17 +839,13 @@ const CareersSection = () => {
           {/* Editorial Asymmetric Gallery Grid */}
           <div className="grid grid-cols-2 md:grid-cols-12 gap-4">
             {GALLERY_IMAGES.map((item, idx) => {
-              // Thoughtful editorial span rhythm across all 8 images
+              // Balanced editorial 2-row asymmetric rhythm across the 4 remaining images
               const spanClasses = [
-                'col-span-2 md:col-span-6 aspect-[16/10]',
-                'col-span-1 md:col-span-3 aspect-[4/3] md:aspect-auto md:h-full',
-                'col-span-1 md:col-span-3 aspect-[4/3] md:aspect-auto md:h-full',
-                'col-span-1 md:col-span-4 aspect-[4/3]',
-                'col-span-1 md:col-span-4 aspect-[4/3]',
-                'col-span-2 md:col-span-4 aspect-[4/3]',
-                'col-span-2 md:col-span-6 aspect-[16/9]',
-                'col-span-2 md:col-span-6 aspect-[16/9]',
-              ][idx];
+                'col-span-2 md:col-span-7 aspect-[16/10]',
+                'col-span-1 md:col-span-5 aspect-[4/3] md:aspect-auto md:h-full',
+                'col-span-1 md:col-span-5 aspect-[4/3] md:aspect-auto md:h-full',
+                'col-span-2 md:col-span-7 aspect-[16/10]',
+              ][idx] ?? 'col-span-2 md:col-span-6 aspect-[16/10]';
 
               return (
                 <button
@@ -883,8 +859,8 @@ const CareersSection = () => {
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes="(max-width: 768px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    sizes="(max-width: 768px) 50vw, 45vw"
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/20" />
                   <span className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#111111] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
